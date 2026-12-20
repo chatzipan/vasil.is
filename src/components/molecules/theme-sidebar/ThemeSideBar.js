@@ -13,22 +13,25 @@ import Home from '../../../assets/svgs/home.svg'
 import ArrowRight from '../../../assets/svgs/chevron_right.svg'
 import ArrowLeft from '../../../assets/svgs/chevron_left.svg'
 import { useUI } from '../../../hooks'
+import {
+  localizePath,
+  nextLanguage,
+  stripLanguage,
+} from '../../../utils/languages'
 
 import * as styles from './ThemeSideBar.module.css'
 
 const flags = {
-  'de-DE': FlagDe,
-  'en-GB': FlagEn,
+  de: FlagDe,
   el: FlagGr,
+  en: FlagEn,
 }
 
 const languageFull = {
-  'de-DE': 'German',
-  'en-GB': 'English',
+  de: 'German',
   el: 'Greek',
+  en: 'English',
 }
-
-const langs = ['en-GB', 'de-DE', 'el']
 
 const mode = mode =>
   ({
@@ -45,36 +48,26 @@ const getProjectUrls = (current, all) => {
   return { currentInd: currentInd + 1, next, previous }
 }
 
-const getNextLang = current => {
-  const count = langs.length
-  const currentInd = langs.indexOf(current)
-
-  return currentInd === -1
-    ? langs[1]
-    : currentInd === count - 1
-    ? langs[0]
-    : langs[currentInd + 1]
-}
-
 const ThemeSideBar = ({ isProjectPage, location, projects, toggleNav }) => {
   const {
-    language: { language, selectLanguage },
+    language: { language },
     navigation: { handleLinkClick },
     theme: { changeTheme, theme },
   } = useUI()
   const { t } = useTranslation()
   const FlagIcon = flags[language]
-  const isAboutPage = ['/about', '/about/'].includes(location.pathname)
-  const isProjectsPage = ['/projects', '/projects/'].includes(location.pathname)
+  const basePath = stripLanguage(location.pathname)
+  const isAboutPage = ['/about', '/about/'].includes(basePath)
+  const isProjectsPage = ['/projects', '/projects/'].includes(basePath)
   const transitionDelay = isProjectsPage ? 0.5 : 1
   const classes = cx(styles.sidebar, {
     [styles.dark]: theme === 'dark',
     [styles.withBlendMode]: isProjectPage && !isAboutPage && !isProjectsPage,
   })
 
-  const current = location.pathname.split('/')[2]
+  const current = basePath.split('/')[2]
   const { next, previous } = getProjectUrls(current, projects)
-  const nextLang = getNextLang(language)
+  const nextLang = nextLanguage(language)
   const themeBtnClasses = cx(styles.themeBtn, {
     [styles.reveal]: !isProjectPage,
   })
@@ -82,10 +75,6 @@ const ThemeSideBar = ({ isProjectPage, location, projects, toggleNav }) => {
   const languageBtnClasses = cx(styles.languageBtn, {
     [styles.reveal]: !isProjectPage,
   })
-
-  const changeLanguage = useCallback(() => {
-    selectLanguage(nextLang)
-  }, [nextLang])
 
   const handleArrowsClick = useCallback(() => {
     handleLinkClick()
@@ -141,13 +130,15 @@ const ThemeSideBar = ({ isProjectPage, location, projects, toggleNav }) => {
           )}
         </nav>
       </div>
-      <button
+      <Link
+        aria-label={`Switch to ${languageFull[nextLang]}`}
         className={languageBtnClasses}
-        onClick={changeLanguage}
+        hrefLang={nextLang}
         title={`Switch to ${languageFull[nextLang]}`}
+        to={localizePath(basePath, nextLang)}
       >
         {FlagIcon && <FlagIcon className={styles.icon} />}
-      </button>
+      </Link>
     </>
   )
 }

@@ -2,9 +2,16 @@ import React, { Component } from 'react'
 import PropTypes from 'prop-types'
 import Helmet from 'react-helmet'
 import { StaticQuery, graphql } from 'gatsby'
+import { I18nextProvider } from 'react-i18next'
 
 import logos from '../../../assets/images/logos.png'
-import '../../../i18n'
+import getI18n from '../../../i18n'
+import {
+  defaultLanguage,
+  languages,
+  localizePath,
+  stripLanguage,
+} from '../../../utils/languages'
 
 import { UIProvider } from '../../../context/UIContext'
 import { AppShell } from '../'
@@ -49,15 +56,36 @@ class Layout extends Component {
         },
       },
       location,
+      pageContext,
     } = this.props
+
+    const language = (pageContext && pageContext.language) || defaultLanguage
+    const basePath = stripLanguage(location.pathname)
 
     const isProjectPage =
       location.pathname.includes('/project') ||
       location.pathname.includes('/about')
     const logoUrl = `${url}${logos}`
     return (
-      <>
-        <Helmet title={title} titleTemplate={titleTemplate}>
+      <I18nextProvider i18n={getI18n(language)}>
+        <Helmet
+          htmlAttributes={{ lang: language }}
+          title={title}
+          titleTemplate={titleTemplate}
+        >
+          {languages.map(lang => (
+            <link
+              href={`${url}${localizePath(basePath, lang)}`}
+              hrefLang={lang}
+              key={lang}
+              rel="alternate"
+            />
+          ))}
+          <link
+            href={`${url}${localizePath(basePath, defaultLanguage)}`}
+            hrefLang="x-default"
+            rel="alternate"
+          />
           <meta name="description" content={description} />
           <meta name="og:description" content={description} />
           <meta name="keywords" content={keywords} />
@@ -70,7 +98,7 @@ class Layout extends Component {
           <meta name="twitter:description" content={description} />
           <meta name="twitter:image" content={logoUrl} />
         </Helmet>
-        <UIProvider location={location}>
+        <UIProvider language={language} location={location}>
           <AppShell
             isProjectPage={isProjectPage}
             location={location}
@@ -81,7 +109,7 @@ class Layout extends Component {
             {children}
           </AppShell>
         </UIProvider>
-      </>
+      </I18nextProvider>
     )
   }
 }

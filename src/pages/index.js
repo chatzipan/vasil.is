@@ -93,7 +93,7 @@ const HomePage = ({ projects }) => {
             <span
               aria-label={t('LABEL_SWITZERLAND')}
               className={styles.flagWrapper}
-              title="LABEL_SWITZERLAND"
+              title={t('LABEL_SWITZERLAND')}
             >
               <SwissFlag className={styles.flag} />.
             </span>

@@ -1,6 +1,5 @@
 import React, { createContext, useCallback, useEffect, useState } from 'react'
 import PropTypes from 'prop-types'
-import { useTranslation } from 'react-i18next'
 
 import { usePrevious } from '../hooks'
 
@@ -11,7 +10,6 @@ const UIContext = createContext({
   },
   language: {
     language: 'en',
-    selectLanguage: () => true,
   },
   navigation: {
     handleLinkClick: () => true,
@@ -23,11 +21,7 @@ const UIContext = createContext({
   },
 })
 
-const supportedLanguages = ['en-GB', 'de-DE', 'el']
-
-export const UIProvider = ({ children, location }) => {
-  const [, i18n] = useTranslation()
-  const [language, setLanguage] = useState(i18n.language)
+export const UIProvider = ({ children, language, location }) => {
   const [theme, setTheme] = useState('light')
   const [linkClicked, setLinkClicked] = useState(false)
   const [projectPreviewOpen, setProjectPreviewOpen] = useState(false)
@@ -62,42 +56,6 @@ export const UIProvider = ({ children, location }) => {
     setLinkClicked(true)
   }, [])
 
-  const selectLanguage = useCallback(
-    lang => {
-      i18n.changeLanguage(lang)
-      setLanguage(lang)
-    },
-    [i18n, setLanguage]
-  )
-
-  // The first render is always English, so it matches the server HTML.
-  // After that, switch to the language of the browser.
-  useEffect(() => {
-    const detector = i18n.services && i18n.services.languageDetector
-    const detected = detector ? detector.detect() : null
-    const browserLanguage = Array.isArray(detected) ? detected[0] : detected
-
-    if (browserLanguage && browserLanguage !== i18n.language) {
-      selectLanguage(browserLanguage)
-    }
-  }, [])
-
-  useEffect(() => {
-    if (language.includes('en-' && language !== 'en-GB')) {
-      selectLanguage('en-GB')
-      return
-    }
-
-    if (language.includes('de-' && language !== 'de-DE')) {
-      selectLanguage('de-DE')
-      return
-    }
-
-    if (!supportedLanguages.includes(language)) {
-      selectLanguage('en-GB')
-    }
-  }, [language])
-
   const providedValues = {
     homepage: {
       projectPreviewOpen,
@@ -105,7 +63,6 @@ export const UIProvider = ({ children, location }) => {
     },
     language: {
       language,
-      selectLanguage,
     },
     navigation: {
       handleLinkClick,

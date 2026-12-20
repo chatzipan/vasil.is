@@ -6,6 +6,7 @@ import { TransitionLink } from '../../atoms'
 import { SocialSideBar, ThemeSideBar } from '../../molecules'
 import detectTabbing from '../../../utils/accessibity'
 import { usePrevious, useUI } from '../../../hooks'
+import { stripLanguage } from '../../../utils/languages'
 
 import * as styles from './AppShell.module.css'
 
@@ -18,8 +19,9 @@ const AppShell = ({ children, isProjectPage, location, projects }) => {
     theme: { theme },
   } = useUI()
   const previousPathname = usePrevious(location.pathname)
-  const isAboutPage = ['/about/', '/about'].includes(location.pathname)
-  const isProjects = ['/projects/', '/projects'].includes(location.pathname)
+  const basePath = stripLanguage(location.pathname)
+  const isAboutPage = ['/about/', '/about'].includes(basePath)
+  const isProjects = ['/projects/', '/projects'].includes(basePath)
   const [isNavOpen, setIsNavOpen] = useState(false)
   const classes = cx(styles.app, styles[theme], {
     [styles.isProjectPage]: isProjectPage && !isAboutPage && !isProjects,

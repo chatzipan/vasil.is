@@ -16,7 +16,6 @@
     "gatsby-source-filesystem": "^5.16.0",
     "gatsby-transformer-sharp": "^5.16.0",
     "i18next": "^27.2.16",
-    "i18next-browser-languagedetector": "^8.3.2",
     "postcss": "^8.5.35",
     "postcss-preset-env": "^11.6.3",
     "prop-types": "^15.8.1",

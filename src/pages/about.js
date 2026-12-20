@@ -28,7 +28,7 @@ const AboutPage = () => {
         <span
           aria-label={t('LABEL_GREECE')}
           className={styles.flagWrapper}
-          title="LABEL_GREECE"
+          title={t('LABEL_GREECE')}
         >
           <GreekFlag className={styles.flag} />
         </span>
