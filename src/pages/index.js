@@ -3,6 +3,7 @@ import cx from 'classnames'
 import Helmet from 'react-helmet'
 import { useTranslation } from 'react-i18next'
 
+import { TransitionLink } from '../components/atoms'
 import site from '../content/site'
 import { useUI } from '../hooks'
 
@@ -69,6 +70,26 @@ const HomePage = () => {
             </ul>
           </div>
         ))}
+        <div className={styles.group}>
+          <h3 className={styles.groupTitle}>{text(work.more.title)}</h3>
+          <ul className={styles.pages}>
+            {work.more.pages.map(page => (
+              <li key={page.id}>
+                <TransitionLink
+                  className={styles.link}
+                  to={`/projects/${page.id}`}
+                >
+                  {page.name}
+                </TransitionLink>
+              </li>
+            ))}
+            <li>
+              <TransitionLink className={styles.link} to="/projects">
+                {text(work.more.all)}
+              </TransitionLink>
+            </li>
+          </ul>
+        </div>
       </section>
 
       <section aria-labelledby="how-i-work" className={styles.section}>

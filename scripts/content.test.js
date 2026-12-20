@@ -73,3 +73,14 @@ test('the client list is in alphabetical order', () => {
 test('no phone number and no postal address in the content', () => {
   assert.doesNotMatch(allStrings, /\+\d{6,}|\b\d{4,5} [A-ZÄÖÜ][a-zäöü]+,/)
 })
+
+test('every linked project page exists', () => {
+  const fs = require('node:fs')
+  const path = require('node:path')
+
+  site.work.more.pages.forEach(({ id }) => {
+    const file = path.join(__dirname, '../src/pages/projects', `${id}.js`)
+
+    assert.ok(fs.existsSync(file), id)
+  })
+})

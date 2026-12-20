@@ -256,6 +256,19 @@
   max-width: 46em;
 }
 
+.pages {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8em 2em;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+
+  & li {
+    margin: 0;
+  }
+}
+
 .links {
   list-style: none;
   margin: 0;

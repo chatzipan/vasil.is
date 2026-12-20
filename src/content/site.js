@@ -292,6 +292,28 @@ const work = {
       stack: ['React', 'TypeScript', 'Node.js', 'Azure', 'Auth0', 'Zoom SDK'],
     },
   ],
+  // The project pages that are already on the site
+  more: {
+    title: {
+      en: 'More projects',
+      de: 'Weitere Projekte',
+      el: 'Περισσότερα έργα',
+    },
+    pages: [
+      { id: 'aboutyou', name: 'AboutYou' },
+      { id: 'oasa', name: 'Oasa.Live' },
+      { id: 'otto', name: 'OTTO' },
+      { id: 'sinnerschrader', name: 'SinnerSchrader' },
+      { id: 'volkswagen', name: 'Volkswagen' },
+      { id: 'xing', name: 'Xing' },
+      { id: 'zalando', name: 'Zalando' },
+    ],
+    all: {
+      en: 'All projects',
+      de: 'Alle Projekte',
+      el: 'Όλα τα έργα',
+    },
+  },
 }
 
 const howIWork = {
