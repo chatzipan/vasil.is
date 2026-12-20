@@ -23,7 +23,7 @@ import vw_mobile from '../assets/images/vw_mobile.png'
 import zalando_desktop from '../assets/images/zalando_desktop.png'
 import zalando_mobile from '../assets/images/zalando_mobile.png'
 
-import styles from './ProjectPage.module.css'
+import * as styles from './ProjectPage.module.css'
 
 const screenshots = {
   AboutYou: {

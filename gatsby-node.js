@@ -1,16 +1,11 @@
-/**
- * Implement Gatsby's Node APIs in this file.
- *
- * See: https://www.gatsbyjs.org/docs/node-apis/
- */
-
-
-const fs = require('fs-extra')
+const fs = require('fs')
 const path = require('path')
+
 exports.onPostBuild = () => {
   console.log('Copying locales')
-  fs.copySync(
+  fs.cpSync(
     path.join(__dirname, '/src/locales'),
-    path.join(__dirname, '/public/locales')
+    path.join(__dirname, '/public/locales'),
+    { recursive: true }
   )
 }

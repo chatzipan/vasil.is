@@ -651,3 +651,15 @@ pre tt:after {
     font-size: 100%;
   }
 }
+
+/* Page wrappers, formerly rendered and styled by gatsby-plugin-transition-link */
+.tl-edges {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+.tl-wrapper {
+  float: left;
+  position: relative;
+  width: 100%;
+  z-index: 1;
+}

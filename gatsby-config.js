@@ -181,12 +181,6 @@ module.exports = {
     'gatsby-transformer-sharp',
     'gatsby-plugin-sharp',
     {
-      resolve: 'gatsby-plugin-transition-link',
-      options: {
-        layout: require.resolve(`./src/components/organisms/layout/Layout.js`),
-      },
-    },
-    {
       resolve: `gatsby-plugin-manifest`,
       options: {
         name: 'Vasilis Chatzipanagiotis | Freelance Software Engineer',
@@ -202,9 +196,16 @@ module.exports = {
       resolve: `gatsby-plugin-postcss`,
       options: {
         postCssPlugins: [
-          require(`postcss-preset-env`)({ stage: 0 }),
-          require('postcss-custom-media')({
-            importFrom: './src/styles/variables.css',
+          // Makes the @custom-media rules of variables.css known in every file
+          require('@csstools/postcss-global-data')({
+            files: ['./src/styles/variables.css'],
+          }),
+          require(`postcss-preset-env`)({
+            stage: 0,
+            features: {
+              'custom-properties': false,
+              'nesting-rules': { edition: '2021' },
+            },
           }),
         ],
       },

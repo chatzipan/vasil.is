@@ -11,7 +11,7 @@ import GreekFlag from '../assets/svgs/flag_greece.svg'
 
 import { useUI } from '../hooks'
 
-import styles from './about.module.css'
+import * as styles from './about.module.css'
 
 const AboutPage = () => {
   const {

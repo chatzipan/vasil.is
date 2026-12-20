@@ -10,7 +10,7 @@ import CellularLogo from '../assets/images/cellular_logo.png'
 
 import { useUI } from '../hooks'
 
-import styles from './projects.module.css'
+import * as styles from './projects.module.css'
 
 const ProjectsOverviewPage = ({ projects }) => {
   const { t } = useTranslation()

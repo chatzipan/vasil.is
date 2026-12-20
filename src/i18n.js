@@ -6,23 +6,32 @@ import translation_de from './locales/de/translations.json'
 import translation_en from './locales/en-GB/translations.json'
 import translation_el from './locales/el/translations.json'
 
+const resources = {
+  en: { translation: translation_en },
+  'en-GB': { translation: translation_en },
+  'en-US': { translation: translation_en },
+  de: { translation: translation_de },
+  'de-CH': { translation: translation_de },
+  'de-DE': { translation: translation_de },
+  el: { translation: translation_el },
+}
+
 i18n
   .use(LanguageDetector)
   .use(initReactI18next)
   .init({
     fallbackLng: 'en-GB',
+    // Always start in English, like the server HTML. The browser language is
+    // applied after the first render (see UIContext).
+    lng: 'en-GB',
     debug: process.env.NODE_ENV === 'development',
+    // Initialise synchronously, so the texts are there for the first render.
+    // React 18 needs the first render to match the server HTML.
+    initAsync: false,
+    resources,
     react: {
       useSuspense: false,
     },
   })
-
-i18n.addResourceBundle('en', 'translation', translation_en)
-i18n.addResourceBundle('en-GB', 'translation', translation_en)
-i18n.addResourceBundle('en-US', 'translation', translation_en)
-i18n.addResourceBundle('de', 'translation', translation_de)
-i18n.addResourceBundle('de-CH', 'translation', translation_de)
-i18n.addResourceBundle('de-DE', 'translation', translation_de)
-i18n.addResourceBundle('el', 'translation', translation_el)
 
 export default i18n

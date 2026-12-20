@@ -46,7 +46,8 @@ export const UIProvider = ({ children, location }) => {
         ? window.localStorage.getItem('theme')
         : 'light'
 
-    setTheme(initialTheme)
+    // On a first visit nothing is stored yet. Fall back to the light theme.
+    setTheme(initialTheme || 'light')
     if (!window.localStorage.getItem('theme')) {
       window.localStorage.setItem('theme', 'light')
     }
@@ -74,6 +75,18 @@ export const UIProvider = ({ children, location }) => {
     },
     [i18n, setLanguage]
   )
+
+  // The first render is always English, so it matches the server HTML.
+  // After that, switch to the language of the browser.
+  useEffect(() => {
+    const detector = i18n.services && i18n.services.languageDetector
+    const detected = detector ? detector.detect() : null
+    const browserLanguage = Array.isArray(detected) ? detected[0] : detected
+
+    if (browserLanguage && browserLanguage !== i18n.language) {
+      selectLanguage(browserLanguage)
+    }
+  }, [])
 
   useEffect(() => {
     if (language.includes('en-' && language !== 'en-GB')) {
