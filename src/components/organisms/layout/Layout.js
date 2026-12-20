@@ -51,7 +51,6 @@ class Layout extends Component {
             siteUrl: url,
             title,
             titleTemplate,
-            twitterUsername,
           },
         },
       },
@@ -69,7 +68,11 @@ class Layout extends Component {
     return (
       <I18nextProvider i18n={getI18n(language)}>
         <Helmet
-          htmlAttributes={{ lang: language }}
+          htmlAttributes={{
+            // The home page is longer than the screen, see layout.css
+            class: basePath === '/' ? 'scroll-page' : '',
+            lang: language,
+          }}
           title={title}
           titleTemplate={titleTemplate}
         >
@@ -93,7 +96,6 @@ class Layout extends Component {
           <meta property="og:title" content={title} />
           <meta property="og:image" content={logoUrl} />
           <meta name="twitter:card" content="summary_large_image" />
-          <meta name="twitter:creator" content={twitterUsername} />
           <meta name="twitter:title" content={title} />
           <meta name="twitter:description" content={description} />
           <meta name="twitter:image" content={logoUrl} />

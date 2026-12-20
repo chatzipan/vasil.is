@@ -32,6 +32,14 @@
     }
   }
 
+  /* A page that is longer than the screen. Without `will-change`, so the
+     fixed sidebars stay on the screen while the page scrolls. */
+  &.scroll {
+    height: auto;
+    min-height: 100%;
+    will-change: auto;
+  }
+
   &.navOpen {
     /* 2px is the width of vertical line */
     transform: translateX(calc(44vw + 2px));

@@ -35,6 +35,21 @@ body {
   overflow: hidden;
 }
 
+/* A page that is longer than the screen: the wrappers grow with it */
+html.scroll-page #gatsby-focus-wrapper {
+  height: auto;
+  min-height: 100%;
+  overflow: visible;
+  overflow-x: clip;
+}
+
+html.scroll-page .tl-edges,
+html.scroll-page .tl-wrapper {
+  float: none;
+  height: auto;
+  overflow: visible;
+}
+
 article,
 aside,
 details,

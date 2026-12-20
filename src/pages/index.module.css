@@ -1,89 +1,60 @@
 @import '../styles/variables.css';
 
-.row {
-  display: flex;
-  flex-wrap: wrap;
-  transition: all 0.5s;
-  transition: opacity 1s;
-  height: 100%;
-  align-items: center;
-  opacity: 1;
+.home {
+  --text: var(--grey-dark);
+  --muted: #666;
+  --accent: var(--orange);
+  --line: var(--grey-light);
 
-  &.blur {
-    & .hi,
-    & .clientText,
-    & .clientBtn:not(.focused),
-    & .experience,
-    & .name {
-      animation: blur 0.5s ease-in forwards;
-
-      @media (--tablet) {
-        animation: none;
-      }
-    }
-  }
-
-  &.hide {
-    & .hi,
-    & .clientText,
-    & .clientBtn,
-    & .experience,
-    & .intro,
-    & .name {
-      transition: all 0.5s !important;
-      filter: blur(10px) !important;
-      opacity: 0 !important;
-    }
-  }
-
-  &.unblur {
-    & .hi,
-    & .clientText,
-    & .clientBtn:not(.focused),
-    & .experience,
-    & .name {
-      transform: translateX(10px);
-      opacity: 0;
-      filter: blur(3px);
-      animation: unblur 0.5s ease-in forwards;
-    }
-  }
-
-  &.dark .hi {
-    color: var(--white);
-  }
-}
-
-.main {
+  color: var(--text);
+  font-size: clamp(0.9rem, 0.55rem + 0.55vw, 1.3rem);
+  line-height: 1.5;
+  padding-bottom: 8vw;
   text-align: left;
-  font-family: inherit;
-  transition: all 0.5s;
-  font-weight: normal;
-  will-change: transform;
-  color: var(--grey);
-  font-size: 1.7vw;
+  width: 72%;
 
   @media (--tablet) {
-    font-size: 3vw;
+    width: 100%;
   }
 
   @media (--mobile) {
-    font-size: 4vw;
+    padding-bottom: 16vw;
     width: 74vw;
+  }
+
+  &.dark {
+    --text: var(--white);
+    --muted: #c9d6e2;
+    --accent: var(--petrol);
+    --line: rgba(255, 255, 255, 0.35);
+  }
+
+  & a:focus-visible {
+    outline: 2px solid var(--text);
+    outline-offset: 4px;
   }
 }
 
+/* Hero: fills the first screen, like the old start page */
+
+.hero {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 12vh 0;
+}
+
 .intro {
-  font-family: inherit;
-  width: 60%;
-  line-height: 1.2;
   color: inherit;
+  font-family: inherit;
   font-size: inherit;
-  margin-bottom: 1vw;
+  font-weight: normal;
+  line-height: 1.2;
+  margin: 0 0 1vw;
 
   @media (--tablet) {
     margin-bottom: 2vw;
-    width: 100%;
   }
 
   @media (--mobile) {
@@ -92,20 +63,26 @@
 }
 
 .hi {
-  font-weight: normal;
-  font-size: inherit;
-  color: inherit;
+  animation: reveal 1.5s ease-in;
+  color: var(--muted);
   display: block;
+  font-size: clamp(1rem, 1.7vw, 2.4rem);
   margin-bottom: 1.5vw;
-  animation: revealName 1.5s ease-in;
+
+  @media (--tablet) {
+    font-size: 3vw;
+  }
+
+  @media (--mobile) {
+    font-size: 4vw;
+  }
 }
 
 .name {
-  color: var(--orange);
-  font-weight: normal;
+  animation: reveal 2.5s ease-in;
+  color: var(--accent);
   display: block;
-  font-size: 3.6vw;
-  animation: revealName 2.5s ease-in;
+  font-size: clamp(2rem, 3.6vw, 5rem);
 
   @media (--tablet) {
     font-size: 4.5vw;
@@ -114,168 +91,193 @@
   @media (--mobile) {
     font-size: 7vw;
   }
-
-  &.dark {
-    color: var(--petrol);
-  }
 }
 
-.clients,
-.experience {
-  width: 61%;
-  text-align: left;
-  color: var(--grey-dark);
-  font-weight: normal;
-  font-family: inherit;
+.headline {
+  animation: reveal 3s ease-in;
+  color: var(--text);
+  font-size: clamp(1rem, 1.7vw, 2.4rem);
   line-height: 1.4;
-  font-size: inherit;
-  animation: revealName 3s ease-in;
-  margin-bottom: 2vw;
+  margin: 0 0 2vw;
 
   @media (--tablet) {
+    font-size: 3vw;
     margin-bottom: 3vw;
-    width: 100%;
   }
 
   @media (--mobile) {
+    font-size: 4.4vw;
+    margin-bottom: 5vw;
+  }
+}
+
+.lead {
+  animation: reveal 3.5s ease-in;
+  margin: 0 0 2.5vw;
+  max-width: 46em;
+
+  @media (--tablet) {
     margin-bottom: 4vw;
   }
 
-  &.dark {
-    color: var(--white);
+  @media (--mobile) {
+    margin-bottom: 7vw;
   }
 }
 
-.clientText {
-  color: inherit;
+.actions {
+  animation: reveal 4s ease-in;
+  margin: 0;
+}
+
+.button {
+  border: 2px solid var(--accent);
+  color: var(--text);
+  display: inline-block;
+  font-weight: 700;
+  padding: 0.7em 1.4em;
+  text-decoration: none;
+  transition: background-color 0.3s, color 0.3s;
+
+  &:hover,
+  &:focus-visible {
+    background-color: var(--accent);
+    color: var(--black);
+  }
+}
+
+/* Sections */
+
+.section {
+  border-top: 1px dashed var(--line);
+  padding: 5vw 0 2vw;
+
+  @media (--tablet) {
+    padding: 8vw 0 3vw;
+  }
+
+  @media (--mobile) {
+    padding: 12vw 0 4vw;
+  }
+}
+
+.title,
+.groupTitle,
+.cardTitle {
+  /* The global styles give h4 and smaller headings another font */
+  font-family: inherit;
+}
+
+.title {
+  color: var(--text);
+  font-size: 1em;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  line-height: 1.3;
+  margin: 0 0 2em;
+  text-transform: uppercase;
+
+  &:before {
+    background-color: var(--accent);
+    content: '';
+    display: block;
+    height: 3px;
+    margin-bottom: 1em;
+    width: 2.5em;
+  }
+}
+
+.group {
+  margin-bottom: 3em;
+}
+
+.groupTitle {
+  color: var(--muted);
+  font-size: 1em;
+  font-weight: normal;
+  line-height: 1.3;
+  margin: 0 0 1.2em;
+}
+
+.cards {
+  display: grid;
+  gap: 2em 3em;
+  grid-template-columns: repeat(auto-fill, minmax(17em, 1fr));
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.card {
+  margin: 0;
+}
+
+.cardTitle {
+  color: var(--text);
+  font-size: 1.1em;
+  font-weight: 700;
+  line-height: 1.3;
+  margin: 0 0 0.5em;
+}
+
+.cardText,
+.text {
+  margin: 0 0 0.8em;
+  max-width: 46em;
+}
+
+.outcome {
+  font-weight: 700;
+  margin-top: 1.2em;
+}
+
+.tags {
+  color: var(--muted);
+  font-size: 0.9em;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.tag {
+  /* inline-block: a name like "Engel & Völkers" stays on one line */
+  display: inline-block;
+  margin: 0;
+  white-space: pre;
+
+  &:not(:last-child):after {
+    content: ' · ';
+  }
 }
 
 .clients {
-  @media (--tablet) {
-    width: 100%;
-  }
+  font-size: 1em;
+  line-height: 1.9;
+  max-width: 46em;
 }
 
-.experience {
-  font-size: 2.5vw;
-
-  @media (--tablet) {
-    font-size: 3.2vw;
-  }
-
-  @media (--mobile) {
-    font-size: 4vw;
-  }
-}
-
-.clientBtn {
-  cursor: pointer;
-  background-color: transparent;
-  transition: all 0.5s;
-  border: 0;
+.links {
+  list-style: none;
+  margin: 0;
   padding: 0;
+
+  & li {
+    margin: 0 0 0.6em;
+  }
+}
+
+.link {
+  border-bottom: 1px dashed var(--muted);
   color: inherit;
-  border-bottom: 1px dashed var(--grey);
   text-decoration: none;
+  transition: border-color 0.3s;
 
-  &.wasFocused.wasFocused.wasFocused {
-    filter: blur(0);
-    opacity: 1;
-    transform: translateX(0px);
-    animation: none;
-  }
-
-  &.focused {
-    border-bottom: 1px solid;
-    &.styleXing {
-      border-color: #00d296;
-    }
-    &.styleOTTO {
-      border-color: #db1f26;
-    }
-    &.styleZalando {
-      border-color: #be4b09;
-    }
-    &.styleVolkswagen {
-      border-color: #3978bd;
-    }
-    &.styleSinnerSchrader {
-      border-color: #6804c1;
-    }
+  &:hover {
+    border-bottom-color: var(--accent);
   }
 }
 
-.flag {
-  width: 2vw;
-
-  @media (--mobile) {
-    width: 3.5vw;
-  }
-}
-
-.flagWrapper {
-  vertical-align: middle;
-  margin-left: 0.5vw;
-
-  @media (--mobile) {
-    margin-left: 1vw;
-  }
-}
-
-@keyframes blur {
-  from {
-    filter: blur(0);
-    opacity: 1;
-    transform: translateX(0px);
-  }
-  50% {
-    filter: blur(0);
-    opacity: 1;
-    transform: translateX(0px);
-  }
-  100% {
-    filter: blur(5px);
-    opacity: 0.25;
-    transform: translateX(5px);
-  }
-}
-
-@keyframes hide {
-  from {
-    filter: blur(0);
-    opacity: 1;
-    transform: translateX(0px);
-  }
-  50% {
-    filter: blur(0);
-    opacity: 1;
-    transform: translateX(0px);
-  }
-  100% {
-    filter: blur(20px) !important;
-    opacity: 0 !important;
-  }
-}
-
-@keyframes unblur {
-  from {
-    filter: blur(5px);
-    opacity: 0.25;
-    transform: translateX(5px);
-  }
-  50% {
-    filter: blur(5px);
-    opacity: 0.25;
-    transform: translateX(5px);
-  }
-  100% {
-    filter: blur(0);
-    opacity: 1;
-    transform: translateX(0px);
-  }
-}
-
-@keyframes revealName {
+@keyframes reveal {
   from {
     filter: blur(1px);
     opacity: 0;
@@ -290,5 +292,20 @@
     filter: blur(0);
     opacity: 1;
     transform: translateX(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hi,
+  .name,
+  .headline,
+  .lead,
+  .actions {
+    animation: none;
+  }
+
+  .button,
+  .link {
+    transition: none;
   }
 }

@@ -1,203 +1,165 @@
-import React, {
-  Fragment,
-  useCallback,
-  useEffect,
-  useState,
-  useRef,
-} from 'react'
-import { StaticQuery, graphql } from 'gatsby'
+import React from 'react'
 import cx from 'classnames'
-import { Link } from 'gatsby'
-import { TransitionLink } from '../components/atoms'
-import { useTranslation } from 'react-i18next'
 import Helmet from 'react-helmet'
+import { useTranslation } from 'react-i18next'
 
-import { ProjectPreview } from '../components/molecules'
-import SwissFlag from '../assets/svgs/flag_switzerland.svg'
-
+import site from '../content/site'
 import { useUI } from '../hooks'
 
 import * as styles from './index.module.css'
 
-const HomePage = ({ projects }) => {
+const { about, clients, contact, hero, howIWork, person, stack, work } = site
+
+const HomePage = () => {
   const {
-    homepage: { setProjectPreviewOpen },
+    language: { language },
     theme: { theme },
   } = useUI()
-  const [lastFocusedClient, setLastFocusedClient] = useState('')
-  const [focusedClient, setFocusedClient] = useState(false)
-  const timeOutRef = useRef()
   const { t } = useTranslation()
-  const [timeout] = useState(false)
-  const [linkClicked, setLinkClicked] = useState(false)
-  const nameClass = cx(styles.name, { [styles.dark]: theme === 'dark' })
-  const yearsExperience = new Date().getFullYear() - 2014
-  const mainClass = cx(styles.row, {
-    [styles.blur]: focusedClient,
-    [styles.hide]: linkClicked,
-    [styles.unblur]: focusedClient === '' && !linkClicked,
-    [styles.dark]: theme === 'dark',
-  })
-  const clientsClass = cx(styles.clients, {
-    [styles.dark]: theme === 'dark',
-  })
-  const experienceClass = cx(styles.experience, {
-    [styles.dark]: theme === 'dark',
-  })
-
-  const handleClientHover = useCallback(client => {
-    timeOutRef.current = setTimeout(() => {
-      setFocusedClient(client)
-      setProjectPreviewOpen(true)
-      setLastFocusedClient(client)
-    }, 300)
-  }, [])
-
-  useEffect(() => {
-    if (linkClicked) {
-      clearTimeout(timeOutRef.current)
-    }
-  }, [linkClicked])
-
-  const handleMouseOut = useCallback(() => {
-    clearTimeout(timeOutRef.current)
-    setFocusedClient('')
-    setProjectPreviewOpen(false)
-  }, [])
-
-  const handleOnClick = useCallback(() => {
-    setFocusedClient('')
-    setProjectPreviewOpen(false)
-    setLinkClicked(true)
-  }, [])
-
-  const handleOnMoreClick = useCallback(() => {
-    setLinkClicked(true)
-  }, [])
+  // A text is either one string for all languages or one string per language
+  const text = value => (typeof value === 'string' ? value : value[language])
+  const requestCvUrl = `mailto:${person.email}?subject=${encodeURIComponent(
+    text(hero.requestCv.subject)
+  )}&body=${encodeURIComponent(text(hero.requestCv.body))}`
 
   return (
-    <>
+    <main className={cx(styles.home, styles[theme])}>
       <Helmet title={t('PAGE_TITLE_HOME')} />
-      <ProjectPreview
-        focusedProject={focusedClient}
-        lastFocusedProject={lastFocusedClient}
-      />
-      <main className={mainClass}>
-        <div className={styles.main}>
-          <h2 className={styles.intro}>
-            <span className={styles.hi}>{t('HOME_HALLO')}</span>
-            <span className={nameClass}>{t('HOME_ΝΑΜΕ')},</span>
-          </h2>
-          <h3 className={experienceClass}>
-            {t('HOME_OCCUPATION')}, {t('HOME_LOCATION')}
-            <span
-              aria-label={t('LABEL_SWITZERLAND')}
-              className={styles.flagWrapper}
-              title={t('LABEL_SWITZERLAND')}
-            >
-              <SwissFlag className={styles.flag} />.
-            </span>
-          </h3>
-          <h3 className={clientsClass}>
-            <span className={styles.clientText}>
-              {t('HOME_CLIENTS_INTRO', { yearsExperience })}&nbsp;
-            </span>
-            {projects.map(({ client }, i) => {
-              const clientBtnClasses = cx(styles.clientBtn, {
-                [styles.focused]: client === focusedClient,
-                [styles.wasFocused]: client === lastFocusedClient,
-                [styles['style' + lastFocusedClient]]: lastFocusedClient,
-              })
 
-              return (
-                <Fragment key={client}>
-                  <TransitionLink
-                    className={clientBtnClasses}
-                    exit={{ delay: 0.5 }}
-                    onBlur={handleMouseOut}
-                    onClick={handleOnClick}
-                    onFocus={() => handleClientHover(client)}
-                    onMouseOver={() => handleClientHover(client)}
-                    onMouseOut={handleMouseOut}
-                    tabIndex="0"
-                    to={`/projects/${client.toLowerCase()}`}
-                  >
-                    {client}
-                  </TransitionLink>
-                  <span className={styles.clientText}>
-                    {i === projects.length - 1 ? ' ' : ', '}
-                  </span>
-                </Fragment>
-              )
-            })}
-            <span className={styles.clientText}>
-              {t('LABEL_AND')}&nbsp;
-              <TransitionLink
-                className={styles.clientBtn}
-                exit={{ delay: 0.5 }}
-                onClick={handleOnMoreClick}
-                to="/projects"
-              >
-                {t('LABEL_MORE')}
-              </TransitionLink>
-              ,&nbsp;{t('HOME_CLIENTS_SUBJECT')}
-            </span>
-          </h3>
-          <h3 className={clientsClass}>
-            <span className={styles.clientText}>
-              {t('HOME_READ_MORE')}&nbsp;
-              <TransitionLink
-                className={styles.clientBtn}
-                exit={{ delay: 0.5 }}
-                onClick={handleOnMoreClick}
-                to="/about"
-              >
-                {t('HOME_ABOUT_ME')}
-              </TransitionLink>
-              &nbsp;{t('HOME_OR')}&nbsp;
-              <a
-                className={styles.clientBtn}
-                href={`mailto:vchatzipan@gmail.com?${t('LABEL_EMAIL_SUBJECT')}`}
-                rel="noopener noreferrer"
-                target="_blank"
-              >
-                {t('HOME_GET_IT_TOUCH')}.
-              </a>
-            </span>
-          </h3>
+      <section className={styles.hero}>
+        <h1 className={styles.intro}>
+          <span className={styles.hi}>{text(hero.greeting)}</span>{' '}
+          <span className={styles.name}>{text(person.name)}</span>
+        </h1>
+        <p className={styles.headline}>{hero.headline}</p>
+        <p className={styles.lead}>
+          {text(hero.intro)} {text(hero.availability)}
+        </p>
+        <p className={styles.actions}>
+          <a className={styles.button} href={requestCvUrl}>
+            {text(hero.requestCv.label)}
+          </a>
+        </p>
+      </section>
+
+      <section aria-labelledby="work" className={styles.section}>
+        <h2 className={styles.title} id="work">
+          {text(work.title)}
+        </h2>
+        {work.themes.map(workTheme => (
+          <div className={styles.group} key={workTheme.id}>
+            <h3 className={styles.groupTitle}>{text(workTheme.title)}</h3>
+            <ul className={styles.cards}>
+              {work.projects
+                .filter(project => project.theme === workTheme.id)
+                .map(project => (
+                  <li className={styles.card} key={project.id}>
+                    <h4 className={styles.cardTitle}>{text(project.name)}</h4>
+                    <p className={styles.cardText}>{text(project.summary)}</p>
+                    <ul
+                      aria-label={t('PROJECT_PREVIEW_STACK')}
+                      className={styles.tags}
+                    >
+                      {project.stack.map(item => (
+                        <li className={styles.tag} key={item}>
+                          {item}
+                        </li>
+                      ))}
+                    </ul>
+                  </li>
+                ))}
+            </ul>
+          </div>
+        ))}
+      </section>
+
+      <section aria-labelledby="how-i-work" className={styles.section}>
+        <h2 className={styles.title} id="how-i-work">
+          {text(howIWork.title)}
+        </h2>
+        <p className={styles.text}>{text(howIWork.intro)}</p>
+        <ul className={styles.tags}>
+          {howIWork.practices.map(practice => (
+            <li className={styles.tag} key={practice.en}>
+              {text(practice)}
+            </li>
+          ))}
+        </ul>
+        <p className={cx(styles.text, styles.outcome)}>
+          {text(howIWork.outcome)}
+        </p>
+      </section>
+
+      <section aria-labelledby="stack" className={styles.section}>
+        <h2 className={styles.title} id="stack">
+          {text(stack.title)}
+        </h2>
+        <div className={styles.cards}>
+          {stack.groups.map(group => (
+            <div className={styles.card} key={group.title.en}>
+              <h3 className={styles.cardTitle}>{text(group.title)}</h3>
+              <ul className={styles.tags}>
+                {group.items.map(item => (
+                  <li className={styles.tag} key={item}>
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </div>
-      </main>
-    </>
+      </section>
+
+      <section aria-labelledby="clients" className={styles.section}>
+        <h2 className={styles.title} id="clients">
+          {text(clients.title)}
+        </h2>
+        <ul className={cx(styles.tags, styles.clients)}>
+          {clients.names.map(name => (
+            <li className={styles.tag} key={name}>
+              {name}
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section aria-labelledby="about" className={styles.section}>
+        <h2 className={styles.title} id="about">
+          {text(about.title)}
+        </h2>
+        {about.paragraphs.map(paragraph => (
+          <p className={styles.text} key={paragraph.en}>
+            {text(paragraph)}
+          </p>
+        ))}
+      </section>
+
+      <section aria-labelledby="contact" className={styles.section}>
+        <h2 className={styles.title} id="contact">
+          {text(contact.title)}
+        </h2>
+        <p className={styles.text}>{text(contact.text)}</p>
+        <ul className={styles.links}>
+          <li>
+            <a className={styles.link} href={`mailto:${person.email}`}>
+              {person.email}
+            </a>
+          </li>
+          {person.links.map(link => (
+            <li key={link.id}>
+              <a
+                className={styles.link}
+                href={link.url}
+                rel="noopener noreferrer"
+              >
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    </main>
   )
 }
 
-export default props => (
-  <StaticQuery
-    query={graphql`
-      query {
-        site {
-          siteMetadata {
-            description
-            keywords
-            mainProjects {
-              client
-            }
-            ownProjects {
-              client
-            }
-            siteUrl
-            title
-            titleTemplate
-            twitterUsername
-            image
-          }
-        }
-      }
-    `}
-    render={({
-      site: {
-        siteMetadata: { mainProjects },
-      },
-    }) => <HomePage projects={mainProjects} {...props} />}
-  />
-)
+export default HomePage

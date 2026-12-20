@@ -5,9 +5,7 @@ import { useTranslation } from 'react-i18next'
 
 import Email from '../../../assets/svgs/email.svg'
 import LinkedIn from '../../../assets/svgs/linkedin.svg'
-import Twitter from '../../../assets/svgs/twitter.svg'
 import Github from '../../../assets/svgs/git.svg'
-import Xing from '../../../assets/svgs/xing_icon.svg'
 import { useUI } from '../../../hooks'
 
 import * as styles from './SocialSideBar.module.css'
@@ -18,20 +16,12 @@ const logos = [
     url: 'https://www.linkedin.com/in/vasilis-chatzipanagiotis',
   },
   {
-    Logo: Twitter,
-    url: 'https://twitter.com/__vasilis',
-  },
-  {
     Logo: Github,
     url: 'https://github.com/chatzipan',
   },
-  {
-    Logo: Xing,
-    url: 'https://www.xing.com/profile/Vasilis_Chatzipanagiotis/cv',
-  },
 ]
 
-const SocialSideBar = () => {
+const SocialSideBar = ({ pinned }) => {
   const { t } = useTranslation()
   const {
     homepage: { projectPreviewOpen },
@@ -39,6 +29,7 @@ const SocialSideBar = () => {
   } = useUI()
   const sidebarClasses = cx(styles.sidebar, {
     [styles.covered]: projectPreviewOpen,
+    [styles.pinned]: pinned,
   })
 
   return (
@@ -56,11 +47,7 @@ const SocialSideBar = () => {
         </li>
         {logos.map(({ Logo, url }, i) => (
           <li className={styles.listItem} key={i}>
-            <a
-              href={url}
-              rel="noopener noreferrer"
-              target="_blank"
-            >
+            <a href={url} rel="noopener noreferrer" target="_blank">
               <Logo className={cx(styles.logo, styles[theme])} />
             </a>
           </li>
@@ -71,6 +58,7 @@ const SocialSideBar = () => {
 }
 
 SocialSideBar.propTypes = {
+  pinned: PropTypes.bool,
   theme: PropTypes.oneOf(['dark', 'light']),
 }
 

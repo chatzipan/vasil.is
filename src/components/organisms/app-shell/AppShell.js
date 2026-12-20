@@ -22,10 +22,12 @@ const AppShell = ({ children, isProjectPage, location, projects }) => {
   const basePath = stripLanguage(location.pathname)
   const isAboutPage = ['/about/', '/about'].includes(basePath)
   const isProjects = ['/projects/', '/projects'].includes(basePath)
+  const isHome = basePath === '/'
   const [isNavOpen, setIsNavOpen] = useState(false)
   const classes = cx(styles.app, styles[theme], {
     [styles.isProjectPage]: isProjectPage && !isAboutPage && !isProjects,
     [styles.navOpen]: isNavOpen,
+    [styles.scroll]: isHome,
   })
   const menuClasses = cx(styles.menu, styles[theme], {
     [styles.navOpen]: isNavOpen,
@@ -74,7 +76,9 @@ const AppShell = ({ children, isProjectPage, location, projects }) => {
         toggleNav={toggleNav}
       />
       <div className={styles.page}>{children}</div>
-      {(!isProjectPage || isAboutPage || isProjects) && <SocialSideBar />}
+      {(!isProjectPage || isAboutPage || isProjects) && (
+        <SocialSideBar pinned={isHome} />
+      )}
     </div>
   )
 }
