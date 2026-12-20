@@ -167,7 +167,7 @@ const work = {
       ],
     },
     {
-      id: 'engel',
+      id: 'engel-voelkers',
       theme: 'frontend',
       name: 'Engel & Völkers',
       summary: {
