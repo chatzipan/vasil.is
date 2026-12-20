@@ -45,7 +45,7 @@
   position: relative;
   color: currentColor;
 
-  &:not(:nth-child(6)) {
+  &:not(:last-child) {
     margin-bottom: 1.2vw;
 
     @media (--tablet) {
