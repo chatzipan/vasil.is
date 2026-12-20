@@ -304,49 +304,139 @@
   }
 }
 
-/* Project page */
+/* Project page: the content on the left, a panel in the colours of the
+   client on the right, as on the older project pages */
 
-.projectHeader {
-  padding: 9vw 0 4vw;
+.caseStudy {
+  align-items: flex-start;
+  display: flex;
 
   @media (--tablet) {
-    padding: 16vw 0 6vw;
-  }
-
-  @media (--mobile) {
-    padding: 24vw 0 8vw;
+    display: block;
   }
 }
 
-.projectName {
-  animation: reveal 1.5s ease-in;
-  color: var(--accent);
+.panel {
+  align-items: center;
+  animation: revealPanel 1s ease-out;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  height: 100vh;
+  justify-content: space-around;
+  order: 1;
+  position: sticky;
+  top: 0;
+  width: 44vw;
+
+  @media (--tablet) {
+    align-items: flex-start;
+    height: auto;
+    padding: 12vw 6vw 8vw;
+    position: static;
+    width: 100%;
+  }
+
+  @media (--mobile) {
+    padding: 14vw 8vw 8vw 25vw;
+    width: 100vw;
+  }
+}
+
+.panelName {
+  color: white;
   font-family: inherit;
-  font-size: clamp(1.8rem, 3.2vw, 4.4rem);
-  font-weight: normal;
-  line-height: 1.2;
-  margin: 0 0 0.4em;
+  font-size: 3.4vw;
+  font-weight: 700;
+  line-height: 1.15;
+  margin: 0;
+  padding-top: 7vw;
+  text-align: center;
+  width: 32vw;
 
   @media (--tablet) {
-    font-size: 5vw;
+    font-size: 6.5vw;
+    margin-bottom: 7vw;
+    padding-top: 0;
+    text-align: left;
+    width: auto;
   }
 
   @media (--mobile) {
-    font-size: 7vw;
+    font-size: 8.5vw;
   }
 }
 
-.projectRole {
-  animation: reveal 2s ease-in;
-  color: var(--muted);
-  margin: 0 0 1.6em;
+.panelList {
+  margin: 0 5vw;
+  padding: 0;
+  text-align: right;
+  width: 27vw;
+
+  @media (--tablet) {
+    margin: 0;
+    text-align: left;
+    width: auto;
+  }
+}
+
+.panelLabel {
+  font-size: 1.3vw;
+  font-weight: 900;
+  margin-bottom: 0;
+  text-transform: uppercase;
+
+  @media (--tablet) {
+    font-size: 2.4vw;
+  }
+
+  @media (--mobile) {
+    font-size: 4vw;
+  }
+}
+
+.panelValue {
+  color: white;
+  font-size: 1.4vw;
+  line-height: 1.4;
+  margin: 0 0 0.7vw;
+
+  @media (--tablet) {
+    font-size: 2.6vw;
+    margin-bottom: 2.5vw;
+  }
+
+  @media (--mobile) {
+    font-size: 3.7vw;
+    margin-bottom: 4vw;
+  }
+}
+
+.caseContent {
+  padding: 5vw 4vw 6vw 0;
+  width: 50vw;
+
+  @media (--tablet) {
+    padding: 8vw 0 10vw;
+    width: 100%;
+  }
+
+  @media (--mobile) {
+    padding: 10vw 8vw 16vw 14vw;
+    width: 100vw;
+  }
 }
 
 .projectLead {
-  animation: reveal 2.5s ease-in;
+  animation: reveal 1.5s ease-in;
   font-size: 1.15em;
-  margin: 0;
+  margin: 0 0 3vw;
   max-width: 40em;
+
+  @media (--tablet) {
+    margin-bottom: 6vw;
+  }
 }
 
 .list {
@@ -488,6 +578,24 @@
   padding: 3vw 0 0;
 }
 
+@keyframes revealPanel {
+  from {
+    filter: blur(3px);
+    opacity: 0;
+    transform: translateX(10px);
+  }
+  50% {
+    filter: blur(3px);
+    opacity: 0;
+    transform: translateX(10px);
+  }
+  100% {
+    filter: blur(0);
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
 @keyframes reveal {
   from {
     filter: blur(1px);
@@ -512,8 +620,7 @@
   .headline,
   .lead,
   .actions,
-  .projectName,
-  .projectRole,
+  .panel,
   .projectLead {
     animation: none;
   }

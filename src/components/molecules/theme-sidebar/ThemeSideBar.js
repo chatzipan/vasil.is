@@ -65,8 +65,7 @@ const ThemeSideBar = ({ isProjectPage, location, projects, toggleNav }) => {
   const classes = cx(styles.sidebar, {
     [styles.dark]: theme === 'dark',
     [styles.long]: isLongPage(basePath),
-    [styles.withBlendMode]:
-      isProjectPage && !isAboutPage && !isProjectsPage && !isLongPage(basePath),
+    [styles.withBlendMode]: isProjectPage && !isAboutPage && !isProjectsPage,
   })
 
   const current = basePath.split('/')[2]

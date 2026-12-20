@@ -3,6 +3,9 @@
  * spelling) and Greek (el). Written by hand. See CLAUDE.md for the rules
  * every text here has to follow.
  *
+ * `brand` holds the colours of the client, for the panel next to the text.
+ * They follow the colours on the client's own website.
+ *
  * The name and the summary of a project are in site.js (work.projects),
  * under the same id. The id is also the last part of the URL.
  *
@@ -39,6 +42,16 @@ const projects = [
       el: 'AI startup (stealth)',
     },
     role: 'AI Agentic Engineer',
+    sector: {
+      en: 'Artificial intelligence',
+      de: 'Künstliche Intelligenz',
+      el: 'Τεχνητή νοημοσύνη',
+    },
+    // Neutral colours on purpose: this page shows no brand of the client
+    brand: {
+      gradient: ['#6a6a6a', '#3a3a3a 40%', '#1f1f1f 75%', '#111111'],
+      label: '#bdbdbd',
+    },
     task: {
       en:
         'An AI platform that reads technical documents (PDF). Vision-language models detect components in the documents and write them as annotations into a graph database. The platform also opens its functions to AI agents: through WebMCP (tools that run directly in the web page) and through a built-in chat assistant.',
@@ -329,6 +342,11 @@ const projects = [
   {
     id: 'happyhotel',
     role: 'Fullstack Developer, Agentic AI',
+    sector: { en: 'Hospitality', de: 'Hotellerie', el: 'Φιλοξενία' },
+    brand: {
+      gradient: ['#2dc3a8', '#3373eb 35%', '#0b6ce3 55%', '#130b45'],
+      label: '#c9d3ea',
+    },
     task: {
       en:
         'happyhotel is a SaaS platform for hotel revenue management: price recommendations, automated pricing and competitor rates. With the AI chat assistant “Revenue Copilot”, revenue managers ask questions about prices, analytics and hotel configuration.',
@@ -443,6 +461,11 @@ const projects = [
   {
     id: 'ubs',
     role: 'Frontend Architect',
+    sector: { en: 'Banking', de: 'Banken', el: 'Τραπεζικός τομέας' },
+    brand: {
+      gradient: ['#e60000', '#8f0000 40%', '#1c1c1c 80%'],
+      label: '#ff8a8a',
+    },
     task: {
       en:
         'Bank-internal applications and reusable components for UBS Card Center, as part of the company’s frontend architecture team.',
@@ -512,6 +535,11 @@ const projects = [
   {
     id: 'engel-voelkers',
     role: 'Senior Fullstack Engineer',
+    sector: { en: 'Real estate', de: 'Immobilien', el: 'Ακίνητα' },
+    brand: {
+      gradient: ['#ff5a4d', '#e60000 35%', '#c80000 60%', '#910f05'],
+      label: '#ffd0c8',
+    },
     task: {
       en:
         'A greenfield platform for global real-estate search. The German-speaking market has regulated accessibility requirements, so new features had to meet WCAG 2.1 Level AA and BitV 2.0.',
@@ -574,6 +602,11 @@ const projects = [
   {
     id: 'sanitas',
     role: 'Lead Fullstack Engineer',
+    sector: { en: 'Insurance', de: 'Versicherung', el: 'Ασφάλειες' },
+    brand: {
+      gradient: ['#8ecc66', '#43aa00 25%', '#00765a 55%', '#05634d'],
+      label: '#c3fac8',
+    },
     task: {
       en:
         'The customer portal of the insurer Sanitas: a migration away from Polymer, and new features according to WCAG 2.1 AA.',
@@ -638,6 +671,15 @@ const projects = [
   {
     id: 'swisscom',
     role: 'Software Architect',
+    sector: {
+      en: 'Telecommunications',
+      de: 'Telekommunikation',
+      el: 'Τηλεπικοινωνίες',
+    },
+    brand: {
+      gradient: ['#147df5', '#0445c8 35%', '#0537a5 60%', '#001155'],
+      label: '#a9cdff',
+    },
     task: {
       en:
         'An MVP of an online streaming platform for Swisscom events, including Q&A sessions between participants and organisers.',
@@ -686,6 +728,11 @@ const projects = [
   {
     id: 'rwe',
     role: 'Senior Software Engineer',
+    sector: { en: 'Energy', de: 'Energie', el: 'Ενέργεια' },
+    brand: {
+      gradient: ['#3ed8c3', '#00a19f 30%', '#1d4477 70%'],
+      label: '#3ed8c3',
+    },
     task: {
       en:
         'Internal applications for monitoring and event management of power plants and energy facilities, in an NX monorepo. There was no dedicated design team.',
@@ -748,6 +795,15 @@ const projects = [
   {
     id: 'stadt-zuerich',
     role: 'Fullstack Developer',
+    sector: {
+      en: 'Public sector',
+      de: 'Öffentlicher Sektor',
+      el: 'Δημόσιος τομέας',
+    },
+    brand: {
+      gradient: ['#4a40e0', '#0f05a0 45%', '#0a0370'],
+      label: '#b9b5ff',
+    },
     task: {
       en:
         'The eGovernment platform of the City of Zurich for permits and applications: several specialised portals and the internal case-processing system, with integrations into other systems.',
@@ -803,6 +859,11 @@ const projects = [
   {
     id: 'axa',
     role: 'Platform Engineer',
+    sector: { en: 'Insurance', de: 'Versicherung', el: 'Ασφάλειες' },
+    brand: {
+      gradient: ['#4658fc', '#0000d2 30%', '#00008f 60%', '#0c0e45'],
+      label: '#b7c6ff',
+    },
     task: {
       en:
         'Several OpenAPI backend services had their CI/CD pipelines on Jenkins. The pipelines moved to GitHub Actions and stayed in line with the existing release process.',
