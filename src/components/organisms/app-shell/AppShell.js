@@ -6,7 +6,6 @@ import { TransitionLink } from '../../atoms'
 import { SocialSideBar, ThemeSideBar } from '../../molecules'
 import detectTabbing from '../../../utils/accessibity'
 import { usePrevious, useUI } from '../../../hooks'
-import track from '../../../utils/track'
 
 import * as styles from './AppShell.module.css'
 
@@ -31,10 +30,6 @@ const AppShell = ({ children, isProjectPage, location, projects }) => {
   })
 
   const toggleNav = useCallback(() => {
-    track('toggle_menu', {
-      event_category: 'ui_options',
-      value: !isNavOpen ? 0 : 1,
-    })
     setIsNavOpen(!isNavOpen)
   }, [isNavOpen])
 

@@ -13,7 +13,6 @@ import Home from '../../../assets/svgs/home.svg'
 import ArrowRight from '../../../assets/svgs/chevron_right.svg'
 import ArrowLeft from '../../../assets/svgs/chevron_left.svg'
 import { useUI } from '../../../hooks'
-import track from '../../../utils/track'
 
 import * as styles from './ThemeSideBar.module.css'
 
@@ -86,24 +85,14 @@ const ThemeSideBar = ({ isProjectPage, location, projects, toggleNav }) => {
 
   const changeLanguage = useCallback(() => {
     selectLanguage(nextLang)
-    track('change_language', {
-      event_category: 'ui_options',
-      value: langs.indexOf(nextLang) + 1,
-    })
   }, [nextLang])
 
   const handleArrowsClick = useCallback(() => {
     handleLinkClick()
-    track('click_arrow_navigation', {
-      event_category: 'ui_options',
-    })
   }, [])
 
   const handleHomeClick = useCallback(() => {
     handleLinkClick()
-    track('click_home_button', {
-      event_category: 'ui_options',
-    })
   }, [])
 
   return (
