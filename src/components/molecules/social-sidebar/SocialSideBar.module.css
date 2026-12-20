@@ -26,6 +26,14 @@
   &.covered {
     z-index: 0;
   }
+
+  /* On a page that scrolls, the icons stay at the bottom of the screen */
+  &.pinned {
+    bottom: 0;
+    height: 100%;
+    position: fixed;
+    right: 0;
+  }
 }
 
 .list {
