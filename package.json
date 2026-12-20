@@ -36,9 +36,11 @@
     "start": "npm run develop",
     "lint": "eslint \"src/**/*.js\"",
     "format": "prettier --write \"src/**/*.js\"",
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "test": "node --test \"scripts/**/*.test.js\"",
     "clean": "gatsby clean",
-    "setup": "SHARP_IGNORE_GLOBAL_LIBVIPS=1 npm install"
+    "setup": "SHARP_IGNORE_GLOBAL_LIBVIPS=1 npm install",
+    "check:public": "node scripts/check-public.js",
+    "prepare": "git config core.hooksPath .githooks || true"
   },
   "repository": {
     "type": "git",

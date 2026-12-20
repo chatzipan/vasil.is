@@ -1,0 +1,3 @@
+#!/bin/sh
+# Blocks a commit message that contains a banned term.
+exec node scripts/check-public.js --file "$1"
