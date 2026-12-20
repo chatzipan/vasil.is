@@ -1,37 +1,42 @@
-import i18n from 'i18next'
-import LanguageDetector from 'i18next-browser-languagedetector'
-import { initReactI18next, useTranslation } from 'react-i18next'
+import i18next from 'i18next'
+import { initReactI18next } from 'react-i18next'
 
-import translation_de from './locales/de/translations.json'
-import translation_en from './locales/en-GB/translations.json'
-import translation_el from './locales/el/translations.json'
+import translationDe from './locales/de/translations.json'
+import translationEl from './locales/el/translations.json'
+import translationEn from './locales/en-GB/translations.json'
+import { defaultLanguage } from './utils/languages'
 
 const resources = {
-  en: { translation: translation_en },
-  'en-GB': { translation: translation_en },
-  'en-US': { translation: translation_en },
-  de: { translation: translation_de },
-  'de-CH': { translation: translation_de },
-  'de-DE': { translation: translation_de },
-  el: { translation: translation_el },
+  de: { translation: translationDe },
+  el: { translation: translationEl },
+  en: { translation: translationEn },
 }
 
-i18n
-  .use(LanguageDetector)
-  .use(initReactI18next)
-  .init({
-    fallbackLng: 'en-GB',
-    // Always start in English, like the server HTML. The browser language is
-    // applied after the first render (see UIContext).
-    lng: 'en-GB',
-    debug: process.env.NODE_ENV === 'development',
-    // Initialise synchronously, so the texts are there for the first render.
-    // React 18 needs the first render to match the server HTML.
-    initAsync: false,
-    resources,
-    react: {
-      useSuspense: false,
-    },
-  })
+const instances = {}
 
-export default i18n
+/*
+ * One i18next instance per language. The language of a page comes from its
+ * URL, so server and browser always render the same text.
+ */
+const getI18n = language => {
+  if (!instances[language]) {
+    const instance = i18next.createInstance()
+
+    instance.use(initReactI18next).init({
+      fallbackLng: defaultLanguage,
+      // Synchronous, so the texts are there for the first render
+      initAsync: false,
+      lng: language,
+      react: {
+        useSuspense: false,
+      },
+      resources,
+    })
+
+    instances[language] = instance
+  }
+
+  return instances[language]
+}
+
+export default getI18n
