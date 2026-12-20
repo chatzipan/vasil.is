@@ -1,14 +1,14 @@
 import React, { useCallback, useEffect, useState } from 'react'
 import PropTypes from 'prop-types'
 import cx from 'classnames'
-import TransitionLink from 'gatsby-plugin-transition-link'
+import { TransitionLink } from '../../atoms'
 
 import { SocialSideBar, ThemeSideBar } from '../../molecules'
 import detectTabbing from '../../../utils/accessibity'
 import { usePrevious, useUI } from '../../../hooks'
 import track from '../../../utils/track'
 
-import styles from './AppShell.module.css'
+import * as styles from './AppShell.module.css'
 
 if (typeof window !== 'undefined') {
   detectTabbing()

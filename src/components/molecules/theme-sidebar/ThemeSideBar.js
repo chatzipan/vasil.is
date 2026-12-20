@@ -2,7 +2,7 @@ import React, { useCallback } from 'react'
 import PropTypes from 'prop-types'
 import cx from 'classnames'
 import { Link } from 'gatsby'
-import TransitionLink from 'gatsby-plugin-transition-link'
+import { TransitionLink } from '../../atoms'
 import { useTranslation } from 'react-i18next'
 
 import Moon from '../../../assets/svgs/moon.svg'
@@ -15,7 +15,7 @@ import ArrowLeft from '../../../assets/svgs/chevron_left.svg'
 import { useUI } from '../../../hooks'
 import track from '../../../utils/track'
 
-import styles from './ThemeSideBar.module.css'
+import * as styles from './ThemeSideBar.module.css'
 
 const flags = {
   'de-DE': FlagDe,
@@ -65,9 +65,9 @@ const ThemeSideBar = ({ isProjectPage, location, projects, toggleNav }) => {
   } = useUI()
   const { t } = useTranslation()
   const FlagIcon = flags[language]
-  const transitionDelay = location.pathname === '/projects' ? 0.5 : 1
   const isAboutPage = ['/about', '/about/'].includes(location.pathname)
   const isProjectsPage = ['/projects', '/projects/'].includes(location.pathname)
+  const transitionDelay = isProjectsPage ? 0.5 : 1
   const classes = cx(styles.sidebar, {
     [styles.dark]: theme === 'dark',
     [styles.withBlendMode]: isProjectPage && !isAboutPage && !isProjectsPage,

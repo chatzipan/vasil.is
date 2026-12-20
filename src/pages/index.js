@@ -8,7 +8,7 @@ import React, {
 import { StaticQuery, graphql } from 'gatsby'
 import cx from 'classnames'
 import { Link } from 'gatsby'
-import TransitionLink from 'gatsby-plugin-transition-link'
+import { TransitionLink } from '../components/atoms'
 import { useTranslation } from 'react-i18next'
 import Helmet from 'react-helmet'
 
@@ -17,7 +17,7 @@ import SwissFlag from '../assets/svgs/flag_switzerland.svg'
 
 import { useUI } from '../hooks'
 
-import styles from './index.module.css'
+import * as styles from './index.module.css'
 
 const HomePage = ({ projects }) => {
   const {
@@ -30,7 +30,6 @@ const HomePage = ({ projects }) => {
   const { t } = useTranslation()
   const [timeout] = useState(false)
   const [linkClicked, setLinkClicked] = useState(false)
-  const lineClass = cx(styles.backgroundLine, { [styles.show]: focusedClient })
   const nameClass = cx(styles.name, { [styles.dark]: theme === 'dark' })
   const yearsExperience = new Date().getFullYear() - 2014
   const mainClass = cx(styles.row, {

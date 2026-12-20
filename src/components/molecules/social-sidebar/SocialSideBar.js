@@ -13,7 +13,7 @@ import Xing from '../../../assets/svgs/xing_icon.svg'
 import { useUI } from '../../../hooks'
 import track from '../../../utils/track'
 
-import styles from './SocialSideBar.module.css'
+import * as styles from './SocialSideBar.module.css'
 
 const logos = [
   {

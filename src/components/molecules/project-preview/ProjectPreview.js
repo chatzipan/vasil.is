@@ -5,7 +5,7 @@ import { StaticQuery, graphql } from 'gatsby'
 import { useTranslation } from 'react-i18next'
 
 import { Logo } from '../../atoms'
-import styles from './ProjectPreview.module.css'
+import * as styles from './ProjectPreview.module.css'
 import { useUI } from '../../../hooks'
 
 const ProjectPreview = ({
