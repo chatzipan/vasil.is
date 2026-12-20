@@ -32,9 +32,7 @@ const HomePage = () => {
           <span className={styles.name}>{text(person.name)}</span>
         </h1>
         <p className={styles.headline}>{hero.headline}</p>
-        <p className={styles.lead}>
-          {text(hero.intro)} {text(hero.availability)}
-        </p>
+        <p className={styles.lead}>{text(hero.intro)}</p>
         <p className={styles.actions}>
           <a className={styles.button} href={requestCvUrl}>
             {text(hero.requestCv.label)}

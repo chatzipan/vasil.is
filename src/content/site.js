@@ -37,18 +37,11 @@ const hero = {
   headline: 'AI Agentic Engineer / Senior Fullstack Engineer',
   intro: {
     en:
-      'I build LLM and agentic systems end to end, backed by more than ten years of frontend and fullstack work.',
+      'I build LLM and agentic systems end to end, on a base of frontend and fullstack engineering.',
     de:
-      'Ich baue LLM- und agentische Systeme von Anfang bis Ende, gestützt auf mehr als zehn Jahre Frontend- und Fullstack-Erfahrung.',
+      'Ich baue LLM- und agentische Systeme von Anfang bis Ende, aufbauend auf Frontend- und Fullstack-Engineering.',
     el:
-      'Σχεδιάζω και υλοποιώ συστήματα LLM και agentic συστήματα από άκρη σε άκρη, με περισσότερα από δέκα χρόνια εμπειρίας σε frontend και fullstack.',
-  },
-  availability: {
-    en: 'Contract work in Switzerland and Germany, remote or on site.',
-    de:
-      'Freelance-Projekte in der Schweiz und in Deutschland, remote oder vor Ort.',
-    el:
-      'Συνεργασίες με σύμβαση έργου σε Ελβετία και Γερμανία, εξ αποστάσεως ή επιτόπου.',
+      'Σχεδιάζω και υλοποιώ συστήματα LLM και agentic συστήματα από άκρη σε άκρη, με βάση το frontend και fullstack engineering.',
   },
   requestCv: {
     label: {
