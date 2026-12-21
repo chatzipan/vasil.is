@@ -417,6 +417,73 @@
   }
 }
 
+/* The logo of the client, in white on the colours of the panel */
+.panelBrand {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  padding-top: 7vw;
+
+  @media (--tablet) {
+    align-items: flex-start;
+    margin-bottom: 7vw;
+    padding-top: 0;
+  }
+}
+
+.panelLogo {
+  color: white;
+  flex-shrink: 0;
+  height: auto;
+  width: 24vw;
+
+  @media (--tablet) {
+    width: 42vw;
+  }
+
+  @media (--mobile) {
+    width: 50vw;
+  }
+
+  /* A logo that is as high as it is wide */
+  &.logoAXA {
+    width: 11vw;
+
+    @media (--tablet) {
+      width: 20vw;
+    }
+
+    @media (--mobile) {
+      width: 24vw;
+    }
+  }
+
+  /* This file has its own colours. They do not show on the green panel. */
+  &.logoSanitas {
+    filter: brightness(0) invert(1);
+  }
+}
+
+/* The name of the project, when the logo does not say it */
+.panelCaption {
+  color: white;
+  font-family: inherit;
+  font-size: 1.6vw;
+  font-weight: 700;
+  line-height: 1.2;
+  margin: 1.6vw 0 0;
+
+  @media (--tablet) {
+    font-size: 3.4vw;
+    margin-top: 3vw;
+  }
+
+  @media (--mobile) {
+    font-size: 4.6vw;
+    margin-top: 4vw;
+  }
+}
+
 .panelList {
   margin: 0 5vw;
   padding: 0;

@@ -56,4 +56,4 @@ It has no logo, and it is not on this page. A first version showed its neutral n
 - `npm run qa` checks on `/projects/` and `/de/projects/` that every client is there and that the list fits on the first screen.
 - The page has 22 logos now. More logos need smaller sizes or a page that scrolls.
 - The logos are not links (Vasilis, 2026-12-21). Only some clients have a project page.
-- The new project pages show the client name as text in the colour panel. Logos there are a separate ticket.
+- The logos in the colour panel of the new project pages: `docs/adr/0017-the-colour-panel-shows-the-logo.md`.
