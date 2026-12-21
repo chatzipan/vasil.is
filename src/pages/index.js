@@ -4,10 +4,11 @@ import Helmet from 'react-helmet'
 import { useTranslation } from 'react-i18next'
 
 import { TransitionLink } from '../components/atoms'
+import { projectIds } from '../content/projects'
 import site from '../content/site'
 import { useUI } from '../hooks'
 
-import * as styles from './index.module.css'
+import * as styles from '../styles/page.module.css'
 
 const { about, clients, contact, hero, howIWork, person, stack, work } = site
 
@@ -53,7 +54,18 @@ const HomePage = () => {
                 .filter(project => project.theme === workTheme.id)
                 .map(project => (
                   <li className={styles.card} key={project.id}>
-                    <h4 className={styles.cardTitle}>{text(project.name)}</h4>
+                    <h4 className={styles.cardTitle}>
+                      {projectIds.includes(project.id) ? (
+                        <TransitionLink
+                          className={styles.cardLink}
+                          to={`/projects/${project.id}`}
+                        >
+                          {text(project.name)}
+                        </TransitionLink>
+                      ) : (
+                        text(project.name)
+                      )}
+                    </h4>
                     <p className={styles.cardText}>{text(project.summary)}</p>
                     <ul
                       aria-label={t('PROJECT_PREVIEW_STACK')}

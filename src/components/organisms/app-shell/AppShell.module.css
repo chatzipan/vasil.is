@@ -82,18 +82,19 @@
 .item {
   display: block;
   text-transform: uppercase;
-  font-size: 3vw;
+  /* The second value keeps the whole list on one screen */
+  font-size: min(3vw, 3.4vh);
   line-height: 1.4;
   color: inherit;
   margin-bottom: 0.2vw;
 
   @media (--tablet) {
-    font-size: 4.5vw;
+    font-size: min(4.5vw, 3.4vh);
     margin-bottom: 0.5vw;
   }
 
   @media (--mobile) {
-    font-size: 8.5vw;
+    font-size: min(6.5vw, 3.4vh);
     margin-bottom: 0.5vw;
   }
 }

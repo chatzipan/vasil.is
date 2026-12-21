@@ -19,6 +19,7 @@ import { AppShell } from '../'
 import '../../../styles/layout.css'
 import '../../../styles/fonts.css'
 import '../../../styles/typography.css'
+import { isLongPage } from '../../../content/projects'
 
 class Layout extends Component {
   static propTypes = {
@@ -69,8 +70,8 @@ class Layout extends Component {
       <I18nextProvider i18n={getI18n(language)}>
         <Helmet
           htmlAttributes={{
-            // The home page is longer than the screen, see layout.css
-            class: basePath === '/' ? 'scroll-page' : '',
+            // Some pages are longer than the screen, see layout.css
+            class: isLongPage(basePath) ? 'scroll-page' : '',
             lang: language,
           }}
           title={title}

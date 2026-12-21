@@ -33,6 +33,12 @@
   &.dark {
     color: var(--petrol);
   }
+
+  /* On a long page the sidebar is never higher than the screen, also while
+     the open menu moves the page */
+  &.long {
+    max-height: 100vh;
+  }
 }
 
 .languageBtn,

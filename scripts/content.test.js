@@ -1,6 +1,10 @@
 const assert = require('node:assert')
 const { test } = require('node:test')
 
+const fs = require('node:fs')
+const path = require('node:path')
+
+const projectPages = require('../src/content/projects')
 const site = require('../src/content/site')
 const { languages } = require('../src/utils/languages')
 
@@ -23,8 +27,8 @@ const collectTexts = (value, path = 'site', found = []) => {
   return found
 }
 
-const texts = collectTexts(site)
-const allStrings = JSON.stringify(site)
+const texts = [...collectTexts(site), ...collectTexts(projectPages, 'projects')]
+const allStrings = JSON.stringify([site, projectPages])
 
 test('every text exists in every language', () => {
   const missing = texts.filter(({ text }) =>
@@ -75,12 +79,50 @@ test('no phone number and no postal address in the content', () => {
 })
 
 test('every linked project page exists', () => {
-  const fs = require('node:fs')
-  const path = require('node:path')
-
   site.work.more.pages.forEach(({ id }) => {
     const file = path.join(__dirname, '../src/pages/projects', `${id}.js`)
 
     assert.ok(fs.existsSync(file), id)
   })
+})
+
+test('every new project page has a card, a page file and its texts', () => {
+  const cards = site.work.projects.map(({ id }) => id)
+
+  projectPages.projects.forEach(project => {
+    const file = path.join(
+      __dirname,
+      '../src/pages/projects',
+      `${project.id}.js`
+    )
+
+    assert.ok(cards.includes(project.id), `${project.id}: no card`)
+    assert.ok(fs.existsSync(file), `${project.id}: no page file`)
+    assert.ok(project.role, `${project.id}: no role`)
+    assert.ok(project.built.length > 0, `${project.id}: nothing built`)
+    assert.ok(project.stack.length > 0, `${project.id}: no stack`)
+  })
+})
+
+test('every older project page has a description', () => {
+  site.work.more.pages.forEach(({ id }) => {
+    const project = projectPages.olderProjects[id]
+
+    assert.ok(project, `${id}: no description`)
+    assert.ok(project.summary, `${id}: no summary`)
+    assert.ok(project.task, `${id}: no task`)
+    assert.ok(project.built.length > 0, `${id}: nothing built`)
+    assert.ok(project.stack.length > 0, `${id}: no stack`)
+  })
+})
+
+test('the home page and the new project pages are long pages', () => {
+  const { isLongPage } = projectPages
+
+  assert.ok(isLongPage('/'))
+  assert.ok(isLongPage('/projects/axa/'))
+  assert.ok(isLongPage('/projects/axa'))
+  assert.ok(!isLongPage('/projects/xing/'))
+  assert.ok(!isLongPage('/projects/'))
+  assert.ok(!isLongPage('/about/'))
 })

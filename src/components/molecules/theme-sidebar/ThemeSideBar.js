@@ -19,6 +19,8 @@ import {
   stripLanguage,
 } from '../../../utils/languages'
 
+import { isLongPage } from '../../../content/projects'
+
 import * as styles from './ThemeSideBar.module.css'
 
 const flags = {
@@ -62,6 +64,7 @@ const ThemeSideBar = ({ isProjectPage, location, projects, toggleNav }) => {
   const transitionDelay = isProjectsPage ? 0.5 : 1
   const classes = cx(styles.sidebar, {
     [styles.dark]: theme === 'dark',
+    [styles.long]: isLongPage(basePath),
     [styles.withBlendMode]: isProjectPage && !isAboutPage && !isProjectsPage,
   })
 

@@ -1,0 +1,674 @@
+/* Shared by the home page and the new project pages */
+@import './variables.css';
+
+.home {
+  --text: var(--grey-dark);
+  --muted: #666;
+  --accent: var(--orange);
+  --line: var(--grey-light);
+
+  color: var(--text);
+  font-size: clamp(0.9rem, 0.55rem + 0.55vw, 1.3rem);
+  line-height: 1.5;
+  padding-bottom: 8vw;
+  text-align: left;
+  width: 72%;
+
+  @media (--tablet) {
+    width: 100%;
+  }
+
+  @media (--mobile) {
+    padding-bottom: 16vw;
+    width: 74vw;
+  }
+
+  &.dark {
+    --text: var(--white);
+    --muted: #c9d6e2;
+    --accent: var(--petrol);
+    --line: rgba(255, 255, 255, 0.35);
+  }
+
+  & a:focus-visible {
+    outline: 2px solid var(--text);
+    outline-offset: 4px;
+  }
+}
+
+/* Hero: fills the first screen, like the old start page */
+
+.hero {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 12vh 0;
+}
+
+.intro {
+  color: inherit;
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: normal;
+  line-height: 1.2;
+  margin: 0 0 1vw;
+
+  @media (--tablet) {
+    margin-bottom: 2vw;
+  }
+
+  @media (--mobile) {
+    margin-bottom: 3vw;
+  }
+}
+
+.hi {
+  animation: reveal 1.5s ease-in;
+  color: var(--muted);
+  display: block;
+  font-size: clamp(1rem, 1.7vw, 2.4rem);
+  margin-bottom: 1.5vw;
+
+  @media (--tablet) {
+    font-size: 3vw;
+  }
+
+  @media (--mobile) {
+    font-size: 4vw;
+  }
+}
+
+.name {
+  animation: reveal 2.5s ease-in;
+  color: var(--accent);
+  display: block;
+  font-size: clamp(2rem, 3.6vw, 5rem);
+
+  @media (--tablet) {
+    font-size: 4.5vw;
+  }
+
+  @media (--mobile) {
+    font-size: 7vw;
+  }
+}
+
+.headline {
+  animation: reveal 3s ease-in;
+  color: var(--text);
+  font-size: clamp(1rem, 1.7vw, 2.4rem);
+  line-height: 1.4;
+  margin: 0 0 2vw;
+
+  @media (--tablet) {
+    font-size: 3vw;
+    margin-bottom: 3vw;
+  }
+
+  @media (--mobile) {
+    font-size: 4.4vw;
+    margin-bottom: 5vw;
+  }
+}
+
+.lead {
+  animation: reveal 3.5s ease-in;
+  margin: 0 0 2.5vw;
+  max-width: 46em;
+
+  @media (--tablet) {
+    margin-bottom: 4vw;
+  }
+
+  @media (--mobile) {
+    margin-bottom: 7vw;
+  }
+}
+
+.actions {
+  animation: reveal 4s ease-in;
+  margin: 0;
+}
+
+.button {
+  border: 2px solid var(--accent);
+  color: var(--text);
+  display: inline-block;
+  font-weight: 700;
+  padding: 0.7em 1.4em;
+  text-decoration: none;
+  transition: background-color 0.3s, color 0.3s;
+
+  &:hover,
+  &:focus-visible {
+    background-color: var(--accent);
+    color: var(--black);
+  }
+}
+
+/* Sections */
+
+.section {
+  border-top: 1px dashed var(--line);
+  padding: 5vw 0 2vw;
+
+  @media (--tablet) {
+    padding: 8vw 0 3vw;
+  }
+
+  @media (--mobile) {
+    padding: 12vw 0 4vw;
+  }
+}
+
+.title,
+.groupTitle,
+.cardTitle {
+  /* The global styles give h4 and smaller headings another font */
+  font-family: inherit;
+}
+
+.title {
+  color: var(--text);
+  font-size: 1em;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  line-height: 1.3;
+  margin: 0 0 2em;
+  text-transform: uppercase;
+
+  &:before {
+    background-color: var(--accent);
+    content: '';
+    display: block;
+    height: 3px;
+    margin-bottom: 1em;
+    width: 2.5em;
+  }
+}
+
+.group {
+  margin-bottom: 3em;
+}
+
+.groupTitle {
+  color: var(--muted);
+  font-size: 1em;
+  font-weight: normal;
+  line-height: 1.3;
+  margin: 0 0 1.2em;
+}
+
+.cards {
+  display: grid;
+  gap: 2em 3em;
+  grid-template-columns: repeat(auto-fill, minmax(17em, 1fr));
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.card {
+  margin: 0;
+}
+
+.cardTitle {
+  color: var(--text);
+  font-size: 1.1em;
+  font-weight: 700;
+  line-height: 1.3;
+  margin: 0 0 0.5em;
+}
+
+.cardText,
+.text {
+  margin: 0 0 0.8em;
+  max-width: 46em;
+}
+
+.outcome {
+  font-weight: 700;
+  margin-top: 1.2em;
+}
+
+.tags {
+  color: var(--muted);
+  font-size: 0.9em;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.tag {
+  /* inline-block: a name like "Engel & Völkers" stays on one line */
+  display: inline-block;
+  margin: 0;
+  white-space: pre;
+
+  &:not(:last-child):after {
+    content: ' · ';
+  }
+}
+
+.clients {
+  font-size: 1em;
+  line-height: 1.9;
+  max-width: 46em;
+}
+
+.pages {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8em 2em;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+
+  & li {
+    margin: 0;
+  }
+}
+
+.links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+
+  & li {
+    margin: 0 0 0.6em;
+  }
+}
+
+.link {
+  border-bottom: 1px dashed var(--muted);
+  color: inherit;
+  text-decoration: none;
+  transition: border-color 0.3s;
+
+  &:hover {
+    border-bottom-color: var(--accent);
+  }
+}
+
+/* A card title that links to the project page */
+
+.cardLink {
+  border-bottom: 1px dashed var(--muted);
+  color: inherit;
+  text-decoration: none;
+  transition: border-color 0.3s;
+
+  &:hover {
+    border-bottom-color: var(--accent);
+  }
+}
+
+/* Project page: the content on the left, a panel in the colours of the
+   client on the right, as on the older project pages */
+
+.caseStudy {
+  align-items: flex-start;
+  display: flex;
+
+  @media (--tablet) {
+    display: block;
+  }
+}
+
+.panel {
+  align-items: center;
+  animation: revealPanel 1s ease-out;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  height: 100vh;
+  justify-content: space-around;
+  order: 1;
+  position: sticky;
+  top: 0;
+  width: 44vw;
+
+  @media (--tablet) {
+    align-items: flex-start;
+    height: auto;
+    padding: 12vw 6vw 8vw;
+    position: static;
+    width: 100%;
+  }
+
+  @media (--mobile) {
+    padding: 14vw 8vw 8vw 25vw;
+    width: 100vw;
+  }
+}
+
+.panelName {
+  color: white;
+  font-family: inherit;
+  font-size: 3.4vw;
+  font-weight: 700;
+  line-height: 1.15;
+  margin: 0;
+  padding-top: 7vw;
+  text-align: center;
+  width: 32vw;
+
+  @media (--tablet) {
+    font-size: 6.5vw;
+    margin-bottom: 7vw;
+    padding-top: 0;
+    text-align: left;
+    width: auto;
+  }
+
+  @media (--mobile) {
+    font-size: 8.5vw;
+  }
+}
+
+.panelList {
+  margin: 0 5vw;
+  padding: 0;
+  text-align: right;
+  width: 27vw;
+
+  @media (--tablet) {
+    margin: 0;
+    text-align: left;
+    width: auto;
+  }
+}
+
+.panelLabel {
+  font-size: 1.3vw;
+  font-weight: 900;
+  margin-bottom: 0;
+  text-transform: uppercase;
+
+  @media (--tablet) {
+    font-size: 2.4vw;
+  }
+
+  @media (--mobile) {
+    font-size: 4vw;
+  }
+}
+
+.panelValue {
+  color: white;
+  font-size: 1.4vw;
+  line-height: 1.4;
+  margin: 0 0 0.7vw;
+
+  @media (--tablet) {
+    font-size: 2.6vw;
+    margin-bottom: 2.5vw;
+  }
+
+  @media (--mobile) {
+    font-size: 3.7vw;
+    margin-bottom: 4vw;
+  }
+}
+
+.caseContent {
+  padding: 5vw 4vw 6vw 0;
+  width: 50vw;
+
+  @media (--tablet) {
+    padding: 8vw 0 10vw;
+    width: 100%;
+  }
+
+  @media (--mobile) {
+    padding: 10vw 8vw 16vw 14vw;
+    width: 100vw;
+  }
+}
+
+.projectLead {
+  animation: reveal 1.5s ease-in;
+  font-size: 1.15em;
+  margin: 0 0 3vw;
+  max-width: 40em;
+
+  @media (--tablet) {
+    margin-bottom: 6vw;
+  }
+}
+
+/* Screenshot: grey until the pointer is on it, as on the older pages */
+
+.shot {
+  border-radius: 3px;
+  box-shadow: rgba(2, 12, 27, 0.7) 0 10px 30px -15px;
+  filter: grayscale(90%) contrast(1);
+  margin: 0 0 5vw;
+  transform: scale(0.98);
+  transition: all 0.3s var(--transition-style) 0s;
+
+  @media (--tablet) {
+    filter: none;
+    margin-bottom: 8vw;
+    transform: none;
+  }
+
+  &:hover {
+    filter: none;
+    transform: scale(1);
+  }
+}
+
+.shotSecond {
+  margin: 4vw 0 2vw;
+
+  @media (--tablet) {
+    margin: 6vw 0 3vw;
+  }
+}
+
+.shotImg {
+  display: block;
+  height: auto;
+  margin: 0;
+  width: 100%;
+}
+
+.list {
+  margin: 0;
+  max-width: 46em;
+  padding: 0 0 0 1.2em;
+
+  & li {
+    margin: 0 0 0.8em;
+    padding-left: 0.3em;
+  }
+
+  & li::marker {
+    color: var(--accent);
+  }
+}
+
+.numbers {
+  display: grid;
+  gap: 2em 3em;
+  grid-template-columns: repeat(auto-fill, minmax(15em, 1fr));
+  margin: 0;
+}
+
+.number {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  margin: 0;
+}
+
+.numberValue {
+  color: var(--accent);
+  font-size: 1.5em;
+  font-weight: 700;
+  line-height: 1.3;
+  margin: 0 0 0.3em;
+}
+
+.numberLabel {
+  color: var(--text);
+  font-weight: normal;
+  margin: 0;
+}
+
+/* Flow diagram: boxes in reading order, with an arrow between them */
+
+.diagram {
+  margin: 3em 0 1em;
+}
+
+.diagramTitle {
+  color: var(--muted);
+  margin: 0 0 1.2em;
+}
+
+.flow,
+.branches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1em 0.8em;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+
+  @media (--mobile) {
+    flex-direction: column;
+    gap: 0.6em;
+  }
+}
+
+.step {
+  align-items: center;
+  display: flex;
+  flex: 1 1 11em;
+  gap: 0.8em;
+  margin: 0;
+  max-width: 17em;
+
+  @media (--mobile) {
+    align-items: stretch;
+    flex: none;
+    flex-direction: column;
+    gap: 0.6em;
+    max-width: none;
+  }
+}
+
+/* The arrow is in front of a step, so a new row also starts with one */
+.flow .step:not(:first-child):before {
+  color: var(--accent);
+  content: '→';
+  font-weight: 700;
+
+  @media (--mobile) {
+    content: '↓';
+    padding-left: 1em;
+  }
+}
+
+.stepBox {
+  align-self: stretch;
+  border: 1px solid var(--muted);
+  flex: 1;
+  padding: 0.8em 1em;
+}
+
+.stepLabel {
+  display: block;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.stepDetail {
+  color: var(--muted);
+  display: block;
+  font-size: 0.9em;
+  line-height: 1.4;
+  margin-top: 0.3em;
+}
+
+.branchesTitle {
+  color: var(--muted);
+  margin: 1.6em 0 1em;
+
+  &:before {
+    color: var(--accent);
+    content: '↓ ';
+    font-weight: 700;
+  }
+}
+
+.branches .stepBox {
+  border-style: dashed;
+}
+
+.back {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8em 2em;
+  margin: 0;
+  padding: 3vw 0 0;
+}
+
+@keyframes revealPanel {
+  from {
+    filter: blur(3px);
+    opacity: 0;
+    transform: translateX(10px);
+  }
+  50% {
+    filter: blur(3px);
+    opacity: 0;
+    transform: translateX(10px);
+  }
+  100% {
+    filter: blur(0);
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes reveal {
+  from {
+    filter: blur(1px);
+    opacity: 0;
+    transform: translateX(10px);
+  }
+  50% {
+    filter: blur(0);
+    opacity: 0;
+    transform: translateX(10px);
+  }
+  100% {
+    filter: blur(0);
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hi,
+  .name,
+  .headline,
+  .lead,
+  .actions,
+  .panel,
+  .projectLead {
+    animation: none;
+  }
+
+  .button,
+  .cardLink,
+  .link,
+  .shot {
+    transition: none;
+  }
+}
