@@ -24,6 +24,7 @@ const path = require('node:path')
 const axe = require('axe-core')
 const { chromium } = require('playwright-core')
 
+const { notFound } = require('../src/content/seo')
 const { languageOfPath } = require('../src/utils/languages')
 const { pages, publicDir, start } = require('./server')
 
@@ -272,7 +273,7 @@ const reducedMotion = async (browser, site, address) => {
   await context.close()
 }
 
-const files = site => {
+const files = () => {
   // Only files: the build also has folders with a name like "404.html"
   const all = fs
     .readdirSync(publicDir, { recursive: true })
@@ -291,14 +292,46 @@ const files = site => {
         problem(file, 'files', 'the page links to a PDF')
       }
     })
+}
 
-  return fetch(`${site}/this-page-does-not-exist/`).then(async response => {
-    const html = await response.text()
-
-    if (response.status !== 404 || !/<h1/.test(html)) {
-      problem('/this-page-does-not-exist/', 'files', 'no "page not found" page')
-    }
+// An unknown address gets the "page not found" page, also after the
+// JavaScript of the site has started
+const unknownAddress = async (browser, site) => {
+  const address = '/this-page-does-not-exist/'
+  const context = await browser.newContext({
+    reducedMotion: 'reduce',
+    viewport: desktop,
   })
+  const page = await context.newPage()
+  const response = await page.goto(site + address, { waitUntil: 'load' })
+
+  await page.waitForTimeout(1000)
+
+  const facts = await page.evaluate(() => ({
+    canonical: document.querySelectorAll('link[rel=canonical]').length,
+    heading: document.querySelector('h1')
+      ? document.querySelector('h1').innerText
+      : '',
+    robots: document.querySelector('meta[name=robots]')
+      ? document.querySelector('meta[name=robots]').content
+      : '',
+    title: document.title,
+  }))
+
+  if (response.status() !== 404) {
+    problem(address, 'not found', `status ${response.status()}, not 404`)
+  }
+  if (!facts.heading.includes(notFound.en.title)) {
+    problem(address, 'not found', `the heading is "${facts.heading}"`)
+  }
+  if (!facts.title.includes(notFound.en.title)) {
+    problem(address, 'not found', `the title is "${facts.title}"`)
+  }
+  if (facts.robots !== 'noindex' || facts.canonical) {
+    problem(address, 'not found', 'the page is open to search engines')
+  }
+
+  await context.close()
 }
 
 const run = async () => {
@@ -360,7 +393,8 @@ const run = async () => {
     await reducedMotion(browser, server.url, address)
   }
 
-  await files(server.url)
+  files()
+  await unknownAddress(browser, server.url)
   await browser.close()
   await server.stop()
 

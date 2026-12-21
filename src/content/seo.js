@@ -41,8 +41,8 @@ const notFound = {
   },
 }
 
-// '/404/' and '/404.html'
-const isNotFound = path => /^\/404(\/|\.html)?$/.test(path)
+// '/404', '/404/' and '/404.html'
+const isNotFound = path => /^\/404(\.html)?\/?$/.test(path)
 
 // The languages of the "About" section, as language codes
 const spokenLanguages = ['de', 'en', 'el', 'it']

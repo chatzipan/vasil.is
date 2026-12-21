@@ -8,7 +8,16 @@ const { languages, localizePath } = require('./src/utils/languages')
 exports.onCreatePage = ({ page, actions }) => {
   const { createPage, deletePage } = actions
 
-  if (page.context.language || /^\/(dev-)?404/.test(page.path)) {
+  if (page.context.language || page.context.notFound) {
+    return
+  }
+
+  // The "page not found" page exists once. Netlify shows it for every
+  // unknown address, so the page cannot know itself by its address.
+  if (/^\/(dev-)?404/.test(page.path)) {
+    deletePage(page)
+    createPage({ ...page, context: { ...page.context, notFound: true } })
+
     return
   }
 
