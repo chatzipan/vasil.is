@@ -24,6 +24,7 @@ A page leaves out the parts it has no content for.
 - A new page gets a screenshot only when Vasilis supplies the file. The file goes to `private/` first. A copy with a neutral name goes to `src/assets/images/`.
 - No screenshot shows the name or the email address of a person.
 - A screenshot of work from 2020 onward shows no year. Visible years are covered in the copy before it is committed (hard rule 2).
+- A screenshot of a customer account shows no amount of money and no customer number. They are blurred in the copy before it is committed. Example: the Sanitas page.
 - The page of the stealth client shows one screenshot of the product. Vasilis allowed it on 2026-12-21. Before the copy is committed, every name in the picture is covered or blurred: the user, the project, the companies on the plans (hard rule 1). The picture has a neutral file name.
 
 ## Consequences

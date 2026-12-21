@@ -12,6 +12,7 @@ import ProjectContent from './ProjectContent'
 
 import engelVoelkersDesktop from '../assets/images/engel_voelkers_desktop.jpg'
 import happyhotelDesktop from '../assets/images/happyhotel_desktop.png'
+import sanitasDesktop from '../assets/images/sanitas_desktop.png'
 import stealthAiDesktop from '../assets/images/stealth_ai_desktop.png'
 
 import * as styles from '../styles/page.module.css'
@@ -20,6 +21,7 @@ import * as styles from '../styles/page.module.css'
 const screenshots = {
   'engel-voelkers': [engelVoelkersDesktop],
   happyhotel: [happyhotelDesktop],
+  sanitas: [sanitasDesktop],
   'stealth-ai': [stealthAiDesktop],
 }
 
