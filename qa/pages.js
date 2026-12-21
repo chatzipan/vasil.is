@@ -15,6 +15,7 @@
  *   - reduced motion: nothing moves when the visitor asked for that
  * For the home page: the arrow that shows that the page scrolls.
  * For the page of all projects: every client is there, on the first screen.
+ * For a new project page: the logo of the client in the colour panel.
  * For the build: no PDF file, no link to a PDF, and a "page not found" page.
  *
  * It prints every problem and ends with exit code 1 if there is one.
@@ -29,6 +30,7 @@ const { chromium } = require('playwright-core')
 const config = require('../gatsby-config')
 const { projects } = require('../src/content/projects')
 const { notFound } = require('../src/content/seo')
+const content = require('../src/content/site')
 const { languageOfPath } = require('../src/utils/languages')
 const { pages, publicDir, start } = require('./server')
 
@@ -411,6 +413,53 @@ const allProjects = async (browser, site, address, screen) => {
   await context.close()
 }
 
+// A new project page: the colour panel shows the logo of the client, and the
+// page still has its name as the main heading. A project without a logo
+// shows the name as text.
+const panelLogo = async (browser, site, project) => {
+  const address = `/projects/${project.id}/`
+  const context = await browser.newContext({ viewport: desktop })
+  const page = await context.newPage()
+
+  await page.goto(site + address, { waitUntil: 'load' })
+  await page.waitForTimeout(1500)
+
+  const seen = await page.evaluate(() => {
+    const logo = document.querySelector('main header svg')
+    const heading = document.querySelector('main header h1')
+    const box = element => element.getBoundingClientRect()
+
+    return {
+      heading: heading ? heading.textContent : '',
+      headingHeight: heading ? box(heading).height : 0,
+      hidden: logo ? logo.getAttribute('aria-hidden') : '',
+      logo: logo ? [box(logo).width, box(logo).height] : undefined,
+    }
+  })
+  const card = content.work.projects.find(({ id }) => id === project.id)
+  const name = card.name.en || card.name
+
+  if (seen.heading !== name) {
+    problem(address, 'panel', `the main heading is "${seen.heading}"`)
+  }
+
+  if (!project.logo) {
+    if (seen.logo) {
+      problem(address, 'panel', 'a logo, but this project has none')
+    }
+
+    if (seen.headingHeight < 20) {
+      problem(address, 'panel', 'the name of the project does not show')
+    }
+  } else if (!seen.logo || seen.logo[0] < 100 || seen.logo[1] < 20) {
+    problem(address, 'panel', 'no logo, or it is too small')
+  } else if (seen.hidden !== 'true') {
+    problem(address, 'panel', 'a screen reader reads the logo and the name')
+  }
+
+  await context.close()
+}
+
 const scrollHint = async (browser, site, address, screen) => {
   const context = await browser.newContext({
     hasTouch: screen === mobile,
@@ -513,6 +562,10 @@ const run = async () => {
   for (const address of ['/projects/', '/de/projects/']) {
     await allProjects(browser, server.url, address, desktop)
     await allProjects(browser, server.url, address, mobile)
+  }
+
+  for (const project of projects) {
+    await panelLogo(browser, server.url, project)
   }
 
   files()

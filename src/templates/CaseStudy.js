@@ -3,6 +3,7 @@ import PropTypes from 'prop-types'
 import cx from 'classnames'
 import { useTranslation } from 'react-i18next'
 
+import { Logo } from '../components/atoms'
 import { projects } from '../content/projects'
 import site from '../content/site'
 import { useUI } from '../hooks'
@@ -25,8 +26,9 @@ const screenshots = {
 
 /*
  * The page of one of the new projects. Like the older project pages it has a
- * panel in the colours of the client next to the content, and the same
- * content column (ProjectContent). The texts come from
+ * panel in the colours of the client next to the content, with the logo of
+ * the client, and the same content column (ProjectContent). A project
+ * without a logo shows its name as text. The texts come from
  * src/content/projects.js, the name and the summary from src/content/site.js.
  */
 const CaseStudy = ({ id }) => {
@@ -44,11 +46,30 @@ const CaseStudy = ({ id }) => {
     ', '
   )})`
   const labelStyle = { color: project.brand.label }
+  const name = text(card.name)
+  const { logo } = project
+  // The logo already says the name, except when the project has its own name
+  const logoSaysName = logo && logo.client === name
 
   return (
     <main className={cx(styles.caseStudy, styles[theme])}>
       <header className={styles.panel} style={{ backgroundImage: gradient }}>
-        <h1 className={styles.panelName}>{text(card.name)}</h1>
+        {logo ? (
+          <div className={styles.panelBrand}>
+            <Logo
+              aria-hidden="true"
+              className={cx(styles.panelLogo, styles['logo' + logo.name])}
+              name={logo.name}
+            />
+            <h1
+              className={logoSaysName ? 'visually-hidden' : styles.panelCaption}
+            >
+              {name}
+            </h1>
+          </div>
+        ) : (
+          <h1 className={styles.panelName}>{name}</h1>
+        )}
         <dl className={styles.panelList}>
           <dt className={styles.panelLabel} style={labelStyle}>
             {t('PROJECT_PREVIEW_BRANCH')}
@@ -69,7 +90,7 @@ const CaseStudy = ({ id }) => {
 
       <ProjectContent
         content={project}
-        name={text(card.name)}
+        name={name}
         screenshots={(screenshots[id] || []).map(screenshot)}
         summary={card.summary}
       />
