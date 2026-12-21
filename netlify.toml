@@ -1,0 +1,5 @@
+# Netlify reads this file. The build command here replaces the one in the
+# Netlify settings. "npm run build" empties the Gatsby cache first, see
+# docs/adr/0013-every-build-starts-with-an-empty-cache.md
+[build]
+  command = "npm run build"

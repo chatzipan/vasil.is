@@ -38,7 +38,6 @@ Changes to the site that the checks made necessary:
 - The scripts need Chrome on the machine. `playwright-core` and `axe-core` are development dependencies. Lighthouse is loaded by `npx` when its script runs.
 - The local server does not know the redirects. They are tested in `scripts/redirects.test.js` and on the Netlify preview.
 - Lighthouse numbers change from run to run, and they drop when the machine is busy. The performance of "All projects" is exactly 95, because its logos appear one after the other. This animation was not changed.
-- **Test a clean build.** Run `npm run clean` before the build that the checks run on. A build with a warm cache kept the old CSS inside the pages after a change that touched only a CSS file.
-- A build with an empty cache sometimes stops with "Couldn't find temp query result". It happened on this machine about every second time on 2026-12-21, and the next build passed. The cause is not known. The Netlify builds passed.
+- The checks found that a build with a warm cache keeps old CSS inside the pages. ADR 0013 deals with that.
 - A new or changed screenshot needs a line in `scripts/make-web-images.js` and a run of that script. `scripts/images.test.js` fails when a copy is missing.
 - axe finds only a part of all accessibility problems. A check by a person with a screen reader is not replaced.

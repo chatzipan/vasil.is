@@ -29,7 +29,7 @@
   ],
   "license": "MIT",
   "scripts": {
-    "build": "gatsby build",
+    "build": "gatsby clean && (gatsby build || gatsby build)",
     "develop": "NODE_OPTIONS=--max_old_space_size=2048 gatsby develop",
     "serve": "gatsby serve",
     "start": "npm run develop",

@@ -26,9 +26,10 @@ The GitHub repo is public. `private/` and `master.yaml` are gitignored and stay 
 ## QA
 
 - `npm test` runs the unit tests. They need no build.
-- `npm run qa` opens every built page in Chrome and checks it: content, language, accessibility (axe, WCAG 2.1 AA), keyboard, reduced motion, no request to another server, no PDF. Run `npm run clean` and `npm run build` first. Without the clean, the pages can keep old CSS.
+- `npm run qa` opens every built page in Chrome and checks it: content, language, accessibility (axe, WCAG 2.1 AA), keyboard, reduced motion, no request to another server, no PDF. Run `npm run build` first.
 - `npm run qa:lighthouse` runs Lighthouse on one page of each kind. Every category needs 95 or more.
 - Run all three before asking for a merge. Background: `docs/adr/0012-qa-checks-in-a-real-browser.md`.
+- `npm run build` empties the Gatsby cache first. Keep it that way: with a warm cache, a change in a CSS file does not reach the pages. Background: `docs/adr/0013-every-build-starts-with-an-empty-cache.md`.
 
 ## Workflow
 
