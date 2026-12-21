@@ -10,13 +10,17 @@ import { useUI } from '../hooks'
 
 import ProjectContent from './ProjectContent'
 
+import engelVoelkersDesktop from '../assets/images/engel_voelkers_desktop.jpg'
 import happyhotelDesktop from '../assets/images/happyhotel_desktop.png'
+import stealthAiDesktop from '../assets/images/stealth_ai_desktop.png'
 
 import * as styles from '../styles/page.module.css'
 
 // Only files that Vasilis supplied. A page without an entry shows none.
 const screenshots = {
+  'engel-voelkers': [engelVoelkersDesktop],
   happyhotel: [happyhotelDesktop],
+  'stealth-ai': [stealthAiDesktop],
 }
 
 /*

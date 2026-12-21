@@ -22,8 +22,9 @@ A page leaves out the parts it has no content for.
 
 - The older pages keep their screenshots, their panel and their URL. They get a description: summary, task, what was built, stack. The texts are in `src/content/projects.js` under `olderProjects`, and their facts come from `master.yaml`.
 - A new page gets a screenshot only when Vasilis supplies the file. The file goes to `private/` first. A copy with a neutral name goes to `src/assets/images/`.
+- No screenshot shows the name or the email address of a person.
 - A screenshot of work from 2020 onward shows no year. Visible years are covered in the copy before it is committed (hard rule 2).
-- The page of the stealth client shows no screenshot (hard rule 1).
+- The page of the stealth client shows one screenshot of the product. Vasilis allowed it on 2026-12-21. Before the copy is committed, every name in the picture is covered or blurred: the user, the project, the companies on the plans (hard rule 1). The picture has a neutral file name.
 
 ## Consequences
 
