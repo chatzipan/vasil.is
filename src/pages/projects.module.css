@@ -1,111 +1,82 @@
 @import '../styles/variables.css';
 
+/* A grid: every logo sits in the middle of its cell. The page has 23
+   entries: 6 columns on a wide screen, 4 on a tablet, 3 on a phone.
+   The page does not scroll, so the list has to fit on one screen. --u is the
+   unit for all sizes: 1vw, or less when the window is low. */
 .logosArea {
-  display: flex;
-  flex-wrap: wrap;
-  width: 57vw;
-  height: 100vh;
-  justify-content: space-between;
+  --u: min(1vw, 1.9vh);
+
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: calc(3.5 * var(--u)) calc(3 * var(--u));
+  align-content: center;
   align-items: center;
+  justify-items: center;
+  width: calc(68 * var(--u));
+  min-height: 100vh;
   margin: 0 auto;
-  padding: 5vw 0 10vw;
+  padding: calc(4 * var(--u)) 0;
 
   @media (--tablet) {
-    width: 65vw;
-    justify-content: space-around;
+    --u: min(1vw, 1.05vh);
+
+    grid-template-columns: repeat(4, 1fr);
+    gap: calc(5 * var(--u)) calc(4 * var(--u));
+    width: calc(66 * var(--u));
   }
 
   @media (--mobile) {
-    width: 65vw;
+    --u: min(1vw, 0.6vh);
+
+    grid-template-columns: repeat(3, 1fr);
+    gap: calc(7 * var(--u)) calc(5 * var(--u));
+    width: calc(65 * var(--u));
   }
 }
 
 .logo {
-  width: 10vw;
+  width: 100%;
   height: auto;
-  margin-bottom: 5vw;
+  margin: 0;
   filter: grayscale(1);
   animation: reveal 1s ease-in forwards;
   opacity: 0;
   will-change: transform;
 
-  @media (--tablet) {
-    width: 18vw;
-    margin-bottom: 4vw;
-
-    &:not(:nth-child(3n)) {
-      margin-right: 2vw;
-    }
-  }
-
-  &:nth-child(1) {
-    animation-delay: 0.1s;
-  }
-
-  &:nth-child(2) {
-    animation-delay: 0.15s;
-  }
-
-  &:nth-child(3) {
-    animation-delay: 0.2s;
-  }
-
-  &:nth-child(4) {
-    animation-delay: 0.25s;
-  }
-
-  &:nth-child(5) {
-    animation-delay: 0.3s;
-  }
-
-  &:nth-child(6) {
-    animation-delay: 0.2s;
-  }
-
-  &:nth-child(7) {
-    animation-delay: 0.25s;
-  }
-
-  &:nth-child(8) {
-    animation-delay: 0.3s;
-  }
-
-  &:nth-child(9) {
-    animation-delay: 0.35s;
-  }
-
-  &:nth-child(10) {
-    animation-delay: 0.4s;
-  }
-
-  &:nth-child(11) {
-    animation-delay: 0.3s;
-  }
-
-  &:nth-child(12) {
-    animation-delay: 0.35s;
-  }
-
-  &:nth-child(13) {
-    animation-delay: 0.4s;
-  }
-
-  &:nth-child(14) {
-    animation-delay: 0.45s;
-  }
-
-  &:nth-child(15) {
-    animation-delay: 0.5s;
-  }
-
+  /* Logos that are as high as they are wide */
   &.styleVolkswagen {
-    width: 7vw;
+    width: 70%;
+  }
+
+  &.styleAXA {
+    width: 55%;
   }
 
   &.styleCellular.dark {
     filter: invert() grayscale(1);
     opacity: 1;
     animation-fill-mode: backwards;
+  }
+
+  /* A client without a logo: its name as text */
+  &.name {
+    color: var(--grey-dark);
+    font-size: var(--u);
+    line-height: 1.3;
+    text-align: center;
+
+    &.dark {
+      color: var(--white);
+    }
+
+    @media (--tablet) {
+      font-size: calc(1.8 * var(--u));
+    }
+
+    @media (--mobile) {
+      font-size: calc(2.8 * var(--u));
+    }
   }
 }
 
@@ -115,8 +86,8 @@
   font-weight: normal;
   line-height: 1.3;
   font-size: inherit;
-  margin-top: 5vw;
-  width: 100%;
+  grid-column: 1 / -1;
+  margin: var(--u) 0 0;
   animation: reveal 1s ease-in forwards 1s;
   opacity: 0;
 

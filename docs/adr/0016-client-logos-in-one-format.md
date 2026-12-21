@@ -1,0 +1,57 @@
+# 16. Client logos come from public sources, in one format
+
+Date: 2026-12-21 · Status: accepted
+
+## Context
+
+The page of all projects (`/projects/`) showed the logos of the older clients only. The clients of the new project pages were missing (ticket #22). Vasilis asked to take the missing logos from the internet, in a format like the old ones.
+
+## Decision
+
+### Where the logos come from
+
+| Client | Source |
+| --- | --- |
+| AXA | Wikimedia Commons, `AXA Logo.svg` |
+| RWE | Wikimedia Commons, `RWE Logo 2020.svg` |
+| Stadt Zürich | Wikimedia Commons, `Logo Stadt Zürich.svg` |
+| Swisscom | Wikimedia Commons, `Swisscom Logo.svg` |
+| UBS | English Wikipedia, `UBS Logo.svg` |
+| Engel & Völkers | The header of the company's own website |
+| HappyHotel | The company's own website |
+| Sanitas | Was in the repo already |
+
+A logo is the trademark of its owner. The site shows it only to name a client, as it does with the older logos. If a client asks, the logo goes and the name stays as text.
+
+### The format of a logo file
+
+The file is `src/assets/svgs/<client>_logo.svg`. It follows the older files:
+
+- **A `<title>` with the name of the client.** Screen readers read it.
+- **The main shapes use `currentColor`.** They take the colour of the text, so the logo is dark on the light theme and light on the dark theme.
+- **No data of the drawing program**, no script and no link to another server.
+- **Every id starts with the name of the client**, for example `swisscom-radial-gradient`. All logos are in one page. An id that is in two files points to the wrong shape in one of them.
+
+Four logos needed a decision:
+
+- **AXA.** The square takes the text colour. The letters are cut out of it, so the background of the page shows through them.
+- **UBS.** One colour, as in the one-colour version of the logo. The red letters turned dark grey on this page and were hard to read on the dark theme.
+- **HappyHotel.** One colour. The file from the website is one shape.
+- **Swisscom.** The word takes the text colour. The symbol keeps its colours, because it is drawn with colour gradients.
+
+### The client in stealth
+
+It has no logo. The page shows its neutral name as text, after the logos. This follows hard rule 1 in `CLAUDE.md`.
+
+### The page
+
+- A new client gets `logo` in `src/content/projects.js`: the key of the logo in `src/components/atoms/Logo.js` and the name of the client.
+- The entries are in the order of the alphabet. The order says nothing about time.
+- The page is a grid: 6 columns on a wide screen, 4 on a tablet, 3 on a phone. The page does not scroll. So all sizes use one unit that gets smaller when the window is low, and the list with the line below it always fits on one screen.
+
+## Consequences
+
+- `scripts/logos.test.js` checks the logo files and that only the client in stealth has no logo.
+- `npm run qa` checks on `/projects/` and `/de/projects/` that every client is there and that the list fits on the first screen.
+- The page has 23 entries now. More entries need smaller logos or a page that scrolls.
+- Not decided: whether a logo links to its project page, and whether the new project pages show the logo in the colour panel. Today neither is the case.

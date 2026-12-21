@@ -13,6 +13,8 @@
  * For one page of each kind:
  *   - keyboard: every stop of the Tab key is visible and shows the focus
  *   - reduced motion: nothing moves when the visitor asked for that
+ * For the home page: the arrow that shows that the page scrolls.
+ * For the page of all projects: every client is there, on the first screen.
  * For the build: no PDF file, no link to a PDF, and a "page not found" page.
  *
  * It prints every problem and ends with exit code 1 if there is one.
@@ -24,7 +26,10 @@ const path = require('node:path')
 const axe = require('axe-core')
 const { chromium } = require('playwright-core')
 
+const config = require('../gatsby-config')
+const { projects } = require('../src/content/projects')
 const { notFound } = require('../src/content/seo')
+const content = require('../src/content/site')
 const { languageOfPath } = require('../src/utils/languages')
 const { pages, publicDir, start } = require('./server')
 
@@ -41,6 +46,12 @@ const samplePages = [
   '/projects/xing/',
   '/de/',
 ]
+
+// The older clients on the page of all projects
+const oldClients = [
+  ...config.siteMetadata.mainProjects,
+  ...config.siteMetadata.otherProjects,
+].map(({ client }) => client)
 
 const problems = []
 const problem = (page, check, detail) =>
@@ -336,6 +347,78 @@ const unknownAddress = async (browser, site) => {
 
 // The home page shows an arrow on the first screen. It leads to the first
 // section below the hero.
+// The page of all projects: every client is there, and the whole list with
+// the line below it fits on the first screen
+const allProjects = async (browser, site, address, screen) => {
+  const context = await browser.newContext({
+    hasTouch: screen === mobile,
+    isMobile: screen === mobile,
+    viewport: screen,
+  })
+  const page = await context.newPage()
+  const name = `${screen.width}px`
+  const expected = new Set([
+    ...oldClients,
+    ...projects.map(({ id, logo }) => logo?.name || id),
+  ]).size
+
+  await page.goto(site + address, { waitUntil: 'load' })
+  await page.waitForTimeout(3500)
+
+  const seen = await page.evaluate(() => {
+    const box = element => element.getBoundingClientRect()
+    const entries = [
+      ...document.querySelectorAll('main > svg, main > img, main > p'),
+    ]
+
+    return {
+      bottom: Math.max(
+        ...[...document.querySelectorAll('main > *')].map(
+          element => box(element).bottom
+        )
+      ),
+      count: entries.length,
+      empty: entries.filter(
+        element => box(element).width < 20 || box(element).height < 5
+      ).length,
+      text: document.querySelector('main').innerText,
+    }
+  })
+  // A project without a logo shows its name
+  const names = projects
+    .filter(({ logo }) => !logo)
+    .map(({ id }) => content.work.projects.find(item => item.id === id).name)
+    .map(value => value[languageOfPath(address)] || value)
+
+  if (seen.count !== expected) {
+    problem(
+      address,
+      'all projects',
+      `${name}: ${seen.count} clients, expected ${expected}`
+    )
+  }
+
+  if (seen.empty) {
+    problem(
+      address,
+      'all projects',
+      `${name}: ${seen.empty} logo(s) without a size`
+    )
+  }
+
+  names
+    .filter(text => !seen.text.includes(text))
+    .forEach(text => problem(address, 'all projects', `${name}: no "${text}"`))
+
+  if (seen.bottom > screen.height) {
+    const bottom = Math.round(seen.bottom)
+
+    problem(address, 'all projects', `${name}: the list ends at ${bottom}px`)
+  }
+
+  await context.close()
+}
+
 const scrollHint = async (browser, site, address, screen) => {
   const context = await browser.newContext({
     hasTouch: screen === mobile,
@@ -433,6 +516,11 @@ const run = async () => {
   for (const address of ['/', '/de/']) {
     await scrollHint(browser, server.url, address, desktop)
     await scrollHint(browser, server.url, address, mobile)
+  }
+
+  for (const address of ['/projects/', '/de/projects/']) {
+    await allProjects(browser, server.url, address, desktop)
+    await allProjects(browser, server.url, address, mobile)
   }
 
   files()

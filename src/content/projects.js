@@ -9,6 +9,10 @@
  * The name and the summary of a project are in site.js (work.projects),
  * under the same id. The id is also the last part of the URL.
  *
+ * `logo` is for the page of all projects: `name` is the key of the logo in
+ * src/components/atoms/Logo.js, `client` is the name of the client as a
+ * visitor reads it. A project without `logo` appears there as text.
+ *
  * CommonJS, so the tests in scripts/ can read it too.
  */
 const labels = {
@@ -292,6 +296,7 @@ const projects = [
   },
   {
     id: 'happyhotel',
+    logo: { name: 'HappyHotel', client: 'HappyHotel' },
     role: 'Fullstack Developer, Agentic AI',
     sector: { en: 'Hospitality', de: 'Hotellerie' },
     brand: {
@@ -393,6 +398,7 @@ const projects = [
   },
   {
     id: 'ubs',
+    logo: { name: 'UBS', client: 'UBS' },
     role: 'Frontend Architect',
     sector: { en: 'Banking', de: 'Banken' },
     brand: {
@@ -456,6 +462,7 @@ const projects = [
   },
   {
     id: 'engel-voelkers',
+    logo: { name: 'EngelVoelkers', client: 'Engel & Völkers' },
     role: 'Senior Fullstack Engineer',
     sector: { en: 'Real estate', de: 'Immobilien' },
     brand: {
@@ -513,6 +520,7 @@ const projects = [
   },
   {
     id: 'sanitas',
+    logo: { name: 'Sanitas', client: 'Sanitas' },
     role: 'Lead Fullstack Engineer',
     sector: { en: 'Insurance', de: 'Versicherung' },
     brand: {
@@ -571,6 +579,7 @@ const projects = [
   },
   {
     id: 'swisscom',
+    logo: { name: 'Swisscom', client: 'Swisscom' },
     role: 'Software Architect',
     sector: {
       en: 'Telecommunications',
@@ -620,6 +629,7 @@ const projects = [
   },
   {
     id: 'rwe',
+    logo: { name: 'RWE', client: 'RWE' },
     role: 'Senior Software Engineer',
     sector: { en: 'Energy', de: 'Energie' },
     brand: {
@@ -677,6 +687,7 @@ const projects = [
   },
   {
     id: 'stadt-zuerich',
+    logo: { name: 'StadtZuerich', client: 'Stadt Zürich' },
     role: 'Fullstack Developer',
     sector: {
       en: 'Public sector',
@@ -731,6 +742,7 @@ const projects = [
   },
   {
     id: 'axa',
+    logo: { name: 'AXA', client: 'AXA' },
     role: 'Platform Engineer',
     sector: { en: 'Insurance', de: 'Versicherung' },
     brand: {
