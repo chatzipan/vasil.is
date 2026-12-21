@@ -13,7 +13,8 @@
  * For one page of each kind:
  *   - keyboard: every stop of the Tab key is visible and shows the focus
  *   - reduced motion: nothing moves when the visitor asked for that
- * For the home page: the arrow that shows that the page scrolls.
+ * For the home page: the arrow that shows that the page scrolls, and the
+ * "Projects" button with its menu.
  * For the page of all projects: every client is there, on the first screen.
  * For a new project page: the logo of the client in the colour panel.
  * For the build: no PDF file, no link to a PDF, and a "page not found" page.
@@ -32,6 +33,11 @@ const { projects } = require('../src/content/projects')
 const { notFound } = require('../src/content/seo')
 const content = require('../src/content/site')
 const { languageOfPath } = require('../src/utils/languages')
+
+const locales = {
+  de: require('../src/locales/de/translations.json'),
+  en: require('../src/locales/en-GB/translations.json'),
+}
 const { pages, publicDir, start } = require('./server')
 
 const desktop = { height: 800, width: 1280 }
@@ -460,6 +466,52 @@ const panelLogo = async (browser, site, project) => {
   await context.close()
 }
 
+// The home page has the "Projects" button. It opens the menu with all
+// project pages, and a link in the menu leads to its page.
+const projectsMenu = async (browser, site, address, screen) => {
+  const context = await browser.newContext({
+    hasTouch: screen === mobile,
+    isMobile: screen === mobile,
+    viewport: screen,
+  })
+  const page = await context.newPage()
+  const name = `${screen.width}px`
+  const label = locales[languageOfPath(address)].LABEL_PROJECTS
+
+  await page.goto(site + address, { waitUntil: 'load' })
+  await page.waitForTimeout(1500)
+
+  const button = page.getByRole('button', { name: label, exact: true })
+  const link = page.locator('nav ul a').first()
+  const onScreen = async locator => {
+    const box = await locator.boundingBox()
+
+    return box && box.x >= 0 && box.x + box.width <= screen.width
+  }
+
+  if (!(await button.count()) || !(await onScreen(button))) {
+    problem(address, 'projects menu', `${name}: no "${label}" button`)
+  } else if (await onScreen(link)) {
+    problem(address, 'projects menu', `${name}: the menu is open at the start`)
+  } else {
+    await button.click()
+    await page.waitForTimeout(1200)
+
+    if (!(await onScreen(link))) {
+      problem(address, 'projects menu', `${name}: the menu does not open`)
+    } else {
+      await link.click()
+      await page
+        .waitForURL(/\/projects\/[a-z-]+\/$/, { timeout: 8000 })
+        .catch(() =>
+          problem(address, 'projects menu', `${name}: the link leads nowhere`)
+        )
+    }
+  }
+
+  await context.close()
+}
+
 const scrollHint = async (browser, site, address, screen) => {
   const context = await browser.newContext({
     hasTouch: screen === mobile,
@@ -557,6 +609,8 @@ const run = async () => {
   for (const address of ['/', '/de/']) {
     await scrollHint(browser, server.url, address, desktop)
     await scrollHint(browser, server.url, address, mobile)
+    await projectsMenu(browser, server.url, address, desktop)
+    await projectsMenu(browser, server.url, address, mobile)
   }
 
   for (const address of ['/projects/', '/de/projects/']) {

@@ -60,6 +60,8 @@ const ThemeSideBar = ({ isProjectPage, location, projects, toggleNav }) => {
   const basePath = stripLanguage(location.pathname)
   const isAboutPage = ['/about', '/about/'].includes(basePath)
   const isProjectsPage = ['/projects', '/projects/'].includes(basePath)
+  // The home page has the button for the menu of all projects too
+  const hasMenu = isProjectPage || basePath === '/'
   const transitionDelay = isProjectsPage ? 0.5 : 1
   const classes = cx(styles.sidebar, {
     [styles.dark]: theme === 'dark',
@@ -98,7 +100,7 @@ const ThemeSideBar = ({ isProjectPage, location, projects, toggleNav }) => {
         >
           <Moon className={styles.icon} />
         </button>
-        {isProjectPage && (
+        {hasMenu && (
           <button className={styles.menuToggle} onClick={toggleNav}>
             {t('LABEL_PROJECTS')}
           </button>
