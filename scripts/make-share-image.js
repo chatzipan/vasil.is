@@ -62,7 +62,7 @@ const result = spawnSync(
     pink,
     '-draw',
     `rectangle ${left},150 ${left + 64},155`,
-    ...write('regular', 66, pink, left - 4, 190, site.person.name.en),
+    ...write('regular', 66, pink, left - 4, 190, site.person.name),
     ...write('regular', 33, '#555555', left, 296, site.hero.headline),
     ...intro.flatMap((line, index) =>
       write('regular', 25, '#8a8a8a', left, 372 + index * 40, line)

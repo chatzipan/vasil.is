@@ -8,7 +8,6 @@ import { useTranslation } from 'react-i18next'
 import Moon from '../../../assets/svgs/moon.svg'
 import FlagEn from '../../../assets/svgs/flag_englang.svg'
 import FlagDe from '../../../assets/svgs/flag_germany.svg'
-import FlagGr from '../../../assets/svgs/flag_greece.svg'
 import Home from '../../../assets/svgs/home.svg'
 import ArrowRight from '../../../assets/svgs/chevron_right.svg'
 import ArrowLeft from '../../../assets/svgs/chevron_left.svg'
@@ -25,13 +24,11 @@ import * as styles from './ThemeSideBar.module.css'
 
 const flags = {
   de: FlagDe,
-  el: FlagGr,
   en: FlagEn,
 }
 
 const languageFull = {
   de: 'German',
-  el: 'Greek',
   en: 'English',
 }
 

@@ -2,13 +2,11 @@ import i18next from 'i18next'
 import { initReactI18next } from 'react-i18next'
 
 import translationDe from './locales/de/translations.json'
-import translationEl from './locales/el/translations.json'
 import translationEn from './locales/en-GB/translations.json'
 import { defaultLanguage } from './utils/languages'
 
 const resources = {
   de: { translation: translationDe },
-  el: { translation: translationEl },
   en: { translation: translationEn },
 }
 

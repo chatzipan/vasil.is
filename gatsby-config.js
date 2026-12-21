@@ -181,7 +181,7 @@ module.exports = {
     {
       resolve: `gatsby-plugin-manifest`,
       options: {
-        name: `${site.person.name.en} · ${site.hero.headline}`,
+        name: `${site.person.name} · ${site.hero.headline}`,
         short_name: 'vasil.is',
         start_url: '/',
         background_color: '#663399',

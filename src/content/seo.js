@@ -18,13 +18,12 @@ const {
 const shareImage = { height: 630, path: '/og-image.png', width: 1200 }
 
 // The Open Graph name of each language. German is Swiss German.
-const locales = { de: 'de_CH', el: 'el_GR', en: 'en_GB' }
+const locales = { de: 'de_CH', en: 'en_GB' }
 
 // The only text here that no page shows
 const allProjectsDescription = {
   en: 'Clients and projects of Vasilis Chatzipanagiotis.',
   de: 'Kunden und Projekte von Vasilis Chatzipanagiotis.',
-  el: 'Πελάτες και έργα του Βασίλη Χατζηπαναγιώτη.',
 }
 
 // The languages of the "About" section, as language codes
@@ -74,7 +73,7 @@ const projectOfPath = basePath => {
 // The title and the description of a page. basePath has no language prefix.
 const pageMeta = (basePath, language) => {
   const path = withSlash(basePath)
-  const person = text(site.person.name, language)
+  const person = site.person.name
   const home = {
     description: fit(
       `${site.hero.headline}. ${text(site.hero.intro, language)}`
@@ -134,18 +133,17 @@ const personJsonLd = (siteUrl, language) => ({
       '@id': `${siteUrl}/#website`,
       '@type': 'WebSite',
       inLanguage: languages,
-      name: site.person.name.en,
+      name: site.person.name,
       url: `${siteUrl}/`,
     },
     {
       '@id': `${siteUrl}/#person`,
       '@type': 'Person',
-      alternateName: site.person.name.el,
       description: text(site.hero.intro, language),
       jobTitle: site.hero.headline,
       knowsAbout: site.stack.groups.flatMap(group => group.items),
       knowsLanguage: spokenLanguages,
-      name: site.person.name.en,
+      name: site.person.name,
       sameAs: site.person.links.map(link => link.url),
       url: `${siteUrl}/`,
     },
