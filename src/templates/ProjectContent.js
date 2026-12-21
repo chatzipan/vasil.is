@@ -126,8 +126,8 @@ const ProjectContent = ({
         </h2>
         <ul className={cx(styles.tags, styles.clients)}>
           {content.stack.map(item => (
-            <li className={styles.tag} key={item}>
-              {item}
+            <li className={styles.tag} key={text(item)}>
+              {text(item)}
             </li>
           ))}
         </ul>

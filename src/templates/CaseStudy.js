@@ -61,7 +61,9 @@ const CaseStudy = ({ id }) => {
           <dt className={styles.panelLabel} style={labelStyle}>
             {t('PROJECT_PREVIEW_STACK')}
           </dt>
-          <dd className={styles.panelValue}>{card.stack.join(', ')}</dd>
+          <dd className={styles.panelValue}>
+            {card.stack.map(text).join(', ')}
+          </dd>
         </dl>
       </header>
 

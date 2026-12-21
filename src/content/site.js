@@ -70,7 +70,7 @@ const work = {
       id: 'ai',
       title: {
         en: 'AI and agentic engineering',
-        de: 'AI und Agentic Engineering',
+        de: 'KI und Agentic Engineering',
       },
     },
     {
@@ -111,7 +111,7 @@ const work = {
       },
       stack: [
         'Python',
-        'Vision-language models',
+        { en: 'Vision-language models', de: 'Vision-Language-Modelle' },
         'WebMCP',
         'TypeScript',
         'React',
@@ -322,13 +322,13 @@ const stack = {
   },
   groups: [
     {
-      title: { en: 'AI and agents', de: 'AI und Agenten' },
+      title: { en: 'AI and agents', de: 'KI und Agenten' },
       items: [
-        'Vision-language models',
-        'Tool-calling agents',
+        { en: 'Vision-language models', de: 'Vision-Language-Modelle' },
+        { en: 'Tool-calling agents', de: 'Tool-Calling-Agenten' },
         'WebMCP',
         'Vercel AI SDK',
-        'LLM evaluation',
+        { en: 'LLM evaluation', de: 'LLM-Evaluation' },
         'Claude Code',
       ],
     },
@@ -370,7 +370,15 @@ const stack = {
     },
     {
       title: { en: 'Quality', de: 'Qualität' },
-      items: ['Accessibility (WCAG 2.1 AA)', 'Playwright', 'Cypress', 'Jest'],
+      items: [
+        {
+          en: 'Accessibility (WCAG 2.1 AA)',
+          de: 'Barrierefreiheit (WCAG 2.1 AA)',
+        },
+        'Playwright',
+        'Cypress',
+        'Jest',
+      ],
     },
   ],
 }

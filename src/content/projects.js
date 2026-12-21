@@ -52,7 +52,7 @@ const projects = [
       en:
         'An AI platform that reads technical documents (PDF). Vision-language models detect components in the documents and write them as annotations into a graph database. The platform also opens its functions to AI agents: through WebMCP (tools that run directly in the web page) and through a built-in chat assistant.',
       de:
-        'Eine AI-Plattform, die technische Dokumente (PDF) liest. Vision-Language-Modelle erkennen Komponenten in den Dokumenten und schreiben sie als Annotationen in eine Graphdatenbank. Die Plattform öffnet ihre Funktionen auch für AI-Agenten: über WebMCP (Tools, die direkt in der Webseite laufen) und über einen integrierten Chat-Assistenten.',
+        'Eine KI-Plattform, die technische Dokumente (PDF) liest. Vision-Language-Modelle erkennen Komponenten in den Dokumenten und schreiben sie als Annotationen in eine Graphdatenbank. Die Plattform öffnet ihre Funktionen auch für KI-Agenten: über WebMCP (Tools, die direkt in der Webseite laufen) und über einen integrierten Chat-Assistenten.',
     },
     built: [
       {
@@ -83,7 +83,7 @@ const projects = [
         en:
           'An editor in React and TypeScript to review and correct the AI annotations: polygon and rectangle tools with snapping, selection, copy / cut / paste, undo / redo. The editor store is the base for the team’s WebMCP tools, through which AI agents read, create and link annotations.',
         de:
-          'Ein Editor in React und TypeScript, um die AI-Annotationen zu prüfen und zu korrigieren: Polygon- und Rechteck-Werkzeuge mit Snapping, Auswahl, Kopieren / Ausschneiden / Einfügen, Undo / Redo. Der Editor-Store ist die Grundlage für die WebMCP-Tools des Teams, über die AI-Agenten Annotationen lesen, anlegen und verknüpfen.',
+          'Ein Editor in React und TypeScript, um die KI-Annotationen zu prüfen und zu korrigieren: Polygon- und Rechteck-Werkzeuge mit Snapping, Auswahl, Kopieren / Ausschneiden / Einfügen, Undo / Redo. Der Editor-Store ist die Grundlage für die WebMCP-Tools des Teams, über die KI-Agenten Annotationen lesen, anlegen und verknüpfen.',
       },
       {
         en:
@@ -95,7 +95,7 @@ const projects = [
         en:
           'The agentic development workflow of a five-person team, built with Claude Code: instruction files, hooks, architecture decision records, custom skills, sub-agents, Git worktrees and persistent memory. All development runs in this workflow, with stacked PRs, a merge queue, AI code review and a check of every merge on the dev environment.',
         de:
-          'Der agentische Entwicklungs-Workflow eines fünfköpfigen Teams, aufgebaut mit Claude Code: Instruktionsdateien, Hooks, Architecture Decision Records, eigene Skills, Sub-Agents, Git-Worktrees und persistentes Memory. Die gesamte Entwicklung läuft in diesem Workflow, mit Stacked PRs, Merge Queue, AI-Code-Review und einer Prüfung jedes Merges auf der Dev-Umgebung.',
+          'Der agentische Entwicklungs-Workflow eines fünfköpfigen Teams, aufgebaut mit Claude Code: Instruktionsdateien, Hooks, Architecture Decision Records, eigene Skills, Sub-Agents, Git-Worktrees und persistentes Memory. Die gesamte Entwicklung läuft in diesem Workflow, mit Stacked PRs, Merge Queue, KI-Code-Review und einer Prüfung jedes Merges auf der Dev-Umgebung.',
       },
     ],
     numbers: [
@@ -147,14 +147,14 @@ const projects = [
     ],
     stack: [
       'Python',
-      'Vision-language models',
-      'LLM evaluation',
+      { en: 'Vision-language models', de: 'Vision-Language-Modelle' },
+      { en: 'LLM evaluation', de: 'LLM-Evaluation' },
       'WebMCP',
       'Claude Code',
       'TypeScript',
       'React',
       'GraphQL',
-      'Graph database',
+      { en: 'Graph database', de: 'Graphdatenbank' },
       'PostgreSQL',
       'AWS',
       'Playwright',
@@ -218,7 +218,7 @@ const projects = [
             },
             detail: {
               en: 'AI agents in the web page',
-              de: 'AI-Agenten in der Webseite',
+              de: 'KI-Agenten in der Webseite',
             },
           },
           {
@@ -270,7 +270,7 @@ const projects = [
           {
             label: {
               en: 'AI code review',
-              de: 'AI-Code-Review',
+              de: 'KI-Code-Review',
             },
           },
           {
@@ -302,7 +302,7 @@ const projects = [
       en:
         'happyhotel is a SaaS platform for hotel revenue management: price recommendations, automated pricing and competitor rates. With the AI chat assistant “Revenue Copilot”, revenue managers ask questions about prices, analytics and hotel configuration.',
       de:
-        'happyhotel ist eine SaaS-Plattform für das Revenue Management von Hotels: Preisempfehlungen, automatisierte Preissetzung und Wettbewerbspreise. Mit dem AI-Chat-Assistenten «Revenue Copilot» stellen Revenue Manager Fragen zu Preisen, Analytics und Hotelkonfiguration.',
+        'happyhotel ist eine SaaS-Plattform für das Revenue Management von Hotels: Preisempfehlungen, automatisierte Preissetzung und Wettbewerbspreise. Mit dem KI-Chat-Assistenten «Revenue Copilot» stellen Revenue Manager Fragen zu Preisen, Analytics und Hotelkonfiguration.',
     },
     built: [
       {

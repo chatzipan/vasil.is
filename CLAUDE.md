@@ -36,5 +36,6 @@ The GitHub repo is public. `private/` and `master.yaml` are gitignored and stay 
 - One ticket (a GitHub issue) is one branch and one pull request. The next ticket starts after the previous pull request is merged.
 - A merge to `master` is live on vasil.is within minutes. Vasilis approves every merge.
 - Texts exist in English and German (Swiss spelling). A new text needs both. Background: `docs/adr/0005-one-url-per-language.md` and `docs/adr/0011-the-site-has-english-and-german.md`.
+- German says "Sie" to the reader and "KI" in compound words. Background: `docs/adr/0015-wording-rules-for-german.md`.
 - Every pull request gets a Netlify preview. Check the preview before asking for the merge.
 - Record each decision as a short ADR in `docs/adr/`.

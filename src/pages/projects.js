@@ -30,7 +30,10 @@ const ProjectsOverviewPage = ({ projects }) => {
 
         return (
           <Comp
-            alt={`${client} logo`}
+            alt={t('LABEL_LOGO_OF', {
+              client,
+              interpolation: { escapeValue: false },
+            })}
             className={logoClass}
             key={client}
             name={client}
