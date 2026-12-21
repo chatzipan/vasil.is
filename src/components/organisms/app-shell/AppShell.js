@@ -60,11 +60,12 @@ const AppShell = ({ children, isProjectPage, location, projects }) => {
     document.documentElement.dataset.theme = theme
   }, [theme])
 
+  // The menu closes when the visitor goes to another page
   useEffect(() => {
-    if (!isProjectPage || previousPathname !== location.pathname) {
+    if (!(isProjectPage || isHome) || previousPathname !== location.pathname) {
       setIsNavOpen(false)
     }
-  }, [isProjectPage, previousPathname, location.pathname])
+  }, [isHome, isProjectPage, previousPathname, location.pathname])
 
   return (
     <div className={classes}>
@@ -87,7 +88,7 @@ const AppShell = ({ children, isProjectPage, location, projects }) => {
               tabIndex={isNavOpen ? '0' : '-1'}
               to="/projects"
             >
-              All projects
+              {site.work.more.all[language]}
             </TransitionLink>
           </li>
         </ul>
