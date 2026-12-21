@@ -104,21 +104,3 @@
     transform: translateX(0);
   }
 }
-
-@keyframes reveal-invert {
-  from {
-    filter: invert() grayscale(1) blur(1px);
-    opacity: 0;
-    transform: translateX(10px);
-  }
-  50% {
-    filter: invert() grayscale(1) blur(1px);
-    opacity: 0;
-    transform: translateX(10px);
-  }
-  100% {
-    filter: invert() grayscale(1) blur(0);
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
