@@ -43,7 +43,10 @@
   flex-direction: column;
   justify-content: center;
   min-height: 100vh;
+  /* On a phone the address bar makes the screen shorter than 100vh */
+  min-height: 100svh;
   padding: 12vh 0;
+  position: relative;
 }
 
 .intro {
@@ -149,6 +152,48 @@
   }
 }
 
+/* A small arrow at the bottom of the hero: the page goes on below */
+
+.scrollHint {
+  align-items: center;
+  animation: reveal 1.2s ease-in;
+  bottom: 3vh;
+  display: flex;
+  height: 44px;
+  justify-content: center;
+  /* The link is larger than the arrow. This puts the arrow in line with
+     the text. */
+  left: -13px;
+  position: absolute;
+  width: 44px;
+}
+
+.scrollArrow {
+  /* Three small moves, then the arrow stands still */
+  animation: nudge 1.2s ease-in-out 1.2s 3;
+  border-bottom: 2px solid var(--accent);
+  border-right: 2px solid var(--accent);
+  height: 14px;
+  transform: translateY(-4px) rotate(45deg);
+  transition: border-color 0.3s;
+  width: 14px;
+
+  .scrollHint:hover & {
+    border-color: var(--text);
+  }
+}
+
+@keyframes nudge {
+  0%,
+  100% {
+    transform: translateY(-4px) rotate(45deg);
+  }
+
+  50% {
+    transform: translateY(3px) rotate(45deg);
+  }
+}
+
 /* Sections */
 
 .section {
@@ -173,6 +218,8 @@
 
 .title {
   color: var(--text);
+  /* A link to a section leaves room above its title */
+  scroll-margin-top: max(5vw, 48px);
   font-size: 1em;
   font-weight: 700;
   letter-spacing: 0.12em;
@@ -663,13 +710,16 @@
   .lead,
   .actions,
   .panel,
-  .projectLead {
+  .projectLead,
+  .scrollArrow,
+  .scrollHint {
     animation: none;
   }
 
   .button,
   .cardLink,
   .link,
+  .scrollArrow,
   .shot {
     transition: none;
   }

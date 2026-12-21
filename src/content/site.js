@@ -52,6 +52,11 @@ const hero = {
         'Guten Tag Vasilis\n\nBitte senden Sie mir Ihren CV.\n\nRolle:\nStartdatum:\nOrt:\n',
     },
   },
+  // The name of the arrow at the bottom of the hero, for screen readers
+  scrollHint: {
+    en: 'Scroll to the selected work',
+    de: 'Zu den ausgewählten Projekten scrollen',
+  },
 }
 
 const work = {
