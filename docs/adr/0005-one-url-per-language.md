@@ -1,6 +1,6 @@
 # 5. Every language has its own URL
 
-Date: 2026-12-20 · Status: accepted
+Date: 2026-12-20 · Status: accepted, changed by ADR 0011 (Greek was removed)
 
 ## Context
 

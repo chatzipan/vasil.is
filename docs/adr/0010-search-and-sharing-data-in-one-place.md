@@ -1,6 +1,6 @@
 # 10. Search and sharing data come from one place
 
-Date: 2026-12-21 · Status: accepted
+Date: 2026-12-21 · Status: accepted, changed by ADR 0011 (Greek was removed)
 
 ## Context
 

@@ -28,7 +28,7 @@ const HomePage = () => {
       <section className={styles.hero}>
         <h1 className={styles.intro}>
           <span className={styles.hi}>{text(hero.greeting)}</span>{' '}
-          <span className={styles.name}>{text(person.name)}</span>
+          <span className={styles.name}>{person.name}</span>
         </h1>
         <p className={styles.headline}>{hero.headline}</p>
         <p className={styles.lead}>{text(hero.intro)}</p>

@@ -22,7 +22,7 @@ const Seo = ({ basePath, language, siteUrl }) => {
   const { description, title } = pageMeta(basePath, language)
   const url = pageUrl(siteUrl, basePath, language)
   const image = `${siteUrl}${shareImage.path}`
-  const imageAlt = `${site.person.name.en} · ${site.hero.headline}`
+  const imageAlt = `${site.person.name} · ${site.hero.headline}`
   const isHome = basePath === '/'
   // "<" is escaped, so no text can end the script tag
   const jsonLd = JSON.stringify(personJsonLd(siteUrl, language)).replace(
@@ -39,7 +39,7 @@ const Seo = ({ basePath, language, siteUrl }) => {
       <meta content={description} name="description" />
 
       <meta content="website" property="og:type" />
-      <meta content={site.person.name.en} property="og:site_name" />
+      <meta content={site.person.name} property="og:site_name" />
       <meta content={url} property="og:url" />
       <meta content={title} property="og:title" />
       <meta content={description} property="og:description" />

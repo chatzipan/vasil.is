@@ -52,7 +52,10 @@ test('every redirect leads to a page, a section or a file that exists', () => {
   // Files that the build writes, so they are not in src/pages
   const builtFiles = ['/sitemap-index.xml']
 
-  rules.forEach(([, to]) => {
+  // A rule with ":splat" has its own test below
+  const fixed = rules.filter(([, to]) => !to.includes(':splat'))
+
+  fixed.forEach(([, to]) => {
     const [address, section] = to.split('#')
 
     assert.ok(
@@ -65,6 +68,30 @@ test('every redirect leads to a page, a section or a file that exists', () => {
       assert.strictEqual(address, '/', to)
       assert.ok(home.includes(`id="${section}"`), to)
     }
+  })
+})
+
+// Where a rule list sends an address, the way Netlify reads the rules:
+// the first rule that fits wins, "*" fits any rest, ":splat" is that rest
+const follow = address => {
+  for (const [from, to] of rules) {
+    if (from === address) {
+      return to
+    }
+
+    if (from.endsWith('/*') && address.startsWith(from.slice(0, -1))) {
+      return to.replace(':splat', address.slice(from.length - 1))
+    }
+  }
+
+  return undefined
+}
+
+test('every page of the removed Greek version leads to the English page', () => {
+  assert.strictEqual(follow('/el'), '/')
+
+  pages.forEach(page => {
+    assert.strictEqual(follow(`/el${page}`), page)
   })
 })
 

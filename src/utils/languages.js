@@ -1,10 +1,10 @@
 /*
- * Languages and their URLs. English lives at the root, the other languages
- * under their own prefix: /de/ and /el/.
+ * Languages and their URLs. English lives at the root, German under its
+ * own prefix: /de/.
  * CommonJS, because gatsby-node.js uses it too.
  */
 const defaultLanguage = 'en'
-const languages = ['en', 'de', 'el']
+const languages = ['en', 'de']
 
 // '/de/about/' -> 'de', '/about/' -> 'en'
 const languageOfPath = pathname =>

@@ -8,7 +8,7 @@ const projectPages = require('../src/content/projects')
 const site = require('../src/content/site')
 const { languages } = require('../src/utils/languages')
 
-// Every { en, de, el } object in the content, with the path to it
+// Every { en, de } object in the content, with the path to it
 const collectTexts = (value, path = 'site', found = []) => {
   if (Array.isArray(value)) {
     value.forEach((item, index) =>
@@ -54,7 +54,7 @@ test('the site is not a timeline: no year from 2020 on, no "currently"', () => {
   assert.doesNotMatch(allStrings, /\b20[2-9]\d\b/)
   assert.doesNotMatch(
     allStrings,
-    /currently|at the moment|derzeit|aktuell|zurzeit|momentan|αυτή τη στιγμή|επί του παρόντος/i
+    /currently|at the moment|derzeit|aktuell|zurzeit|momentan/i
   )
 })
 

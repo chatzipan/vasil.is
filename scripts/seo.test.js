@@ -66,7 +66,7 @@ test('titles and descriptions follow the rules: no year from 2020 on, no "curren
   assert.doesNotMatch(strings, /\b20[2-9]\d\b/)
   assert.doesNotMatch(
     strings,
-    /currently|at the moment|derzeit|aktuell|zurzeit|momentan|αυτή τη στιγμή|επί του παρόντος/i
+    /currently|at the moment|derzeit|aktuell|zurzeit|momentan/i
   )
 })
 
@@ -74,8 +74,8 @@ test('the address of a page has the language prefix and ends with a slash', () =
   assert.strictEqual(pageUrl(siteUrl, '/', 'en'), 'https://vasil.is/')
   assert.strictEqual(pageUrl(siteUrl, '/', 'de'), 'https://vasil.is/de/')
   assert.strictEqual(
-    pageUrl(siteUrl, '/projects/xing', 'el'),
-    'https://vasil.is/el/projects/xing/'
+    pageUrl(siteUrl, '/projects/xing', 'de'),
+    'https://vasil.is/de/projects/xing/'
   )
 })
 
@@ -83,7 +83,6 @@ test('a page names itself in every language, and English as the default', () => 
   assert.deepStrictEqual(alternates(siteUrl, '/about/'), [
     { lang: 'en', url: 'https://vasil.is/about/' },
     { lang: 'de', url: 'https://vasil.is/de/about/' },
-    { lang: 'el', url: 'https://vasil.is/el/about/' },
     { lang: 'x-default', url: 'https://vasil.is/about/' },
   ])
 })
@@ -94,7 +93,7 @@ test('the structured data has no phone, no address, no email and no employer', (
     const json = JSON.stringify(data)
     const person = data['@graph'].find(item => item['@type'] === 'Person')
 
-    assert.strictEqual(person.name, site.person.name.en)
+    assert.strictEqual(person.name, site.person.name)
     assert.strictEqual(person.jobTitle, site.hero.headline)
     assert.doesNotMatch(
       json,

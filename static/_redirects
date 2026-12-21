@@ -15,3 +15,8 @@
 /static/cv_vasilis_chatzipanagiotis-f7052208cca6c7ab606a0b788c0ae36d.pdf  /#contact  301
 /static/cv_vasilis_chatzipanagiotis-d8f691de000775adb84f53b2c8fa754a.pdf  /#contact  301
 /static/CV_Vasilis_Chatzipanagiotis_20191125_Web-549b9ff1faa29f7e3e1af3e54da52c2e.pdf  /#contact  301
+
+# Greek was removed from the site (ADR 0011). Every Greek address leads to
+# the same page in English.
+/el    /         301
+/el/*  /:splat   301
