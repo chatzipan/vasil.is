@@ -47,7 +47,8 @@ It has no logo, and it is not on this page. A first version showed its neutral n
 
 - A new client gets `logo` in `src/content/projects.js`: the key of the logo in `src/components/atoms/Logo.js` and the name of the client.
 - The entries are in the order of the alphabet. The order says nothing about time.
-- The page is a grid: 6 columns on a wide screen, 4 on a tablet, 3 on a phone. The page does not scroll. So all sizes use one unit that gets smaller when the window is low, and the list with the line below it always fits on one screen.
+- The logos stand in rows: 6 in a row on a wide screen, 4 on a tablet, 3 on a phone. A row that is not full stands in the middle (Vasilis, 2026-12-21).
+- The page does not scroll. So all sizes use one unit that gets smaller when the window is low, and the list with the line below it always fits on one screen.
 
 ## Consequences
 

@@ -1,18 +1,20 @@
 @import '../styles/variables.css';
 
-/* A grid: every logo sits in the middle of its cell. The page has 22
-   logos: 6 columns on a wide screen, 4 on a tablet, 3 on a phone.
+/* Rows of logos: 6 in a row on a wide screen, 4 on a tablet, 3 on a phone.
+   A row that is not full stands in the middle.
    The page does not scroll, so the list has to fit on one screen. --u is the
-   unit for all sizes: 1vw, or less when the window is low. */
+   unit for all sizes: 1vw, or less when the window is low. --cell is the
+   width of one logo. */
 .logosArea {
   --u: min(1vw, 1.9vh);
+  --cell: calc(8.8 * var(--u));
 
-  display: grid;
-  grid-template-columns: repeat(6, 1fr);
+  display: flex;
+  flex-wrap: wrap;
   gap: calc(3.5 * var(--u)) calc(3 * var(--u));
   align-content: center;
   align-items: center;
-  justify-items: center;
+  justify-content: center;
   width: calc(68 * var(--u));
   min-height: 100vh;
   margin: 0 auto;
@@ -20,25 +22,30 @@
 
   @media (--tablet) {
     --u: min(1vw, 1.05vh);
+    --cell: calc(13.4 * var(--u));
 
-    grid-template-columns: repeat(4, 1fr);
     gap: calc(5 * var(--u)) calc(4 * var(--u));
     width: calc(66 * var(--u));
   }
 
   @media (--mobile) {
     --u: min(1vw, 0.6vh);
+    --cell: calc(18.2 * var(--u));
 
-    grid-template-columns: repeat(3, 1fr);
     gap: calc(7 * var(--u)) calc(5 * var(--u));
     width: calc(65 * var(--u));
   }
 }
 
+/* --scale makes a logo smaller than its cell. The margin keeps the cell as
+   wide as the others. */
 .logo {
-  width: 100%;
+  --scale: 1;
+
+  flex: none;
+  width: calc(var(--cell) * var(--scale));
   height: auto;
-  margin: 0;
+  margin: 0 calc(var(--cell) * (1 - var(--scale)) / 2);
   filter: grayscale(1);
   animation: reveal 1s ease-in forwards;
   opacity: 0;
@@ -46,11 +53,11 @@
 
   /* Logos that are as high as they are wide */
   &.styleVolkswagen {
-    width: 70%;
+    --scale: 0.7;
   }
 
   &.styleAXA {
-    width: 55%;
+    --scale: 0.55;
   }
 
   &.styleCellular.dark {
@@ -66,7 +73,7 @@
   font-weight: normal;
   line-height: 1.3;
   font-size: inherit;
-  grid-column: 1 / -1;
+  width: 100%;
   margin: var(--u) 0 0;
   animation: reveal 1s ease-in forwards 1s;
   opacity: 0;
