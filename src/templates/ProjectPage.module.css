@@ -9,25 +9,28 @@
 }
 
 .project {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+  /* The content inside (ProjectContent) brings its own padding */
   width: 50vw;
   height: 100vh;
   animation: reveal 1.5s ease-in;
   overflow-y: scroll;
   overflow-x: hidden;
-  padding: 5vw 0;
 
   scrollbar-width: none; /* For Firefox */
   -ms-overflow-style: none; /* For Internet Explorer and Edge */
+
+  @media (--tablet) {
+    /* Keeps the text away from the colour panel */
+    box-sizing: border-box;
+    padding-right: 4vw;
+  }
 
   @media (--mobile) {
     width: 100%;
     height: auto;
     order: 1;
-    padding: 5vw 5vw 5vw 12vw;
     overflow: hidden;
+    padding-right: 0;
   }
 
   &::-webkit-scrollbar {
@@ -36,49 +39,6 @@
 
   &.hide {
     animation: hide 0.5s ease-in 0.3s forwards;
-  }
-}
-
-.link {
-  width: 100%;
-  text-align: center;
-  color: inherit;
-}
-
-.screenshot {
-  box-shadow: rgba(2, 12, 27, 0.7) 0px 10px 30px -15px;
-  width: 90%;
-  margin: 0 auto 5vw;
-  position: relative;
-  border-radius: 3px;
-  transition: all 0.3s var(--transition-style) 0s;
-  filter: grayscale(90%) contrast(1);
-  transform: scale(0.98);
-
-  @media (--tablet) {
-    width: 100%;
-    filter: none;
-    transform: none;
-  }
-
-  &:hover {
-    filter: none;
-    transform: scale(1);
-  }
-}
-
-.img {
-  transition: transform 0.3s var(--transition-style) 0s;
-  will-change: transform;
-
-  @media (--tablet) {
-    &:hover {
-      transform: none;
-    }
-  }
-
-  &:hover {
-    transform: scale(1.2);
   }
 }
 

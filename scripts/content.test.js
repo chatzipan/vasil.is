@@ -104,6 +104,18 @@ test('every new project page has a card, a page file and its texts', () => {
   })
 })
 
+test('every older project page has a description', () => {
+  site.work.more.pages.forEach(({ id }) => {
+    const project = projectPages.olderProjects[id]
+
+    assert.ok(project, `${id}: no description`)
+    assert.ok(project.summary, `${id}: no summary`)
+    assert.ok(project.task, `${id}: no task`)
+    assert.ok(project.built.length > 0, `${id}: nothing built`)
+    assert.ok(project.stack.length > 0, `${id}: no stack`)
+  })
+})
+
 test('the home page and the new project pages are long pages', () => {
   const { isLongPage } = projectPages
 

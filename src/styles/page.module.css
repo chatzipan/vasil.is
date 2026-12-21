@@ -439,6 +439,43 @@
   }
 }
 
+/* Screenshot: grey until the pointer is on it, as on the older pages */
+
+.shot {
+  border-radius: 3px;
+  box-shadow: rgba(2, 12, 27, 0.7) 0 10px 30px -15px;
+  filter: grayscale(90%) contrast(1);
+  margin: 0 0 5vw;
+  transform: scale(0.98);
+  transition: all 0.3s var(--transition-style) 0s;
+
+  @media (--tablet) {
+    filter: none;
+    margin-bottom: 8vw;
+    transform: none;
+  }
+
+  &:hover {
+    filter: none;
+    transform: scale(1);
+  }
+}
+
+.shotSecond {
+  margin: 4vw 0 2vw;
+
+  @media (--tablet) {
+    margin: 6vw 0 3vw;
+  }
+}
+
+.shotImg {
+  display: block;
+  height: auto;
+  margin: 0;
+  width: 100%;
+}
+
 .list {
   margin: 0;
   max-width: 46em;
@@ -574,6 +611,9 @@
 }
 
 .back {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8em 2em;
   margin: 0;
   padding: 3vw 0 0;
 }
@@ -627,7 +667,8 @@
 
   .button,
   .cardLink,
-  .link {
+  .link,
+  .shot {
     transition: none;
   }
 }

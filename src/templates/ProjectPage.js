@@ -6,7 +6,10 @@ import Helmet from 'react-helmet'
 import { useTranslation } from 'react-i18next'
 
 import { ProjectPreview } from '../components/molecules'
+import { olderProjects } from '../content/projects'
 import { useUI } from '../hooks'
+
+import ProjectContent from './ProjectContent'
 
 import aboutyou_desktop from '../assets/images/aboutyou_desktop.png'
 import aboutyou_mobile from '../assets/images/aboutyou_mobile.png'
@@ -62,6 +65,8 @@ const ProjectPage = ({ project, projects }) => {
   const { t } = useTranslation()
   const { desktop, mobile } = screenshots[project] || screenshots.Xing
   const { url } = projects.find(({ client }) => client === project)
+  // The description, see src/content/projects.js
+  const content = olderProjects[project.toLowerCase()]
   const projectClass = cx(styles.project, {
     [styles.hide]: linkClicked,
   })
@@ -70,20 +75,14 @@ const ProjectPage = ({ project, projects }) => {
     <main className={styles.main}>
       <Helmet title={`${project} Project`} />
       <section className={projectClass}>
-        <div className={styles.screenshot}>
-          <img className={styles.img} src={desktop} />
-        </div>
-        <div className={styles.screenshot}>
-          <img className={styles.img} src={mobile} />
-        </div>
-        <a
-          className={styles.link}
-          href={url}
-          rel="noopener noreferrer"
-          target="_blank"
-        >
-          {t('PROJECT_PAGE_VISIT')}
-        </a>
+        <ProjectContent
+          content={content}
+          name={project}
+          screenshots={[desktop, mobile]}
+          summary={content.summary}
+          url={url}
+          visit={t('PROJECT_PAGE_VISIT')}
+        />
       </section>
       <ProjectPreview focusedProject={project} isProjectPage />
     </main>

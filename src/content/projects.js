@@ -1,5 +1,5 @@
 /*
- * The content of the new project pages, in English (en), German (de, Swiss
+ * The content of the project pages, in English (en), German (de, Swiss
  * spelling) and Greek (el). Written by hand. See CLAUDE.md for the rules
  * every text here has to follow.
  *
@@ -31,6 +31,7 @@ const labels = {
     de: 'Zum Projekt',
     el: 'Δείτε το έργο',
   },
+  screenshot: { en: 'Screenshot', de: 'Screenshot', el: 'Στιγμιότυπο' },
 }
 
 const projects = [
@@ -973,6 +974,367 @@ const projects = [
   },
 ]
 
+/*
+ * The descriptions of the older project pages. The key is the last part of
+ * the URL. The panel of these pages (logo, sector, position, year, stack)
+ * still comes from gatsby-config.js.
+ */
+const olderProjects = {
+  aboutyou: {
+    summary: {
+      en:
+        'Migration of the ABOUT YOU online shop to a server-rendered single-page application.',
+      de:
+        'Migration des Onlineshops von ABOUT YOU zu einer servergerenderten Single-Page-Anwendung.',
+      el:
+        'Μετάβαση του ηλεκτρονικού καταστήματος της ABOUT YOU σε single-page εφαρμογή με server-side rendering.',
+    },
+    task: {
+      en:
+        'The web application of the e-shop was to become a modern single-page application with server-side rendering (SSR: the server sends finished HTML), based on Node and Express.',
+      de:
+        'Die Webanwendung des E-Shops sollte eine moderne Single-Page-Anwendung mit Server-Side Rendering werden (SSR: der Server liefert fertiges HTML), auf Basis von Node und Express.',
+      el:
+        'Η web εφαρμογή του e-shop έπρεπε να γίνει μια σύγχρονη single-page εφαρμογή με server-side rendering (SSR: ο server στέλνει έτοιμο HTML), πάνω σε Node και Express.',
+    },
+    built: [
+      {
+        en:
+          'Migration and further development of the shop as an SSR single-page application with TypeScript, React, Redux and Ramda.',
+        de:
+          'Migration und Weiterentwicklung des Shops als SSR-Single-Page-Anwendung mit TypeScript, React, Redux und Ramda.',
+        el:
+          'Μετάβαση και περαιτέρω ανάπτυξη του καταστήματος ως SSR single-page εφαρμογή με TypeScript, React, Redux και Ramda.',
+      },
+      {
+        en: 'Component tests with Jest and Enzyme.',
+        de: 'Komponententests mit Jest und Enzyme.',
+        el: 'Tests των components με Jest και Enzyme.',
+      },
+    ],
+    stack: [
+      'TypeScript',
+      'React',
+      'Redux',
+      'Ramda',
+      'Node.js',
+      'Express',
+      'Jest',
+      'Enzyme',
+    ],
+  },
+  oasa: {
+    summary: {
+      en:
+        'A live map of the public transport of Athens, built as a progressive web app.',
+      de:
+        'Eine Live-Karte des öffentlichen Verkehrs von Athen, gebaut als Progressive Web App.',
+      el:
+        'Ένας ζωντανός χάρτης των συγκοινωνιών της Αθήνας, ως progressive web app.',
+    },
+    task: {
+      en:
+        'A private project. It shows the public transport system of Athens on a map in real time. It is a PWA (progressive web app: a website that can be installed like an app).',
+      de:
+        'Ein privates Projekt. Es zeigt das Nahverkehrssystem von Athen in Echtzeit auf einer Karte. Es ist eine PWA (Progressive Web App: eine Website, die sich wie eine App installieren lässt).',
+      el:
+        'Ένα προσωπικό έργο. Δείχνει το σύστημα συγκοινωνιών της Αθήνας πάνω σε χάρτη, σε πραγματικό χρόνο. Είναι PWA (progressive web app: ιστοσελίδα που εγκαθίσταται όπως μια εφαρμογή).',
+    },
+    built: [
+      {
+        en:
+          'Concept, architecture and development of the geographic real-time view.',
+        de:
+          'Konzeption, Architektur und Entwicklung der geografischen Echtzeitdarstellung.',
+        el:
+          'Σύλληψη, αρχιτεκτονική και ανάπτυξη της γεωγραφικής απεικόνισης σε πραγματικό χρόνο.',
+      },
+      {
+        en:
+          'AWS Lambda functions that fetch the data every day, process it and store it in S3.',
+        de:
+          'AWS-Lambda-Funktionen, die die Daten täglich abrufen, verarbeiten und in S3 speichern.',
+        el:
+          'Συναρτήσεις AWS Lambda που κάθε μέρα ανακτούν τα δεδομένα, τα επεξεργάζονται και τα αποθηκεύουν στο S3.',
+      },
+      {
+        en: 'Setup and maintenance of the CI/CD pipelines.',
+        de: 'Aufbau und Betrieb der CI/CD-Pipelines.',
+        el: 'Δημιουργία και διαχείριση των CI/CD pipelines.',
+      },
+    ],
+    stack: ['GatsbyJS', 'React', 'Redux', 'Mapbox GL', 'Netlify', 'AWS Lambda'],
+  },
+  otto: {
+    summary: {
+      en:
+        'Node.js microservices for the online shop otto.de, and the removal of jQuery from the shop.',
+      de:
+        'Node.js-Microservices für den Onlineshop otto.de und die Entfernung von jQuery aus dem Shop.',
+      el:
+        'Node.js microservices για το ηλεκτρονικό κατάστημα otto.de και αφαίρεση του jQuery από το κατάστημα.',
+    },
+    task: {
+      en:
+        'Work on otto.de, the online shop of the Otto Group, in a team of five JavaScript developers. The team worked with Scrum in two-week sprints.',
+      de:
+        'Arbeit an otto.de, dem Onlineshop der Otto Group, in einem Team von fünf JavaScript-Entwicklern. Das Team arbeitete mit Scrum in zweiwöchigen Sprints.',
+      el:
+        'Εργασία στο otto.de, το ηλεκτρονικό κατάστημα του Otto Group, σε ομάδα πέντε JavaScript developers. Η ομάδα δούλευε με Scrum, σε sprints δύο εβδομάδων.',
+    },
+    built: [
+      {
+        en: 'Several Node.js microservices with Express.js and MongoDB.',
+        de: 'Mehrere Node.js-Microservices mit Express.js und MongoDB.',
+        el: 'Διάφορα Node.js microservices με Express.js και MongoDB.',
+      },
+      {
+        en:
+          'A scaffolding tool based on Yeoman. It generates the base of a new Node.js microservice.',
+        de:
+          'Ein Scaffolding-Tool auf Basis von Yeoman. Es erzeugt das Grundgerüst eines neuen Node.js-Microservice.',
+        el:
+          'Ένα εργαλείο scaffolding βασισμένο στο Yeoman. Παράγει τη βάση ενός νέου Node.js microservice.',
+      },
+      {
+        en: 'jQuery removed from the e-shop and replaced by native JavaScript.',
+        de:
+          'jQuery aus dem E-Shop entfernt und durch natives JavaScript ersetzt.',
+        el:
+          'Αφαίρεση του jQuery από το e-shop και αντικατάστασή του με native JavaScript.',
+      },
+    ],
+    stack: [
+      'Node.js (ES6)',
+      'Express.js',
+      'MongoDB',
+      'Yeoman',
+      'HTML5',
+      'Sass',
+      'Grunt',
+    ],
+  },
+  sinnerschrader: {
+    summary: {
+      en:
+        'Two projects through the agency SinnerSchrader: a living style guide for ERGO and the CMS frontend of Volkswagen.',
+      de:
+        'Zwei Projekte über die Agentur SinnerSchrader: ein Living Style Guide für ERGO und das CMS-Frontend von Volkswagen.',
+      el:
+        'Δύο έργα μέσω του agency SinnerSchrader: ένα living style guide για την ERGO και το frontend του CMS της Volkswagen.',
+    },
+    task: {
+      en:
+        'Two assignments through the agency SinnerSchrader in Hamburg. One was for the ERGO insurance group, the other for Volkswagen.',
+      de:
+        'Zwei Aufträge über die Agentur SinnerSchrader in Hamburg. Einer war für die ERGO Versicherungsgruppe, der andere für Volkswagen.',
+      el:
+        'Δύο αναθέσεις μέσω του agency SinnerSchrader στο Αμβούργο. Η μία ήταν για τον ασφαλιστικό όμιλο ERGO, η άλλη για τη Volkswagen.',
+    },
+    built: [
+      {
+        en:
+          'ERGO: a living style guide (a style guide made of the real components) based on React.js components, and a single-page application.',
+        de:
+          'ERGO: ein Living Style Guide (ein Styleguide aus den echten Komponenten) auf Basis von React.js-Komponenten und eine Single-Page-Anwendung.',
+        el:
+          'ERGO: ένα living style guide (οδηγός στυλ φτιαγμένος από τα πραγματικά components) βασισμένο σε React.js components, και μια single-page εφαρμογή.',
+      },
+      {
+        en:
+          'Volkswagen: migration and further development of the CMS (AEM) from Angular to reusable components with React, TypeScript and MobX.',
+        de:
+          'Volkswagen: Migration und Weiterentwicklung des CMS (AEM) von Angular zu wiederverwendbaren Komponenten mit React, TypeScript und MobX.',
+        el:
+          'Volkswagen: μετάβαση και περαιτέρω ανάπτυξη του CMS (AEM) από Angular σε επαναχρησιμοποιήσιμα components με React, TypeScript και MobX.',
+      },
+      {
+        en:
+          'Volkswagen: a Node.js pipeline that creates the documentation of the components automatically and uploads it to Confluence.',
+        de:
+          'Volkswagen: eine Node.js-Pipeline, die die Dokumentation der Komponenten automatisch erstellt und in Confluence hochlädt.',
+        el:
+          'Volkswagen: ένα Node.js pipeline που δημιουργεί αυτόματα την τεκμηρίωση των components και την ανεβάζει στο Confluence.',
+      },
+    ],
+    stack: [
+      'React',
+      'Redux',
+      'TypeScript',
+      'MobX',
+      'Node.js',
+      'PostCSS (cssnext)',
+      'Sass',
+      'Webpack',
+      'Jest',
+      'Enzyme',
+    ],
+  },
+  volkswagen: {
+    summary: {
+      en:
+        'Migration of the Volkswagen CMS frontend from Angular to reusable React components.',
+      de:
+        'Migration des CMS-Frontends von Volkswagen von Angular zu wiederverwendbaren React-Komponenten.',
+      el:
+        'Μετάβαση του frontend του CMS της Volkswagen από Angular σε επαναχρησιμοποιήσιμα React components.',
+    },
+    task: {
+      en:
+        'The frontend of the Volkswagen CMS (AEM) was built with Angular. It was to move to an architecture of reusable components with React, TypeScript and MobX. The work was done through the agency SinnerSchrader.',
+      de:
+        'Das Frontend des Volkswagen-CMS (AEM) war mit Angular gebaut. Es sollte auf eine Architektur aus wiederverwendbaren Komponenten mit React, TypeScript und MobX umziehen. Die Arbeit lief über die Agentur SinnerSchrader.',
+      el:
+        'Το frontend του CMS της Volkswagen (AEM) ήταν γραμμένο σε Angular. Έπρεπε να περάσει σε αρχιτεκτονική επαναχρησιμοποιήσιμων components με React, TypeScript και MobX. Η εργασία έγινε μέσω του agency SinnerSchrader.',
+    },
+    built: [
+      {
+        en:
+          'Migration and further development of the CMS frontend as reusable components in React, TypeScript and MobX.',
+        de:
+          'Migration und Weiterentwicklung des CMS-Frontends als wiederverwendbare Komponenten in React, TypeScript und MobX.',
+        el:
+          'Μετάβαση και περαιτέρω ανάπτυξη του frontend του CMS ως επαναχρησιμοποιήσιμα components σε React, TypeScript και MobX.',
+      },
+      {
+        en:
+          'A Node.js pipeline that creates the documentation of the components automatically and uploads it to the Volkswagen Confluence.',
+        de:
+          'Eine Node.js-Pipeline, die die Dokumentation der Komponenten automatisch erstellt und in das Confluence von Volkswagen hochlädt.',
+        el:
+          'Ένα Node.js pipeline που δημιουργεί αυτόματα την τεκμηρίωση των components και την ανεβάζει στο Confluence της Volkswagen.',
+      },
+      {
+        en: 'Component tests with Jest and Enzyme.',
+        de: 'Komponententests mit Jest und Enzyme.',
+        el: 'Tests των components με Jest και Enzyme.',
+      },
+    ],
+    stack: [
+      'TypeScript',
+      'React',
+      'MobX',
+      'Node.js',
+      'Sass',
+      'Angular',
+      'Backbone',
+      'Jest',
+      'Enzyme',
+    ],
+  },
+  xing: {
+    summary: {
+      en:
+        'The new start page of XING on a React stack, with a complete redesign of the feed.',
+      de:
+        'Die neue Startseite von XING auf einem React-Stack, mit komplettem Redesign des Feeds.',
+      el:
+        'Η νέα αρχική σελίδα του XING σε React stack, με πλήρη επανασχεδιασμό του feed.',
+    },
+    task: {
+      en:
+        'XING rebuilt its start page on a new stack (React and Redux) and redesigned the feed completely. A further assignment covered new features in user onboarding and in the profile section.',
+      de:
+        'XING baute seine Startseite auf einem neuen Stack (React und Redux) neu und gestaltete den Feed komplett um. Ein weiterer Auftrag umfasste neue Features im Onboarding der Benutzer und im Profilbereich.',
+      el:
+        'Το XING ξανάχτισε την αρχική του σελίδα σε νέο stack (React και Redux) και επανασχεδίασε πλήρως το feed. Μια ακόμη ανάθεση αφορούσε νέα features στο onboarding των χρηστών και στο προφίλ.',
+    },
+    built: [
+      {
+        en:
+          'The new XING start page with React and Redux, and the redesigned feed.',
+        de:
+          'Die neue XING-Startseite mit React und Redux und der neu gestaltete Feed.',
+        el:
+          'Η νέα αρχική σελίδα του XING με React και Redux, και το επανασχεδιασμένο feed.',
+      },
+      {
+        en: 'Reusable components in the company-wide component library.',
+        de:
+          'Wiederverwendbare Komponenten in der unternehmensweiten Komponentenbibliothek.',
+        el:
+          'Επαναχρησιμοποιήσιμα components στη βιβλιοθήκη components όλης της εταιρείας.',
+      },
+      {
+        en: 'Performance optimisation: better web vitals and metrics.',
+        de: 'Performance-Optimierung: bessere Web Vitals und Metriken.',
+        el: 'Βελτιστοποίηση επιδόσεων: καλύτερα web vitals και μετρικές.',
+      },
+      {
+        en:
+          'Lead of a team of three frontend engineers in the Startpage team. Coaching of the developers in React, Redux and modern frontend practices.',
+        de:
+          'Leitung eines Teams von drei Frontend-Engineers im Startpage-Team. Coaching der Entwickler in React, Redux und modernen Frontend-Praktiken.',
+        el:
+          'Καθοδήγηση ομάδας τριών frontend engineers στην ομάδα Startpage. Coaching των developers σε React, Redux και σύγχρονες πρακτικές frontend.',
+      },
+      {
+        en: 'New features in user onboarding and in the profile section.',
+        de: 'Neue Features im Onboarding der Benutzer und im Profilbereich.',
+        el: 'Νέα features στο onboarding των χρηστών και στο προφίλ.',
+      },
+      {
+        en:
+          'Maintenance of an older Python/Django application and its migration to React.',
+        de:
+          'Wartung einer älteren Python/Django-Anwendung und ihre Migration zu React.',
+        el:
+          'Συντήρηση μιας παλαιότερης εφαρμογής Python/Django και μετάβασή της σε React.',
+      },
+    ],
+    stack: [
+      'React',
+      'Redux',
+      'GraphQL (Apollo Client)',
+      'CSS3',
+      'Flow',
+      'Jest',
+      'Enzyme',
+    ],
+  },
+  zalando: {
+    summary: {
+      en:
+        'Prototype of a template library with reusable React components for the content marketing of Zalando.',
+      de:
+        'Prototyp einer Template-Bibliothek mit wiederverwendbaren React-Komponenten für das Content-Marketing von Zalando.',
+      el:
+        'Πρωτότυπο μιας βιβλιοθήκης templates με επαναχρησιμοποιήσιμα React components για το content marketing της Zalando.',
+    },
+    task: {
+      en:
+        'The content marketing department builds landing pages. It needed a template library for them, with responsive layouts and images.',
+      de:
+        'Die Content-Marketing-Abteilung baut Landingpages. Sie brauchte dafür eine Template-Bibliothek mit responsiven Layouts und Bildern.',
+      el:
+        'Το τμήμα content marketing φτιάχνει landing pages. Χρειαζόταν για αυτές μια βιβλιοθήκη templates, με responsive layouts και εικόνες.',
+    },
+    built: [
+      {
+        en:
+          'A prototype of the template library, made of reusable React components.',
+        de:
+          'Ein Prototyp der Template-Bibliothek aus wiederverwendbaren React-Komponenten.',
+        el:
+          'Ένα πρωτότυπο της βιβλιοθήκης templates, από επαναχρησιμοποιήσιμα React components.',
+      },
+      {
+        en: 'Responsive layouts and responsive images for the landing pages.',
+        de: 'Responsive Layouts und responsive Bilder für die Landingpages.',
+        el: 'Responsive layouts και responsive εικόνες για τις landing pages.',
+      },
+    ],
+    stack: [
+      'React',
+      'JavaScript (ES6)',
+      'Sass (SCSS)',
+      'HTML5',
+      'CSS3',
+      'Gulp',
+    ],
+  },
+}
+
 const projectIds = projects.map(({ id }) => id)
 
 // The new project pages are longer than the screen, like the home page
@@ -983,6 +1345,7 @@ const isLongPage = basePath =>
 module.exports = {
   isLongPage,
   labels,
+  olderProjects,
   projectIds,
   projects,
 }
