@@ -41,7 +41,7 @@ Four logos needed a decision:
 
 ### The client in stealth
 
-It has no logo. The page shows its neutral name as text, after the logos. This follows hard rule 1 in `CLAUDE.md`.
+It has no logo, and it is not on this page. A first version showed its neutral name as text after the logos. Vasilis decided on 2026-12-21 to leave it out. Its project page and its card on the home page stay.
 
 ### The page
 
@@ -53,5 +53,6 @@ It has no logo. The page shows its neutral name as text, after the logos. This f
 
 - `scripts/logos.test.js` checks the logo files and that only the client in stealth has no logo.
 - `npm run qa` checks on `/projects/` and `/de/projects/` that every client is there and that the list fits on the first screen.
-- The page has 23 entries now. More entries need smaller logos or a page that scrolls.
-- Not decided: whether a logo links to its project page, and whether the new project pages show the logo in the colour panel. Today neither is the case.
+- The page has 22 logos now. More logos need smaller sizes or a page that scrolls.
+- The logos are not links (Vasilis, 2026-12-21). Only some clients have a project page.
+- The new project pages show the client name as text in the colour panel. Logos there are a separate ticket.

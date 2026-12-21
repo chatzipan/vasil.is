@@ -7,7 +7,6 @@ import { ProjectPreview } from '../components/molecules'
 import { Logo } from '../components/atoms'
 import CellularLogo from '../assets/images/cellular_logo.png'
 import { projects as newProjects } from '../content/projects'
-import site from '../content/site'
 
 import { useUI } from '../hooks'
 
@@ -16,26 +15,20 @@ import * as styles from './projects.module.css'
 const ProjectsOverviewPage = ({ projects }) => {
   const { t } = useTranslation()
   const {
-    language: { language },
     theme: { theme },
   } = useUI()
-  // A text is either one string for all languages or one string per language
-  const text = value => (typeof value === 'string' ? value : value[language])
   const delay = i => ({ animationDelay: (i * 6) / 100 + 's' })
 
   // The older clients come from gatsby-config.js: their name is also the key
   // of the logo. The clients of the new project pages come from
   // src/content/projects.js. A client that is in both lists appears once.
+  // A project without a logo is not on this page.
   const logos = [
     ...projects.map(client => ({ client, name: client })),
     ...newProjects
       .filter(({ logo }) => logo && !projects.includes(logo.name))
       .map(({ logo }) => logo),
   ].sort((a, b) => (a.name.toLowerCase() < b.name.toLowerCase() ? -1 : 1))
-  // A project without a logo appears as text, after the logos
-  const names = newProjects
-    .filter(({ logo }) => !logo)
-    .map(({ id }) => site.work.projects.find(item => item.id === id).name)
 
   return (
     <main className={styles.logosArea}>
@@ -59,15 +52,6 @@ const ProjectsOverviewPage = ({ projects }) => {
           />
         )
       })}
-      {names.map((name, i) => (
-        <p
-          className={cx(styles.logo, styles.name, styles[theme])}
-          key={text(name)}
-          style={delay(logos.length + i)}
-        >
-          {text(name)}
-        </p>
-      ))}
       <h2 className={cx(styles.contact, styles[theme])}>
         {t('ALL_PROJECTS_CONTACT')}
         <br />

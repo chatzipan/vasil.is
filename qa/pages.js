@@ -29,7 +29,6 @@ const { chromium } = require('playwright-core')
 const config = require('../gatsby-config')
 const { projects } = require('../src/content/projects')
 const { notFound } = require('../src/content/seo')
-const content = require('../src/content/site')
 const { languageOfPath } = require('../src/utils/languages')
 const { pages, publicDir, start } = require('./server')
 
@@ -357,9 +356,10 @@ const allProjects = async (browser, site, address, screen) => {
   })
   const page = await context.newPage()
   const name = `${screen.width}px`
+  // A project without a logo is not on this page
   const expected = new Set([
     ...oldClients,
-    ...projects.map(({ id, logo }) => logo?.name || id),
+    ...projects.filter(({ logo }) => logo).map(({ logo }) => logo.name),
   ]).size
 
   await page.goto(site + address, { waitUntil: 'load' })
@@ -367,9 +367,7 @@ const allProjects = async (browser, site, address, screen) => {
 
   const seen = await page.evaluate(() => {
     const box = element => element.getBoundingClientRect()
-    const entries = [
-      ...document.querySelectorAll('main > svg, main > img, main > p'),
-    ]
+    const entries = [...document.querySelectorAll('main > svg, main > img')]
 
     return {
       bottom: Math.max(
@@ -384,12 +382,6 @@ const allProjects = async (browser, site, address, screen) => {
       text: document.querySelector('main').innerText,
     }
   })
-  // A project without a logo shows its name
-  const names = projects
-    .filter(({ logo }) => !logo)
-    .map(({ id }) => content.work.projects.find(item => item.id === id).name)
-    .map(value => value[languageOfPath(address)] || value)
-
   if (seen.count !== expected) {
     problem(
       address,
@@ -406,9 +398,9 @@ const allProjects = async (browser, site, address, screen) => {
     )
   }
 
-  names
-    .filter(text => !seen.text.includes(text))
-    .forEach(text => problem(address, 'all projects', `${name}: no "${text}"`))
+  if (/stealth/i.test(seen.text)) {
+    problem(address, 'all projects', `${name}: names the client in stealth`)
+  }
 
   if (seen.bottom > screen.height) {
     const bottom = Math.round(seen.bottom)

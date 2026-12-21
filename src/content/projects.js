@@ -11,7 +11,7 @@
  *
  * `logo` is for the page of all projects: `name` is the key of the logo in
  * src/components/atoms/Logo.js, `client` is the name of the client as a
- * visitor reads it. A project without `logo` appears there as text.
+ * visitor reads it. A project without `logo` is not on that page.
  *
  * CommonJS, so the tests in scripts/ can read it too.
  */
