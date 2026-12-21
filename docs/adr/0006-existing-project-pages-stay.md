@@ -20,3 +20,4 @@ The home page links to every project page. An existing page, or a link to it, is
 - "Selected work" on the home page ends with "More projects", which links to the existing pages.
 - The list of all projects has to show the old and the new project pages.
 - Texts on the old pages that are English in every language stay a known gap.
+- The old pages keep their year ranges, for example "2017 - 2019", and the old "About" page keeps the words "currently based in Zurich". Vasilis decided this on 2026-12-21, when the QA ticket asked about hard rule 2.

@@ -30,12 +30,15 @@ Changes to the site that the checks made necessary:
 - **Reduced motion.** One rule in `src/styles/layout.css` switches off every animation and transition for visitors who asked for less motion.
 - **Page background.** In the dark theme the page itself (`html`) has the dark colour, not only an inner element. axe needs this to measure the contrast in the fixed side bar.
 - **"Page not found" page.** `src/pages/404.js`, once, with the text in English and German.
+- **Start animation of the home page.** The five lines of the hero appear within 1 second instead of 4. Lighthouse measures a page about one second after it has loaded. Before, the text still faded in at that moment, and Lighthouse reported too little contrast. The accessibility score of the home page went from 95 to 100.
 - **Screenshots.** The pages no longer load the source files, which have up to 3.5 MB each. `scripts/make-web-images.js` writes two WebP copies per screenshot (640 and 1280 pixels wide) into `src/assets/images/web/`, and the browser takes the one that fits. The first screenshot of a page loads with high priority, the second one only when the visitor scrolls to it. This took the Lighthouse performance of the project pages from 78–89 to 96–98.
 
 ## Consequences
 
 - The scripts need Chrome on the machine. `playwright-core` and `axe-core` are development dependencies. Lighthouse is loaded by `npx` when its script runs.
 - The local server does not know the redirects. They are tested in `scripts/redirects.test.js` and on the Netlify preview.
-- Lighthouse numbers change from run to run, and they drop when the machine is busy. Two numbers are exactly 95: the accessibility of the home page and the performance of "All projects". Both come from the start animations, which were not changed: Lighthouse measures the home page while the headline still fades in, and the logos of "All projects" appear one after the other.
+- Lighthouse numbers change from run to run, and they drop when the machine is busy. The performance of "All projects" is exactly 95, because its logos appear one after the other. This animation was not changed.
+- **Test a clean build.** Run `npm run clean` before the build that the checks run on. A build with a warm cache kept the old CSS inside the pages after a change that touched only a CSS file.
+- A build with an empty cache sometimes stops with "Couldn't find temp query result". It happened on this machine about every second time on 2026-12-21, and the next build passed. The cause is not known. The Netlify builds passed.
 - A new or changed screenshot needs a line in `scripts/make-web-images.js` and a run of that script. `scripts/images.test.js` fails when a copy is missing.
 - axe finds only a part of all accessibility problems. A check by a person with a screen reader is not replaced.
