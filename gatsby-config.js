@@ -4,7 +4,25 @@ const { stripLanguage } = require('./src/utils/languages')
 
 const siteUrl = 'https://vasil.is'
 
+// On Netlify, Gatsby loads gatsby-adapter-netlify by itself. The adapter then
+// puts .cache and public of the last build back, after "gatsby clean" has
+// emptied them. So the adapter is set here, without its cache. On other
+// machines no adapter runs, as before.
+// Background: docs/adr/0013-every-build-starts-with-an-empty-cache.md
+const netlifyAdapter = () => {
+  if (!process.env.NETLIFY) {
+    return undefined
+  }
+
+  const adapter = require('gatsby-adapter-netlify').default()
+
+  delete adapter.cache
+
+  return adapter
+}
+
 module.exports = {
+  adapter: netlifyAdapter(),
   siteMetadata: {
     // Titles and descriptions of the pages are in src/content/seo.js
     mainProjects: [

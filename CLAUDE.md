@@ -29,7 +29,7 @@ The GitHub repo is public. `private/` and `master.yaml` are gitignored and stay 
 - `npm run qa` opens every built page in Chrome and checks it: content, language, accessibility (axe, WCAG 2.1 AA), keyboard, reduced motion, no request to another server, no PDF. Run `npm run build` first.
 - `npm run qa:lighthouse` runs Lighthouse on one page of each kind. Every category needs 95 or more.
 - Run all three before asking for a merge. Background: `docs/adr/0012-qa-checks-in-a-real-browser.md`.
-- `npm run build` empties the Gatsby cache first. Keep it that way: with a warm cache, a change in a CSS file does not reach the pages. Background: `docs/adr/0013-every-build-starts-with-an-empty-cache.md`.
+- `npm run build` empties the Gatsby cache first, and on Netlify the adapter in `gatsby-config.js` runs without its cache. Keep both: with a warm cache, a change in a CSS file does not reach the pages. Background: `docs/adr/0013-every-build-starts-with-an-empty-cache.md`.
 
 ## Workflow
 
@@ -37,5 +37,6 @@ The GitHub repo is public. `private/` and `master.yaml` are gitignored and stay 
 - A merge to `master` is live on vasil.is within minutes. Vasilis approves every merge.
 - Texts exist in English and German (Swiss spelling). A new text needs both. Background: `docs/adr/0005-one-url-per-language.md` and `docs/adr/0011-the-site-has-english-and-german.md`.
 - German says "Sie" to the reader and "KI" in compound words. Background: `docs/adr/0015-wording-rules-for-german.md`.
+- A client logo is an SVG file in one format. Background: `docs/adr/0016-client-logos-in-one-format.md`.
 - Every pull request gets a Netlify preview. Check the preview before asking for the merge.
 - Record each decision as a short ADR in `docs/adr/`.
