@@ -20,6 +20,14 @@ test('German uses Swiss spelling: ss, not ß', () => {
   assert.deepStrictEqual(withEszett, [])
 })
 
+test('German addresses the reader with "Sie"', () => {
+  const informal = Object.entries(de).filter(([, text]) =>
+    /\b(du|dich|dir|dein\w*|euch|euer|eure\w*|lass uns)\b/i.test(text)
+  )
+
+  assert.deepStrictEqual(informal, [])
+})
+
 test('language paths', () => {
   assert.strictEqual(languageOfPath('/de/about/'), 'de')
   assert.strictEqual(languageOfPath('/design/'), 'en')

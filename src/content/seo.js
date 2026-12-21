@@ -166,7 +166,9 @@ const personJsonLd = (siteUrl, language) => ({
       '@type': 'Person',
       description: text(site.hero.intro, language),
       jobTitle: site.hero.headline,
-      knowsAbout: site.stack.groups.flatMap(group => group.items),
+      knowsAbout: site.stack.groups.flatMap(group =>
+        group.items.map(item => text(item, 'en'))
+      ),
       knowsLanguage: spokenLanguages,
       name: site.person.name,
       sameAs: site.person.links.map(link => link.url),

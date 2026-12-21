@@ -27,9 +27,11 @@ const flags = {
   en: FlagEn,
 }
 
-const languageFull = {
-  de: 'German',
-  en: 'English',
+// The name of the language switch is in the language it leads to: the
+// visitor who needs the switch may not read the language of the page
+const switchLabel = {
+  de: 'Auf Deutsch wechseln',
+  en: 'Switch to English',
 }
 
 const mode = mode =>
@@ -90,7 +92,9 @@ const ThemeSideBar = ({ isProjectPage, location, projects, toggleNav }) => {
         <button
           className={themeBtnClasses}
           onClick={changeTheme}
-          title={`Switch to ${mode(theme)} mode`}
+          title={t(
+            mode(theme) === 'dark' ? 'LABEL_DARK_MODE' : 'LABEL_LIGHT_MODE'
+          )}
         >
           <Moon className={styles.icon} />
         </button>
@@ -134,10 +138,11 @@ const ThemeSideBar = ({ isProjectPage, location, projects, toggleNav }) => {
         </nav>
       </div>
       <Link
-        aria-label={`Switch to ${languageFull[nextLang]}`}
+        aria-label={switchLabel[nextLang]}
         className={languageBtnClasses}
         hrefLang={nextLang}
-        title={`Switch to ${languageFull[nextLang]}`}
+        lang={nextLang}
+        title={switchLabel[nextLang]}
         to={localizePath(basePath, nextLang)}
       >
         {FlagIcon && <FlagIcon className={styles.icon} />}

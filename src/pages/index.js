@@ -92,8 +92,8 @@ const HomePage = () => {
                       className={styles.tags}
                     >
                       {project.stack.map(item => (
-                        <li className={styles.tag} key={item}>
-                          {item}
+                        <li className={styles.tag} key={text(item)}>
+                          {text(item)}
                         </li>
                       ))}
                     </ul>
@@ -151,8 +151,8 @@ const HomePage = () => {
               <h3 className={styles.cardTitle}>{text(group.title)}</h3>
               <ul className={styles.tags}>
                 {group.items.map(item => (
-                  <li className={styles.tag} key={item}>
-                    {item}
+                  <li className={styles.tag} key={text(item)}>
+                    {text(item)}
                   </li>
                 ))}
               </ul>

@@ -50,6 +50,27 @@ test('German uses Swiss spelling: ss, not ß', () => {
   )
 })
 
+test('German says "KI" in compound words, not "AI"', () => {
+  // "AI Agentic Engineer" and "Vercel AI SDK" are names and stay
+  const withAi = texts.filter(({ text }) => /\bAI-/.test(text.de))
+
+  assert.deepStrictEqual(
+    withAi.map(({ path }) => path),
+    []
+  )
+})
+
+test('German addresses the reader with "Sie"', () => {
+  const informal = texts.filter(({ text }) =>
+    /\b(du|dich|dir|dein\w*|euch|euer|eure\w*)\b/i.test(text.de)
+  )
+
+  assert.deepStrictEqual(
+    informal.map(({ path }) => path),
+    []
+  )
+})
+
 test('the site is not a timeline: no year from 2020 on, no "currently"', () => {
   assert.doesNotMatch(allStrings, /\b20[2-9]\d\b/)
   assert.doesNotMatch(
