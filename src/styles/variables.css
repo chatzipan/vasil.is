@@ -6,7 +6,8 @@
   --grey-light: #bbb;
   --white: #eee;
 
-  --orange: #ff8181;
+  /* Was #ff8181. Darker, so large text has a contrast of 3:1 on white */
+  --orange: #f05d5d;
   --petrol: #67cdcc;
 
   /* Other */

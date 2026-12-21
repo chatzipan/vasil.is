@@ -8,53 +8,21 @@ import { ProjectPreview } from '../components/molecules'
 import { olderProjects } from '../content/projects'
 import { useUI } from '../hooks'
 
-import ProjectContent from './ProjectContent'
+import { screenshot } from '../utils/screenshots'
 
-import aboutyou_desktop from '../assets/images/aboutyou_desktop.png'
-import aboutyou_mobile from '../assets/images/aboutyou_mobile.png'
-import ergo_desktop from '../assets/images/ergo_desktop.png'
-import otto_desktop from '../assets/images/otto_desktop.png'
-import otto_mobile from '../assets/images/otto_mobile.png'
-import oasa_desktop from '../assets/images/oasa_desktop.png'
-import oasa_mobile from '../assets/images/oasa_mobile.png'
-import xing_desktop from '../assets/images/xing_desktop.png'
-import xing_mobile from '../assets/images/xing_mobile3.png'
-import vw_desktop from '../assets/images/vw_desktop.png'
-import vw_mobile from '../assets/images/vw_mobile.png'
-import zalando_desktop from '../assets/images/zalando_desktop.png'
-import zalando_mobile from '../assets/images/zalando_mobile.png'
+import ProjectContent from './ProjectContent'
 
 import * as styles from './ProjectPage.module.css'
 
+// The names of the screenshots, see src/utils/screenshots.js
 const screenshots = {
-  AboutYou: {
-    desktop: aboutyou_desktop,
-    mobile: aboutyou_mobile,
-  },
-  Oasa: {
-    desktop: oasa_desktop,
-    mobile: oasa_mobile,
-  },
-  OTTO: {
-    desktop: otto_desktop,
-    mobile: otto_mobile,
-  },
-  SinnerSchrader: {
-    desktop: ergo_desktop,
-    mobile: vw_desktop,
-  },
-  Xing: {
-    desktop: xing_desktop,
-    mobile: xing_mobile,
-  },
-  Volkswagen: {
-    desktop: vw_desktop,
-    mobile: vw_mobile,
-  },
-  Zalando: {
-    desktop: zalando_desktop,
-    mobile: zalando_mobile,
-  },
+  AboutYou: ['aboutyou_desktop', 'aboutyou_mobile'],
+  Oasa: ['oasa_desktop', 'oasa_mobile'],
+  OTTO: ['otto_desktop', 'otto_mobile'],
+  SinnerSchrader: ['ergo_desktop', 'vw_desktop'],
+  Volkswagen: ['vw_desktop', 'vw_mobile'],
+  Xing: ['xing_desktop', 'xing_mobile3'],
+  Zalando: ['zalando_desktop', 'zalando_mobile'],
 }
 
 const ProjectPage = ({ project, projects }) => {
@@ -62,7 +30,7 @@ const ProjectPage = ({ project, projects }) => {
     navigation: { linkClicked },
   } = useUI()
   const { t } = useTranslation()
-  const { desktop, mobile } = screenshots[project] || screenshots.Xing
+  const shots = (screenshots[project] || screenshots.Xing).map(screenshot)
   const { url } = projects.find(({ client }) => client === project)
   // The description, see src/content/projects.js
   const content = olderProjects[project.toLowerCase()]
@@ -72,11 +40,12 @@ const ProjectPage = ({ project, projects }) => {
 
   return (
     <main className={styles.main}>
+      <h1 className="visually-hidden">{project}</h1>
       <section className={projectClass}>
         <ProjectContent
           content={content}
           name={project}
-          screenshots={[desktop, mobile]}
+          screenshots={shots}
           summary={content.summary}
           url={url}
           visit={t('PROJECT_PAGE_VISIT')}

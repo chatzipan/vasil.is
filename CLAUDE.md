@@ -23,6 +23,14 @@ The GitHub repo is public. `private/` and `master.yaml` are gitignored and stay 
 
 `npm run check:public` fails when a banned term is in committed files or in `public/`. Git hooks run it on every commit and every commit message, and `gatsby build` runs it on the build output. A failure means private text reached a public place: remove that text and keep the guard as it is. Background: `docs/adr/0003-public-content-guard.md`.
 
+## QA
+
+- `npm test` runs the unit tests. They need no build.
+- `npm run qa` opens every built page in Chrome and checks it: content, language, accessibility (axe, WCAG 2.1 AA), keyboard, reduced motion, no request to another server, no PDF. Run `npm run build` first.
+- `npm run qa:lighthouse` runs Lighthouse on one page of each kind. Every category needs 95 or more.
+- Run all three before asking for a merge. Background: `docs/adr/0012-qa-checks-in-a-real-browser.md`.
+- `npm run build` empties the Gatsby cache first. Keep it that way: with a warm cache, a change in a CSS file does not reach the pages. Background: `docs/adr/0013-every-build-starts-with-an-empty-cache.md`.
+
 ## Workflow
 
 - One ticket (a GitHub issue) is one branch and one pull request. The next ticket starts after the previous pull request is merged.

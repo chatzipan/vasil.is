@@ -63,8 +63,10 @@
   }
 }
 
+/* The five lines of the hero appear one after the other. All of them are
+   there after 1 second. */
 .hi {
-  animation: reveal 1.5s ease-in;
+  animation: reveal 0.4s ease-in;
   color: var(--muted);
   display: block;
   font-size: clamp(1rem, 1.7vw, 2.4rem);
@@ -80,7 +82,7 @@
 }
 
 .name {
-  animation: reveal 2.5s ease-in;
+  animation: reveal 0.6s ease-in;
   color: var(--accent);
   display: block;
   font-size: clamp(2rem, 3.6vw, 5rem);
@@ -95,7 +97,7 @@
 }
 
 .headline {
-  animation: reveal 3s ease-in;
+  animation: reveal 0.75s ease-in;
   color: var(--text);
   font-size: clamp(1rem, 1.7vw, 2.4rem);
   line-height: 1.4;
@@ -113,7 +115,7 @@
 }
 
 .lead {
-  animation: reveal 3.5s ease-in;
+  animation: reveal 0.9s ease-in;
   margin: 0 0 2.5vw;
   max-width: 46em;
 
@@ -127,7 +129,7 @@
 }
 
 .actions {
-  animation: reveal 4s ease-in;
+  animation: reveal 1s ease-in;
   margin: 0;
 }
 

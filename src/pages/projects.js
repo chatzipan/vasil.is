@@ -19,6 +19,7 @@ const ProjectsOverviewPage = ({ projects }) => {
 
   return (
     <main className={styles.logosArea}>
+      <h1 className="visually-hidden">{t('PAGE_TITLE_ALL')}</h1>
       {projects.sort().map((client, i) => {
         const logoClass = cx(
           styles.logo,

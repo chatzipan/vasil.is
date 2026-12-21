@@ -21,11 +21,13 @@ const AboutPage = () => {
 
   return (
     <main className={styles.logosArea}>
+      <h1 className="visually-hidden">{t('PAGE_TITLE_ABOUT')}</h1>
       <p className={textClasses}>
         {t('ABOUT_PAGE_INFO')}
         <span
           aria-label={t('LABEL_GREECE')}
           className={styles.flagWrapper}
+          role="img"
           title={t('LABEL_GREECE')}
         >
           <GreekFlag className={styles.flag} />

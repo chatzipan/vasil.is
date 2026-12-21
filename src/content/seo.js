@@ -26,6 +26,24 @@ const allProjectsDescription = {
   de: 'Kunden und Projekte von Vasilis Chatzipanagiotis.',
 }
 
+// The "page not found" page shows both languages, because an unknown
+// address does not tell which language the visitor reads
+const notFound = {
+  en: {
+    home: 'Go to the start page',
+    text: 'This page does not exist, or it has moved.',
+    title: 'Page not found',
+  },
+  de: {
+    home: 'Zur Startseite',
+    text: 'Diese Seite gibt es nicht, oder sie ist umgezogen.',
+    title: 'Seite nicht gefunden',
+  },
+}
+
+// '/404', '/404/' and '/404.html'
+const isNotFound = path => /^\/404(\.html)?\/?$/.test(path)
+
 // The languages of the "About" section, as language codes
 const spokenLanguages = ['de', 'en', 'el', 'it']
 
@@ -98,6 +116,13 @@ const pageMeta = (basePath, language) => {
     }
   }
 
+  if (isNotFound(path)) {
+    return {
+      description: `${notFound.en.text} ${notFound.de.text}`,
+      title: `${notFound.en.title} · ${person}`,
+    }
+  }
+
   if (path === '/projects/') {
     return {
       description: text(allProjectsDescription, language),
@@ -153,7 +178,9 @@ const personJsonLd = (siteUrl, language) => ({
 module.exports = {
   alternates,
   descriptionLength,
+  isNotFound,
   locales,
+  notFound,
   pageMeta,
   pageUrl,
   personJsonLd,

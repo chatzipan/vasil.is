@@ -46,6 +46,8 @@ class Layout extends Component {
 
     const language = (pageContext && pageContext.language) || defaultLanguage
     const basePath = stripLanguage(location.pathname)
+    // The "page not found" page is shown at any unknown address
+    const seoPath = pageContext && pageContext.notFound ? '/404/' : basePath
 
     const isProjectPage =
       location.pathname.includes('/project') ||
@@ -59,7 +61,7 @@ class Layout extends Component {
             lang: language,
           }}
         />
-        <Seo basePath={basePath} language={language} siteUrl={siteUrl} />
+        <Seo basePath={seoPath} language={language} siteUrl={siteUrl} />
         <UIProvider language={language} location={location}>
           <AppShell
             isProjectPage={isProjectPage}

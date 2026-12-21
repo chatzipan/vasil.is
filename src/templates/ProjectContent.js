@@ -8,6 +8,9 @@ import { useUI } from '../hooks'
 
 import * as styles from '../styles/page.module.css'
 
+// How wide a screenshot is on the screen: most of a phone, half of a desktop
+const shotSizes = '(max-width: 768px) 82vw, 46vw'
+
 /*
  * The content column of a project page. The older and the new project pages
  * both use it, so they show the same parts in the same order: summary, first
@@ -37,7 +40,15 @@ const ProjectContent = ({
 
       {first && (
         <div className={styles.shot}>
-          <img alt={alt(1)} className={styles.shotImg} src={first} />
+          {/* The first screenshot is the largest thing on the first screen */}
+          <img
+            alt={alt(1)}
+            className={styles.shotImg}
+            decoding="async"
+            fetchpriority="high"
+            sizes={shotSizes}
+            {...first}
+          />
         </div>
       )}
 
@@ -81,7 +92,14 @@ const ProjectContent = ({
         ))}
         {second && (
           <div className={cx(styles.shot, styles.shotSecond)}>
-            <img alt={alt(2)} className={styles.shotImg} src={second} />
+            <img
+              alt={alt(2)}
+              className={styles.shotImg}
+              decoding="async"
+              loading="lazy"
+              sizes={shotSizes}
+              {...second}
+            />
           </div>
         )}
       </section>
@@ -152,7 +170,14 @@ Step.propTypes = {
 ProjectContent.propTypes = {
   content: PropTypes.object.isRequired,
   name: PropTypes.string.isRequired,
-  screenshots: PropTypes.arrayOf(PropTypes.string),
+  screenshots: PropTypes.arrayOf(
+    PropTypes.shape({
+      height: PropTypes.number,
+      src: PropTypes.string,
+      srcSet: PropTypes.string,
+      width: PropTypes.number,
+    })
+  ),
   summary: PropTypes.oneOfType([PropTypes.string, PropTypes.object]).isRequired,
   url: PropTypes.string,
   visit: PropTypes.string,

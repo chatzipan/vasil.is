@@ -17,7 +17,7 @@ const root = path.join(__dirname, '..')
 const font = weight =>
   path.join(root, `src/assets/fonts/ibm-plex-mono-v3-latin-${weight}.ttf`)
 
-const pink = '#ff8181'
+const pink = '#f05d5d'
 const left = 90
 
 // Breaks a text into lines of at most `length` characters

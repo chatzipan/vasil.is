@@ -12,10 +12,12 @@ import * as styles from './SocialSideBar.module.css'
 
 const logos = [
   {
+    label: 'LABEL_LINKEDIN',
     Logo: LinkedIn,
     url: 'https://www.linkedin.com/in/vasilis-chatzipanagiotis',
   },
   {
+    label: 'LABEL_GITHUB',
     Logo: Github,
     url: 'https://github.com/chatzipan',
   },
@@ -37,6 +39,7 @@ const SocialSideBar = ({ pinned }) => {
       <ul className={styles.list}>
         <li className={styles.listItem}>
           <a
+            aria-label={t('LABEL_EMAIL')}
             href={`mailto:vchatzipan@gmail.com?${t('LABEL_EMAIL_SUBJECT')}`}
             rel="noopener noreferrer"
             target="_blank"
@@ -45,9 +48,14 @@ const SocialSideBar = ({ pinned }) => {
             <Email className={cx(styles.logo, styles[theme])} />
           </a>
         </li>
-        {logos.map(({ Logo, url }, i) => (
+        {logos.map(({ label, Logo, url }, i) => (
           <li className={styles.listItem} key={i}>
-            <a href={url} rel="noopener noreferrer" target="_blank">
+            <a
+              aria-label={t(label)}
+              href={url}
+              rel="noopener noreferrer"
+              target="_blank"
+            >
               <Logo className={cx(styles.logo, styles[theme])} />
             </a>
           </li>

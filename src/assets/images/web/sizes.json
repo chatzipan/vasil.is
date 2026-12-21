@@ -1,0 +1,74 @@
+{
+  "aboutyou_desktop": {
+    "height": 910,
+    "width": 1280
+  },
+  "aboutyou_mobile": {
+    "height": 996,
+    "width": 1280
+  },
+  "engel_voelkers_desktop": {
+    "height": 704,
+    "width": 1280
+  },
+  "ergo_desktop": {
+    "height": 910,
+    "width": 1280
+  },
+  "happyhotel_desktop": {
+    "height": 697,
+    "width": 1280
+  },
+  "oasa_desktop": {
+    "height": 910,
+    "width": 1280
+  },
+  "oasa_mobile": {
+    "height": 996,
+    "width": 1280
+  },
+  "otto_desktop": {
+    "height": 910,
+    "width": 1280
+  },
+  "otto_mobile": {
+    "height": 996,
+    "width": 1280
+  },
+  "sanitas_desktop": {
+    "height": 637,
+    "width": 1280
+  },
+  "stadt_zuerich_desktop": {
+    "height": 691,
+    "width": 1280
+  },
+  "stealth_ai_desktop": {
+    "height": 803,
+    "width": 1280
+  },
+  "vw_desktop": {
+    "height": 910,
+    "width": 1280
+  },
+  "vw_mobile": {
+    "height": 996,
+    "width": 1280
+  },
+  "xing_desktop": {
+    "height": 910,
+    "width": 1280
+  },
+  "xing_mobile3": {
+    "height": 996,
+    "width": 1280
+  },
+  "zalando_desktop": {
+    "height": 910,
+    "width": 1280
+  },
+  "zalando_mobile": {
+    "height": 996,
+    "width": 1280
+  }
+}
