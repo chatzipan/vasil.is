@@ -23,6 +23,21 @@ const HomePage = () => {
     text(hero.requestCv.subject)
   )}&body=${encodeURIComponent(text(hero.requestCv.body))}`
 
+  // The arrow is a normal link to the section. With JavaScript the page
+  // glides there, unless the visitor asked for less motion.
+  const scrollToWork = event => {
+    const target = document.getElementById('work')
+    const lessMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
+      .matches
+
+    if (!target || lessMotion) {
+      return
+    }
+
+    event.preventDefault()
+    target.scrollIntoView({ behavior: 'smooth' })
+  }
+
   return (
     <main className={cx(styles.home, styles[theme])}>
       <section className={styles.hero}>
@@ -37,6 +52,14 @@ const HomePage = () => {
             {text(hero.requestCv.label)}
           </a>
         </p>
+        <a
+          aria-label={text(hero.scrollHint)}
+          className={styles.scrollHint}
+          href="#work"
+          onClick={scrollToWork}
+        >
+          <span aria-hidden="true" className={styles.scrollArrow} />
+        </a>
       </section>
 
       <section aria-labelledby="work" className={styles.section}>

@@ -334,6 +334,43 @@ const unknownAddress = async (browser, site) => {
   await context.close()
 }
 
+// The home page shows an arrow on the first screen. It leads to the first
+// section below the hero.
+const scrollHint = async (browser, site, address, screen) => {
+  const context = await browser.newContext({
+    hasTouch: screen === mobile,
+    isMobile: screen === mobile,
+    viewport: screen,
+  })
+  const page = await context.newPage()
+  const name = `${screen.width}px`
+
+  await page.goto(site + address, { waitUntil: 'load' })
+  await page.waitForTimeout(1500)
+
+  const arrow = page.locator('main a[href="#work"]')
+  const box = await arrow.boundingBox()
+
+  if (!box || box.y < screen.height / 2 || box.y + box.height > screen.height) {
+    problem(address, 'scroll hint', `${name}: not on the first screen`)
+  } else if (!(await arrow.getAttribute('aria-label'))) {
+    problem(address, 'scroll hint', `${name}: the arrow has no name`)
+  } else {
+    await arrow.click()
+    await page.waitForTimeout(1500)
+
+    const top = await page.evaluate(
+      () => document.getElementById('work').getBoundingClientRect().top
+    )
+
+    if (top < -1 || top > screen.height / 2) {
+      problem(address, 'scroll hint', `${name}: the section is at ${top}px`)
+    }
+  }
+
+  await context.close()
+}
+
 const run = async () => {
   if (!fs.existsSync(path.join(publicDir, 'index.html'))) {
     console.error('No build found. Run "npm run build" first.')
@@ -391,6 +428,11 @@ const run = async () => {
   for (const address of samplePages) {
     stops.push(`${address} ${await keyboard(browser, server.url, address)}`)
     await reducedMotion(browser, server.url, address)
+  }
+
+  for (const address of ['/', '/de/']) {
+    await scrollHint(browser, server.url, address, desktop)
+    await scrollHint(browser, server.url, address, mobile)
   }
 
   files()
