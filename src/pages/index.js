@@ -1,6 +1,5 @@
 import React from 'react'
 import cx from 'classnames'
-import Helmet from 'react-helmet'
 import { useTranslation } from 'react-i18next'
 
 import { TransitionLink } from '../components/atoms'
@@ -26,8 +25,6 @@ const HomePage = () => {
 
   return (
     <main className={cx(styles.home, styles[theme])}>
-      <Helmet title={t('PAGE_TITLE_HOME')} />
-
       <section className={styles.hero}>
         <h1 className={styles.intro}>
           <span className={styles.hi}>{text(hero.greeting)}</span>{' '}

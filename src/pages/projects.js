@@ -1,7 +1,6 @@
 import React, { Fragment, useCallback, useState, useRef } from 'react'
 import { StaticQuery, graphql } from 'gatsby'
 import cx from 'classnames'
-import Helmet from 'react-helmet'
 import { useTranslation } from 'react-i18next'
 
 import { ProjectPreview } from '../components/molecules'
@@ -20,7 +19,6 @@ const ProjectsOverviewPage = ({ projects }) => {
 
   return (
     <main className={styles.logosArea}>
-      <Helmet title={t('PAGE_TITLE_ALL')} />
       {projects.sort().map((client, i) => {
         const logoClass = cx(
           styles.logo,
@@ -63,8 +61,6 @@ export default props => (
       query {
         site {
           siteMetadata {
-            description
-            keywords
             mainProjects {
               client
             }
@@ -74,11 +70,6 @@ export default props => (
             ownProjects {
               client
             }
-            siteUrl
-            title
-            titleTemplate
-            twitterUsername
-            image
           }
         }
       }

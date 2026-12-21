@@ -1,7 +1,6 @@
 import React, { Fragment, useCallback, useState, useRef } from 'react'
 import { StaticQuery, graphql } from 'gatsby'
 import cx from 'classnames'
-import Helmet from 'react-helmet'
 import { useTranslation } from 'react-i18next'
 
 import { ProjectPreview } from '../components/molecules'
@@ -22,7 +21,6 @@ const AboutPage = () => {
 
   return (
     <main className={styles.logosArea}>
-      <Helmet title={t('PAGE_TITLE_ABOUT')} />
       <p className={textClasses}>
         {t('ABOUT_PAGE_INFO')}
         <span

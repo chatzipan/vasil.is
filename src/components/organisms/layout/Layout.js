@@ -4,17 +4,12 @@ import Helmet from 'react-helmet'
 import { StaticQuery, graphql } from 'gatsby'
 import { I18nextProvider } from 'react-i18next'
 
-import logos from '../../../assets/images/logos.png'
 import getI18n from '../../../i18n'
-import {
-  defaultLanguage,
-  languages,
-  localizePath,
-  stripLanguage,
-} from '../../../utils/languages'
+import { defaultLanguage, stripLanguage } from '../../../utils/languages'
 
 import { UIProvider } from '../../../context/UIContext'
 import { AppShell } from '../'
+import Seo from './Seo'
 
 import '../../../styles/layout.css'
 import '../../../styles/fonts.css'
@@ -27,8 +22,7 @@ class Layout extends Component {
     data: PropTypes.shape({
       site: PropTypes.shape({
         siteMetadata: PropTypes.shape({
-          description: PropTypes.string,
-          keywords: PropTypes.string,
+          siteUrl: PropTypes.string,
         }),
       }),
     }),
@@ -43,16 +37,7 @@ class Layout extends Component {
       children,
       data: {
         site: {
-          siteMetadata: {
-            description,
-            image,
-            keywords,
-            mainProjects,
-            ownProjects,
-            siteUrl: url,
-            title,
-            titleTemplate,
-          },
+          siteMetadata: { mainProjects, ownProjects, siteUrl },
         },
       },
       location,
@@ -65,7 +50,6 @@ class Layout extends Component {
     const isProjectPage =
       location.pathname.includes('/project') ||
       location.pathname.includes('/about')
-    const logoUrl = `${url}${logos}`
     return (
       <I18nextProvider i18n={getI18n(language)}>
         <Helmet
@@ -74,33 +58,8 @@ class Layout extends Component {
             class: isLongPage(basePath) ? 'scroll-page' : '',
             lang: language,
           }}
-          title={title}
-          titleTemplate={titleTemplate}
-        >
-          {languages.map(lang => (
-            <link
-              href={`${url}${localizePath(basePath, lang)}`}
-              hrefLang={lang}
-              key={lang}
-              rel="alternate"
-            />
-          ))}
-          <link
-            href={`${url}${localizePath(basePath, defaultLanguage)}`}
-            hrefLang="x-default"
-            rel="alternate"
-          />
-          <meta name="description" content={description} />
-          <meta name="og:description" content={description} />
-          <meta name="keywords" content={keywords} />
-          <meta property="og:url" content={url} />
-          <meta property="og:title" content={title} />
-          <meta property="og:image" content={logoUrl} />
-          <meta name="twitter:card" content="summary_large_image" />
-          <meta name="twitter:title" content={title} />
-          <meta name="twitter:description" content={description} />
-          <meta name="twitter:image" content={logoUrl} />
-        </Helmet>
+        />
+        <Seo basePath={basePath} language={language} siteUrl={siteUrl} />
         <UIProvider language={language} location={location}>
           <AppShell
             isProjectPage={isProjectPage}
@@ -123,8 +82,6 @@ export default props => (
       query {
         site {
           siteMetadata {
-            description
-            keywords
             mainProjects {
               client
             }
@@ -132,10 +89,6 @@ export default props => (
               client
             }
             siteUrl
-            title
-            titleTemplate
-            twitterUsername
-            image
           }
         }
       }

@@ -1,12 +1,12 @@
+const { alternates } = require('./src/content/seo')
+const site = require('./src/content/site')
+const { stripLanguage } = require('./src/utils/languages')
+
+const siteUrl = 'https://vasil.is'
+
 module.exports = {
   siteMetadata: {
-    title: 'Vasilis Chatzipanagiotis | Freelance Software Engineer',
-    titleTemplate:
-      '%s · Vasilis Chatzipanagiotis | Freelance Software Engineer',
-    description:
-      'Portfolio by Vasilis Chatzipanagiotis. Freelance Senior Software Engineer based in Zurich. I helped build new products for companies such as Volkswagen, Zalando, Otto, AboutYou, XING and more.',
-    keywords:
-      'freelancer, web developer, software engineer, Vasilis Chatzipanagiotis, digital agency, frontend engineer, frontend architect, react developer, remote, Zurich, Switzerland, Germany, Hamburg, javascript',
+    // Titles and descriptions of the pages are in src/content/seo.js
     mainProjects: [
       {
         agency: 'SinnerSchrader',
@@ -157,9 +157,7 @@ module.exports = {
         url: 'https://oasa.live/',
       },
     ],
-    siteUrl: 'https://vasil.is',
-    image: 'src/assets/images/logos.png',
-    twitterUsername: '@__vasilis',
+    siteUrl,
   },
   plugins: [
     'gatsby-plugin-react-helmet',
@@ -183,9 +181,9 @@ module.exports = {
     {
       resolve: `gatsby-plugin-manifest`,
       options: {
-        name: 'Vasilis Chatzipanagiotis | Freelance Software Engineer',
+        name: `${site.person.name.en} · ${site.hero.headline}`,
         short_name: 'vasil.is',
-        start_url: 'https://vasil.is',
+        start_url: '/',
         background_color: '#663399',
         theme_color: '#663399',
         display: 'minimal-ui',
@@ -210,6 +208,15 @@ module.exports = {
         ],
       },
     },
-    'gatsby-plugin-sitemap',
+    {
+      resolve: 'gatsby-plugin-sitemap',
+      options: {
+        // Every page is listed with its address in each language
+        serialize: ({ path }) => ({
+          links: alternates(siteUrl, stripLanguage(path)),
+          url: path,
+        }),
+      },
+    },
   ],
 }
