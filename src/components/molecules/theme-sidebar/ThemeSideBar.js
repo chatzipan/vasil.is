@@ -103,6 +103,7 @@ const ThemeSideBar = ({ isProjectPage, location, projects, toggleNav }) => {
           {isProjectPage && (
             <>
               <TransitionLink
+                aria-label={t('LABEL_HOME')}
                 className={styles.link}
                 exit={{ delay: transitionDelay }}
                 onClick={handleHomeClick}
@@ -111,6 +112,7 @@ const ThemeSideBar = ({ isProjectPage, location, projects, toggleNav }) => {
                 <Home alt={theme} className={styles.icon} />
               </TransitionLink>
               <TransitionLink
+                aria-label={t('LABEL_NEXT_PROJECT')}
                 className={styles.link}
                 exit={{ delay: transitionDelay }}
                 onClick={handleArrowsClick}
@@ -119,6 +121,7 @@ const ThemeSideBar = ({ isProjectPage, location, projects, toggleNav }) => {
                 <ArrowRight alt={theme} className={styles.icon} />
               </TransitionLink>
               <TransitionLink
+                aria-label={t('LABEL_PREVIOUS_PROJECT')}
                 className={styles.link}
                 exit={{ delay: transitionDelay }}
                 onClick={handleArrowsClick}

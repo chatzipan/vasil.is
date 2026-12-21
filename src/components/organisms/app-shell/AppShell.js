@@ -55,6 +55,11 @@ const AppShell = ({ children, isProjectPage, location, projects }) => {
     setIsNavOpen(!isNavOpen)
   }, [isLong, isNavOpen])
 
+  // The page itself gets the background of the theme, see layout.css
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme
+  }, [theme])
+
   useEffect(() => {
     if (!isProjectPage || previousPathname !== location.pathname) {
       setIsNavOpen(false)

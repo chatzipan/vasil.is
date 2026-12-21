@@ -7,23 +7,20 @@ import { projects } from '../content/projects'
 import site from '../content/site'
 import { useUI } from '../hooks'
 
-import ProjectContent from './ProjectContent'
+import { screenshot } from '../utils/screenshots'
 
-import engelVoelkersDesktop from '../assets/images/engel_voelkers_desktop.jpg'
-import happyhotelDesktop from '../assets/images/happyhotel_desktop.png'
-import sanitasDesktop from '../assets/images/sanitas_desktop.png'
-import stadtZuerichDesktop from '../assets/images/stadt_zuerich_desktop.png'
-import stealthAiDesktop from '../assets/images/stealth_ai_desktop.png'
+import ProjectContent from './ProjectContent'
 
 import * as styles from '../styles/page.module.css'
 
 // Only files that Vasilis supplied. A page without an entry shows none.
+// The names of the screenshots, see src/utils/screenshots.js
 const screenshots = {
-  'engel-voelkers': [engelVoelkersDesktop],
-  happyhotel: [happyhotelDesktop],
-  sanitas: [sanitasDesktop],
-  'stadt-zuerich': [stadtZuerichDesktop],
-  'stealth-ai': [stealthAiDesktop],
+  'engel-voelkers': ['engel_voelkers_desktop'],
+  happyhotel: ['happyhotel_desktop'],
+  sanitas: ['sanitas_desktop'],
+  'stadt-zuerich': ['stadt_zuerich_desktop'],
+  'stealth-ai': ['stealth_ai_desktop'],
 }
 
 /*
@@ -71,7 +68,7 @@ const CaseStudy = ({ id }) => {
       <ProjectContent
         content={project}
         name={text(card.name)}
-        screenshots={screenshots[id]}
+        screenshots={(screenshots[id] || []).map(screenshot)}
         summary={card.summary}
       />
     </main>

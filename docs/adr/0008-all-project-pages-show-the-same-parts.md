@@ -22,6 +22,7 @@ A page leaves out the parts it has no content for.
 
 - The older pages keep their screenshots, their panel and their URL. They get a description: summary, task, what was built, stack. The texts are in `src/content/projects.js` under `olderProjects`, and their facts come from `master.yaml`.
 - A new page gets a screenshot only when Vasilis supplies the file. The file goes to `private/` first. A copy with a neutral name goes to `src/assets/images/`.
+- The pages show small WebP copies of these files, see ADR 0012. After adding a screenshot, run `node scripts/make-web-images.js`.
 - No screenshot shows the name of another person or any email address. The name of Vasilis may appear when he is the logged-in user, as on the Sanitas and Stadt Zürich pages. His email address is blurred.
 - A screenshot of work from 2020 onward shows no year. Visible years are covered in the copy before it is committed (hard rule 2).
 - A screenshot of a customer account shows no amount of money and no customer number. They are blurred in the copy before it is committed. Example: the Sanitas page.

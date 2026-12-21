@@ -1,0 +1,379 @@
+/*
+ * Opens every built page in a real browser (Chrome) and checks it.
+ * Build the site first, then run:  npm run qa
+ *
+ * For every page, in every language:
+ *   - smoke test on a desktop and a mobile screen: the page answers, has the
+ *     right language, a title, one main heading and content, no year from
+ *     2020 on, no browser error, no request that fails, no request to
+ *     another server, no sideways scrolling
+ *   - the text is there without JavaScript
+ *   - axe finds no accessibility problem (WCAG 2.1 A and AA), in the light
+ *     and in the dark theme
+ * For one page of each kind:
+ *   - keyboard: every stop of the Tab key is visible and shows the focus
+ *   - reduced motion: nothing moves when the visitor asked for that
+ * For the build: no PDF file, no link to a PDF, and a "page not found" page.
+ *
+ * It prints every problem and ends with exit code 1 if there is one.
+ * Background: docs/adr/0012-qa-checks-in-a-real-browser.md
+ */
+const fs = require('node:fs')
+const path = require('node:path')
+
+const axe = require('axe-core')
+const { chromium } = require('playwright-core')
+
+const { languageOfPath } = require('../src/utils/languages')
+const { pages, publicDir, start } = require('./server')
+
+const desktop = { height: 800, width: 1280 }
+const mobile = { height: 844, width: 390 }
+const accessibilityRules = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']
+
+// One page of each kind, for the checks that take longer
+const samplePages = [
+  '/',
+  '/about/',
+  '/projects/',
+  '/projects/sanitas/',
+  '/projects/xing/',
+  '/de/',
+]
+
+const problems = []
+const problem = (page, check, detail) =>
+  problems.push(`${page}  [${check}]  ${detail}`)
+
+// Opens a page and collects what goes wrong while it loads
+const open = async (context, site, address) => {
+  const page = await context.newPage()
+  const seen = { errors: [], failed: [], foreign: [] }
+
+  page.on('pageerror', error => seen.errors.push(error.message))
+  page.on('console', message => {
+    if (message.type() === 'error') {
+      seen.errors.push(message.text())
+    }
+  })
+  page.on('requestfailed', request => seen.failed.push(request.url()))
+  page.on('response', response => {
+    if (response.status() >= 400 && response.url() !== site + address) {
+      seen.failed.push(`${response.status()} ${response.url()}`)
+    }
+  })
+  page.on('request', request => {
+    const url = request.url()
+
+    if (!url.startsWith(site) && !/^(data|blob|about):/.test(url)) {
+      seen.foreign.push(url)
+    }
+  })
+
+  const response = await page.goto(site + address, { waitUntil: 'load' })
+
+  await page.evaluate(() => document.fonts.ready)
+  await page.waitForTimeout(300)
+
+  return { page, seen, status: response.status() }
+}
+
+const smoke = async (context, site, address, screen) => {
+  const { page, seen, status } = await open(context, site, address)
+  const check = `smoke ${screen}`
+  const facts = await page.evaluate(() => ({
+    font: document.fonts.check('16px "IBM Plex Mono"'),
+    headings: document.querySelectorAll('h1').length,
+    lang: document.documentElement.lang,
+    sideways:
+      document.documentElement.scrollWidth >
+      document.documentElement.clientWidth,
+    graphics: document.querySelectorAll('main svg, main img').length,
+    text: document.querySelector('main')
+      ? document.querySelector('main').innerText.trim().length
+      : 0,
+    title: document.title.trim(),
+    // Hard rule 2 of CLAUDE.md: the site is not a timeline
+    years: (document.body.innerText.match(/\b20[2-9]\d\b/g) || []).join(' '),
+  }))
+
+  if (status !== 200) problem(address, check, `status ${status}`)
+  if (facts.lang !== languageOfPath(address)) {
+    problem(address, check, `language is "${facts.lang}"`)
+  }
+  if (!facts.title) problem(address, check, 'no title')
+  if (facts.headings !== 1) {
+    problem(address, check, `${facts.headings} main headings (h1), not 1`)
+  }
+  // A page shows text, or pictures like the logos of the clients
+  if (facts.text < 80 && facts.graphics < 5) {
+    problem(address, check, `only ${facts.text} characters of text`)
+  }
+  if (facts.years) {
+    problem(address, check, `a year from 2020 on is visible: ${facts.years}`)
+  }
+  if (!facts.font) problem(address, check, 'the font did not load')
+  if (facts.sideways) problem(address, check, 'the page scrolls sideways')
+  seen.errors.forEach(error => problem(address, check, `error: ${error}`))
+  seen.failed.forEach(url => problem(address, check, `failed: ${url}`))
+  seen.foreign.forEach(url => problem(address, check, `other server: ${url}`))
+
+  return page
+}
+
+const accessibility = async (page, address, theme) => {
+  await page.evaluate(axe.source)
+
+  const { violations } = await page.evaluate(
+    rules => window.axe.run({ runOnly: { type: 'tag', values: rules } }),
+    accessibilityRules
+  )
+
+  violations.forEach(({ id, nodes }) =>
+    problem(
+      address,
+      `axe ${theme}`,
+      `${id}: ${nodes.length} element(s), first: ${nodes[0].target.join(' ')}`
+    )
+  )
+}
+
+const withoutJavaScript = async (browser, site, address) => {
+  const context = await browser.newContext({
+    javaScriptEnabled: false,
+    viewport: desktop,
+  })
+  const page = await context.newPage()
+
+  await page.goto(site + address, { waitUntil: 'load' })
+
+  const text = await page.locator('main').innerText()
+  const graphics = await page.locator('main svg, main img').count()
+
+  if (text.trim().length < 80 && graphics < 5) {
+    problem(address, 'no JavaScript', 'the page has no text')
+  }
+
+  await context.close()
+}
+
+/*
+ * Presses Tab until the focus is back at the start. Every stop has to be
+ * visible on the screen and has to show that it has the focus.
+ */
+const keyboard = async (browser, site, address) => {
+  const context = await browser.newContext({
+    reducedMotion: 'reduce',
+    viewport: desktop,
+  })
+  const { page } = await open(context, site, address)
+  const stops = []
+
+  for (let count = 0; count < 80; count++) {
+    await page.keyboard.press('Tab')
+
+    const stop = await page.evaluate(() => {
+      const element = document.activeElement
+
+      if (!element || element === document.body) {
+        return undefined
+      }
+
+      const box = element.getBoundingClientRect()
+      const style = getComputedStyle(element)
+      const centre = document.elementFromPoint(
+        box.left + box.width / 2,
+        box.top + box.height / 2
+      )
+
+      return {
+        covered: !(
+          centre &&
+          (element.contains(centre) || centre.contains(element))
+        ),
+        focusShown:
+          (style.outlineStyle !== 'none' &&
+            parseFloat(style.outlineWidth) > 0) ||
+          style.boxShadow !== 'none',
+        inView:
+          box.width > 0 &&
+          box.height > 0 &&
+          box.bottom > 0 &&
+          box.right > 0 &&
+          box.top < window.innerHeight &&
+          box.left < window.innerWidth,
+        name: `${element.tagName.toLowerCase()} "${(
+          element.innerText ||
+          element.getAttribute('aria-label') ||
+          element.getAttribute('title') ||
+          ''
+        )
+          .trim()
+          .slice(0, 30)}"`,
+        visible: style.visibility !== 'hidden' && style.opacity !== '0',
+      }
+    })
+
+    if (!stop) {
+      break
+    }
+
+    stops.push(stop)
+  }
+
+  if (stops.length < 3) {
+    problem(address, 'keyboard', `only ${stops.length} stops of the Tab key`)
+  }
+
+  stops.forEach(stop => {
+    if (!stop.inView || !stop.visible) {
+      problem(
+        address,
+        'keyboard',
+        `${stop.name} gets the focus but is not visible`
+      )
+    } else if (stop.covered) {
+      problem(address, 'keyboard', `${stop.name} is covered by something else`)
+    }
+    if (!stop.focusShown) {
+      problem(address, 'keyboard', `${stop.name} does not show the focus`)
+    }
+  })
+
+  await context.close()
+
+  return stops.length
+}
+
+// With "reduce motion" switched on, nothing may still be moving
+const reducedMotion = async (browser, site, address) => {
+  const context = await browser.newContext({
+    reducedMotion: 'reduce',
+    viewport: desktop,
+  })
+  const { page } = await open(context, site, address)
+  const moving = await page.evaluate(() =>
+    document
+      .getAnimations()
+      .filter(animation => animation.playState === 'running')
+      .map(animation => {
+        const target = animation.effect && animation.effect.target
+
+        return `${animation.animationName || animation.transitionProperty} on ${
+          target ? target.tagName.toLowerCase() : '?'
+        }.${target ? target.className : ''}`
+      })
+  )
+
+  moving.forEach(name =>
+    problem(address, 'reduced motion', `still moving: ${name}`)
+  )
+
+  await context.close()
+}
+
+const files = site => {
+  // Only files: the build also has folders with a name like "404.html"
+  const all = fs
+    .readdirSync(publicDir, { recursive: true })
+    .filter(file => fs.statSync(path.join(publicDir, file)).isFile())
+
+  all
+    .filter(file => /\.pdf$/i.test(file))
+    .forEach(file => problem(file, 'files', 'a PDF file is in the build'))
+
+  all
+    .filter(file => file.endsWith('.html'))
+    .forEach(file => {
+      const html = fs.readFileSync(path.join(publicDir, file), 'utf8')
+
+      if (/href="[^"]*\.pdf/i.test(html)) {
+        problem(file, 'files', 'the page links to a PDF')
+      }
+    })
+
+  return fetch(`${site}/this-page-does-not-exist/`).then(async response => {
+    const html = await response.text()
+
+    if (response.status !== 404 || !/<h1/.test(html)) {
+      problem('/this-page-does-not-exist/', 'files', 'no "page not found" page')
+    }
+  })
+}
+
+const run = async () => {
+  if (!fs.existsSync(path.join(publicDir, 'index.html'))) {
+    console.error('No build found. Run "npm run build" first.')
+    process.exit(1)
+  }
+
+  const server = await start()
+  const browser = await chromium.launch({ channel: 'chrome' })
+  const all = pages()
+  const contexts = {
+    dark: await browser.newContext({
+      reducedMotion: 'reduce',
+      viewport: desktop,
+    }),
+    desktop: await browser.newContext({
+      reducedMotion: 'reduce',
+      viewport: desktop,
+    }),
+    mobile: await browser.newContext({
+      hasTouch: true,
+      isMobile: true,
+      reducedMotion: 'reduce',
+      viewport: mobile,
+    }),
+  }
+
+  // The site reads the theme from the storage of the browser
+  await contexts.dark.addInitScript(() =>
+    window.localStorage.setItem('theme', 'dark')
+  )
+
+  for (const address of all) {
+    const onDesktop = await smoke(
+      contexts.desktop,
+      server.url,
+      address,
+      'desktop'
+    )
+
+    await accessibility(onDesktop, address, 'light')
+    await onDesktop.close()
+
+    const inDark = (await open(contexts.dark, server.url, address)).page
+
+    await accessibility(inDark, address, 'dark')
+    await inDark.close()
+
+    await (await smoke(contexts.mobile, server.url, address, 'mobile')).close()
+    await withoutJavaScript(browser, server.url, address)
+    process.stdout.write('.')
+  }
+
+  const stops = []
+
+  for (const address of samplePages) {
+    stops.push(`${address} ${await keyboard(browser, server.url, address)}`)
+    await reducedMotion(browser, server.url, address)
+  }
+
+  await files(server.url)
+  await browser.close()
+  await server.stop()
+
+  console.log(`\n${all.length} pages checked.`)
+  console.log(`Stops of the Tab key: ${stops.join(', ')}`)
+
+  if (problems.length) {
+    console.log(`\n${problems.length} problem(s):\n`)
+    problems.forEach(line => console.log(`- ${line}`))
+    process.exit(1)
+  }
+
+  console.log('No problem found.')
+}
+
+run()

@@ -4,6 +4,7 @@ import Helmet from 'react-helmet'
 
 import {
   alternates,
+  isNotFound,
   locales,
   pageMeta,
   pageUrl,
@@ -24,6 +25,8 @@ const Seo = ({ basePath, language, siteUrl }) => {
   const image = `${siteUrl}${shareImage.path}`
   const imageAlt = `${site.person.name} · ${site.hero.headline}`
   const isHome = basePath === '/'
+  // The "page not found" page has no address of its own and no translation
+  const isMissing = isNotFound(basePath)
   // "<" is escaped, so no text can end the script tag
   const jsonLd = JSON.stringify(personJsonLd(siteUrl, language)).replace(
     /</g,
@@ -32,10 +35,12 @@ const Seo = ({ basePath, language, siteUrl }) => {
 
   return (
     <Helmet title={title}>
-      <link href={url} rel="canonical" />
-      {alternates(siteUrl, basePath).map(({ lang, url: href }) => (
-        <link href={href} hrefLang={lang} key={lang} rel="alternate" />
-      ))}
+      {isMissing && <meta content="noindex" name="robots" />}
+      {!isMissing && <link href={url} rel="canonical" />}
+      {!isMissing &&
+        alternates(siteUrl, basePath).map(({ lang, url: href }) => (
+          <link href={href} hrefLang={lang} key={lang} rel="alternate" />
+        ))}
       <meta content={description} name="description" />
 
       <meta content="website" property="og:type" />
