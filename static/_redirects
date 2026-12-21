@@ -1,0 +1,17 @@
+# Netlify redirects for old addresses that no longer exist.
+# Background: docs/adr/0009-redirects-only-for-addresses-that-are-gone.md
+#
+# Format: old address, new address, HTTP status.
+# A rule applies only when no file exists at the old address.
+
+# The old sitemap. The sitemap now starts at /sitemap-index.xml.
+/sitemap.xml  /sitemap-index.xml  301
+
+# The old CV files. The CV is sent on request only (hard rule 3),
+# so these addresses lead to the contact section of the home page.
+/static/cv_vasilis_chatzipanagiotis-58b314a4e47cac75a03592c1bcc7709c.pdf  /#contact  301
+/static/cv_vasilis_chatzipanagiotis-760bb59a8a09cd4a20975194f0342c0e.pdf  /#contact  301
+/static/cv_vasilis_chatzipanagiotis-d0ae3ba805486853353c592ac43928e6.pdf  /#contact  301
+/static/cv_vasilis_chatzipanagiotis-f7052208cca6c7ab606a0b788c0ae36d.pdf  /#contact  301
+/static/cv_vasilis_chatzipanagiotis-d8f691de000775adb84f53b2c8fa754a.pdf  /#contact  301
+/static/CV_Vasilis_Chatzipanagiotis_20191125_Web-549b9ff1faa29f7e3e1af3e54da52c2e.pdf  /#contact  301
