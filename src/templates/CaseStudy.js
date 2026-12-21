@@ -1,7 +1,6 @@
 import React from 'react'
 import PropTypes from 'prop-types'
 import cx from 'classnames'
-import Helmet from 'react-helmet'
 import { useTranslation } from 'react-i18next'
 
 import { projects } from '../content/projects'
@@ -51,8 +50,6 @@ const CaseStudy = ({ id }) => {
 
   return (
     <main className={cx(styles.caseStudy, styles[theme])}>
-      <Helmet title={text(card.name)} />
-
       <header className={styles.panel} style={{ backgroundImage: gradient }}>
         <h1 className={styles.panelName}>{text(card.name)}</h1>
         <dl className={styles.panelList}>

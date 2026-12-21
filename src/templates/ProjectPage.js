@@ -2,7 +2,6 @@ import React from 'react'
 import PropTypes from 'prop-types'
 import cx from 'classnames'
 import { StaticQuery, graphql } from 'gatsby'
-import Helmet from 'react-helmet'
 import { useTranslation } from 'react-i18next'
 
 import { ProjectPreview } from '../components/molecules'
@@ -73,7 +72,6 @@ const ProjectPage = ({ project, projects }) => {
 
   return (
     <main className={styles.main}>
-      <Helmet title={`${project} Project`} />
       <section className={projectClass}>
         <ProjectContent
           content={content}
